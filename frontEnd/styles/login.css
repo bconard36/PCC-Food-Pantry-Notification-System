@@ -140,3 +140,10 @@ main {
     margin-top: 0;
     padding-bottom: 2rem;
 }
+
+/* Different Desktop Background Image */
+@media (min-width: 1024px) {
+    .bg-fixed {
+        background-image: url("../images/desktopBackground3.jpg");
+    }
+}
