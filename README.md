@@ -3,8 +3,9 @@ This is a collection of folders and files for Story 1 of our Food Pantry Notific
 
 # Folder List 
 - frontEnd: parent folder for all front-end code, such as images, stylesheets, front-end scripts and HTML structure
-      - _Within frontEnd lies a template.html file which serves as a boilerplate for all other pages_
-      - _base.css contains the style rules for base elements, including but not limited to nav, footer, fonts, and buttons_
+  
+ _Within frontEnd lies a template.html file which serves as a boilerplate for all other pages_
+ _base.css contains the style rules for base elements, including but not limited to nav, footer, fonts, and buttons_
 
 # Tools Used 
 - VS Code
