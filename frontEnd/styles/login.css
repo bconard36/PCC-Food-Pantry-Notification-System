@@ -144,6 +144,6 @@ main {
 /* Different Desktop Background Image */
 @media (min-width: 1024px) {
     .bg-fixed {
-        background-image: url("../images/desktop-background3.jpg");
+        background-image: url("../images/desktop-background3.png");
     }
 }
