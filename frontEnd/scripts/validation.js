@@ -51,5 +51,7 @@ if (accountForm) {
             lastNameInput.focus();
             return false;
         }
+
+        // Validate Other Inputs Here
     });
 }
