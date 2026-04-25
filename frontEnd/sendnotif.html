@@ -1,3 +1,11 @@
+<!-- ---------------------------------------------------------------------------------------------------------------------
+    Send Notification Page 
+    Author: Nelson Jeffers
+    Date: 04/25/26
+    Description: This HTML file is the page used to send a notification to all subscribers. The notification can either be
+    selected from a template or a new one can be created on the page.
+------------------------------------------------------------------------------------------------------------------------->
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,7 +14,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>PCC Send Notification</title> <!-- Change title with new page title-->
         <link rel="stylesheet" href="styles/notification.css">
-        <script src="/scripts/scripts.js"></script>
+        <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
+        <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+        <script src="scripts/quill.js"></script>
         <!-- <script></script> --> 
     </head>
 
@@ -70,16 +80,6 @@
                 </ul>
             </nav>
 
-            <!-- Staff Navigation -->
-            <nav class="nav-menu" id="staff-nav" hidden>
-                <ul>
-                    <li><a href="">My Notifications</a></li>
-                    <li><a href="">Create New Notification</a></li> <!-- Link to Send Notification page-->
-                    <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
-                    <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> <!-- Double check this link -->
-                </ul>
-            </nav>
-
             <!-- Admin Navigation -->
             <nav class="nav-menu" id="admin-nav" hidden>
                 <ul>
@@ -105,39 +105,27 @@
 
         <main>
             <h1 class="send-title" id="send-title">Send Notification</h1>
-                <div class="notif-form">
-                    <form method="POST" action="send" id="send-notification">
-                        <!-- Spam Mitigation Honeypot field
-                    <input type="text" name="honeypot" id="honeypot" value="" alt="if you fill this field out then your email will not be sent"/>
-                    -->
-                        <label for="select-template">Resend Notification:</label><br>
-                        <select name="select-template" id="select-template">
-                            <option value="select">Select Template</option>
-                            <option value="vegetable">Vegetable</option>
-                            <option value="meat">Meat</option>
-                            <option value="grain">Grain</option>
-                        </select><br>
-                        <label for="new-notif">Create New:</label>
-                        <input type="text" name="new-notif" id="new-notif"><br>
-                        <label for="notif-message">Message:</label>
-                        <div class="textbox-container">
-                            <div class="toolbar">
-                                <select name="toolbar-font" id="toolbar-font">
-                                    <option value="default">Helvetica</option>
-                                </select>
-                                <select name="toolbar-header" id="toolbar-header">
-                                    <option value="default">Heading 1</option>
-                                </select>
-                                <button type="button" title="Bold"><b>B</b></button>
-                                <button type="button" title="Italic"><i>I</i></button>
-                                <button type="button" title="Underline"><u>U</u></button>
-                            </div>
-                            <textarea form="send-notification" rows="10" cols="50" name="notif-message" id="notif-message"></textarea>                         
-                        </div>
-                        <input id="cancel" type="reset" value="Cancel">
-                        <input id="submit" type="submit" value="Submit">
-                    </form>
+            <div class="container">
+            <form action="confirmation.html" method="POST">
+                <div class="form-group">
+                    <label for="resend">Resend Notification:</label>
+                    <select id="resend" name="resend">
+                        <option value="select">Select Template</option>
+                    </select>
                 </div>
+                <div class="form-group">
+                    <label for="new-notif">Create New:</label>
+                    <input id="new-notif" name="new-notif" type="text">
+                </div>
+                <div class="form-group">
+                    <div class="editor">
+                        <label for="editor-container">Message:</label>
+                        <div id="editor-container"></div>
+                    </div>
+                <button type="button" class="cancel" id="resetForm">Cancel</button>
+                <button type="submit" class="send" id="sendForm">Send</button>
+            </form>
+            </div>
         </main>
 
         <footer>
