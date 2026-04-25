@@ -17,6 +17,7 @@
         <link rel="stylesheet" href="styles/base.css">
         <link rel="stylesheet" href="styles/login.css"> <!-- Add new CSS file for specific page styles -->
         <script src="scripts/clickHandler.js" defer></script>
+        <script src="scripts/validation.js" defer></script>
     </head>
 
     <body>
@@ -119,12 +120,12 @@
                         class="pcc-seal" id="pcc-seal" width="150" height="150">
                     </div>
 
-                    <form class="login-form-container" action="#" method="post"> <!-- Update action and method as needed -->
+                    <form id="login-form" class="login-form-container" action="#" method="post"> <!-- Update action and method as needed -->
                         <div class="input-container">
                             <!-- Username Input Field -->
-                            <input type="text" id="username" name="username" placeholder="Username or Email" required>
+                            <input type="text" id="username" name="username" placeholder="Username or Email">
                             <!-- Password Input Field -->
-                            <input type="password" id="password" name="password" placeholder="Password" required>
+                            <input type="password" id="password" name="password" placeholder="Password">
                         </div>
                         
                         <!-- Sign In and Clear Button -->
