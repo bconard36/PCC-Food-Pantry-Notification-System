@@ -5,7 +5,10 @@
  * Overview: This script provides client-side validation for the account creation and login forms on the PCC Food Pantry website. 
  * It ensures that user inputs meet specified criteria before allowing form submission, enhancing user experience and reducing server load.
  ============================================*/
- // Login Form Validation 
+/**
+ * Login Form Validation
+ * Ensure both fields are not empty before submit event
+ */ 
  const loginForm = document.getElementById('login-form'); 
 
  if (loginForm) {
@@ -23,38 +26,75 @@
     });
 }
 
-// Account Creation Form Validation
+/**
+ * Create Account Form Validation
+ */
 const accountForm = document.querySelector('.account-form');
-// Real time password match validation for confirm password field
+
+// Real time Password Match Validation
+// Check for special characters, numbers, uppercase letters, and include length bounds
 const passwordInput = document.getElementById("password");
 const confirmPasswordInput = document.getElementById("confirm-password");
 const passwordError = document.getElementById("password-error");
+const specialCharRegex = /[!@#$%^&*(),.?":{}|<>]/; // Regular expression to check for special characters
+const numberRegex = /\d/; // Regular expression to check for numbers
+const upperCaseRegex = /[A-Z]/; // Regular expression to check for upper case letters
+const passwordMin = 12;
+const passwordMax = 20;
 
 if (passwordInput && confirmPasswordInput) {
-    confirmPasswordInput.addEventListener('input', () => {
-        if (confirmPasswordInput.value !== passwordInput.value) {
-            if (passwordError) {
-                passwordError.textContent = "Passwords do not match.";
-                passwordError.style.color = "red";
-            }
-        }
-
-        // Clear the error message if passwords match to provide real-time feedback to the user
-        if (confirmPasswordInput.value === passwordInput.value) {
-            if (passwordError) {
-                passwordError.style.display = "none";
-            } 
-        }
-
-        // Once matched, if a user backspaces and causes a mismatch again, show the error message again
-         if (confirmPasswordInput.value !== passwordInput.value) {
-            if (passwordError) {
-                passwordError.style.display = "block";
-            }
+    // Apply input listener to passwordInput first 
+    passwordInput.addEventListener('input', () => {
+        if (passwordInput.value == "") {
+            passwordError.textContent = "";
+        } else if (passwordInput.value.length < passwordMin) { // Special Formatting Check - Start with length then characters
+            passwordError.textContent = `Passwords must be between 12 and 20 characters, containing at least 
+                                        one Uppercase letter, one number (0-9), and one special character (!@#$%^&*(),.?\":{}|<>)`;
+            passwordError.style.color = "#0080AA";
+        } else if (passwordInput.value.length > passwordMax) {
+            passwordError.textContent = "Password cannot exceed 20 characters";
+            passwordError.style.color = "#0080AA";
+        } else if (!upperCaseRegex.test(passwordInput.value)) {
+            passwordError.textContent = "Password must contain at least one Uppercase letter";
+            passwordError.style.color = "#0080AA";
+        } else if (!numberRegex.test(passwordInput.value)) {
+            passwordError.textContent = "Password must contain at least one number (0-9)";
+            passwordError.style.color = "#0080AA";
+        } else if (!specialCharRegex.test(passwordInput.value)) {
+            passwordError.textContent = "Password must contain at least one special character (!@#$%^&*(),.?\":{}|<>)";
+            passwordError.style.color = "#0080AA";
+        } else if (specialCharRegex.test(passwordInput.value) 
+            && (numberRegex.test(passwordInput.value)) 
+            && (upperCaseRegex.test(passwordInput.value))) {
+            passwordError.textContent = "";
         }
     });
-}
 
+    // Apply input listener for confirmPassword with multiple conditions 
+    confirmPasswordInput.addEventListener('input', () => {
+        // If the values do match, ensure password requirements are met 
+        if (confirmPasswordInput.value === passwordInput.value) {
+            if (!specialCharRegex.test(confirmPasswordInput.value)) {
+                passwordError.textContent = "Password must contain at least one special character (!@#$%^&*(),.?\":{}|<>)";
+                passwordError.style.color = "#FF0000";
+            } else if (!numberRegex.test(confirmPasswordInput.value)) {
+                passwordError.textContent = "Password must contain at least one number (0-9)";
+                passwordError.style.color = "#FF0000";
+            } else if (!upperCaseRegex.test(confirmPasswordInput.value)) {
+                passwordError.textContent = "Password must contain at least one Uppercase letter"
+                passwordError.style.color = "#FF0000";
+            } else {
+                passwordError.textContent = "";
+            }
+        }
+
+        // If the values do not match
+        if (confirmPasswordInput.value !== passwordInput.value) {
+            passwordError.textContent = "Passwords do not match";
+            passwordError.style.color = "#FF0000";
+        } 
+    });
+}
 
 // Submit event listener for account creation form
 if (accountForm) {
