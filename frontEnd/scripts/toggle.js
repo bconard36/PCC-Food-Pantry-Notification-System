@@ -28,7 +28,7 @@ const userMenu = document.getElementById("user-menu");
 userToggle.addEventListener('click', () => {
     const isHidden = userMenu.hasAttribute("hidden");
     userMenu.toggleAttribute("hidden");
-    navToggle.setAttribute("aria-expanded", !isHidden);
+    userToggle.setAttribute("aria-expanded", !isHidden);
 });
 
 // Toggle Password Visibility on Create Account Page
