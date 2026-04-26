@@ -5,8 +5,14 @@
  * PCC food notification system. 
  */
 
+// Navigation Toggle Logic
+// Start with Student Nav only 
+// Admin nav will be added as conditional logic here once user role is established
+// IF student then student-nav 
+// IF admin then admin-nav
 const navToggle = document.getElementById("nav-toggle");
 const studentMenu = document.getElementById("student-nav");
+// const adminMenu = document.getElementById("admin-nav");
 
 navToggle.addEventListener('click', () => {
     const isHidden = studentMenu.hasAttribute("hidden");
