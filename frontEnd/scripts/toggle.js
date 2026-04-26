@@ -17,5 +17,16 @@ const studentMenu = document.getElementById("student-nav");
 navToggle.addEventListener('click', () => {
     const isHidden = studentMenu.hasAttribute("hidden");
     studentMenu.toggleAttribute("hidden");
-    navToggle.setAttribute('aria-expanded', !isHidden);
+    navToggle.setAttribute("aria-expanded", !isHidden);
 });
+
+// User Menu Toggle Logic 
+// Same Menu for all users 
+const userToggle = document.querySelector(".user-icon");
+const userMenu = document.getElementById("user-menu");
+
+userToggle.addEventListener('click', () => {
+    const isHidden = userMenu.hasAttribute("hidden");
+    userMenu.toggleAttribute("hidden");
+    navToggle.setAttribute("aria-expanded", !isHidden);
+})
