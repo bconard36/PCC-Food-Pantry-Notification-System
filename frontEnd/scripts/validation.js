@@ -107,6 +107,8 @@ if (accountForm) {
         const nameRegex = /^[a-zA-Z'-]+$/; // Only letters allowed
         const usernameRegex = /^[a-zA-Z0-9_-]+$/; // Letters, numbers, underscores, and hyphens allowed
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Basic email format validation
+        const usernameMin = 3;
+        const usernameMax = 20;
         // Validate First Name
         if (!nameRegex.test(firstNameInput.value.trim())) {
             event.preventDefault();
@@ -143,7 +145,7 @@ if (accountForm) {
 
         // Last, place bounds on username length (e.g., 3-20 characters)
         // Helps prevent usernames that could cause issues (i.e. buffer overflow, database constraints, etc.)
-        if (usernameValue.length < 3 || usernameValue.length > 20) {
+        if (usernameValue.length < usernameMin || usernameValue.length > usernameMax) {
             event.preventDefault();
             alert("Username must be between 3 and 20 characters long.");
             usernameInput.focus();
@@ -167,6 +169,41 @@ if (accountForm) {
             emailInput.focus();
             return false;
         }
+
+        // Validate Passwords on Submit 
+        // Prevent Empty Strings 
+        if (passwordInput.value === "" || confirmPasswordInput.value === "") {
+            event.preventDefault();
+            alert("Password cannot be empty.")
+            passwordInput.focus();
+            return false;
+        }
         
+        // Bounds check again (buffer overflow safeguard)
+        if (passwordInput.value.length > passwordMax 
+        || passwordInput.value.length < passwordMin
+        || confirmPasswordInput.value.length > passwordMax
+        || confirmPasswordInput.value.length < passwordMin) {
+            event.preventDefault();
+            alert("Password must be between 12 and 20 characters.");
+            passwordInput.focus();
+            return false;
+        }   
+
+        // Confirm formatting for both password and confirm password
+        if (!upperCaseRegex.test(passwordInput.value) 
+        || !numberRegex.test(passwordInput.value)
+        || !specialCharRegex.test(passwordInput.value)) {
+            event.preventDefault();
+            alert("Password must contain at least one Uppercase character, one number (0-9), and one special character(!@#$%^&*(),.?\":{}|<>)");
+            return false;
+        }
+
+        // Lastly, ensure passwords match
+        if (confirmPasswordInput.value !== passwordInput.value) {
+            event.preventDefault();
+            alert("Passwords do not match");
+            return false;
+        } 
     });
 }
