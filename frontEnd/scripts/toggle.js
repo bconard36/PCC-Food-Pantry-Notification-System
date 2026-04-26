@@ -6,10 +6,10 @@
  */
 
 const navToggle = document.getElementById("nav-toggle");
-const navMenu = document.querySelector(".nav-menu");
+const studentMenu = document.getElementById("student-nav");
 
 navToggle.addEventListener('click', () => {
-    const isHidden = navMenu.hasAttribute("hidden");
-    navMenu.toggleAttribute("hidden"); // Show/hide menu
-    navToggle.setAttribute("aria-expanded", !isHidden);
+    const isHidden = studentMenu.hasAttribute("hidden");
+    studentMenu.toggleAttribute("hidden");
+    navToggle.setAttribute('aria-expanded', !isHidden);
 });
