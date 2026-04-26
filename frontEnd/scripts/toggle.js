@@ -29,4 +29,6 @@ userToggle.addEventListener('click', () => {
     const isHidden = userMenu.hasAttribute("hidden");
     userMenu.toggleAttribute("hidden");
     navToggle.setAttribute("aria-expanded", !isHidden);
-})
+});
+
+// Toggle Password Visibility on Create Account Page
