@@ -7,7 +7,7 @@
  ============================================*/
 /**
  * Login Form Validation
- * Ensure both fields are not empty before submit event
+ * Ensures both fields are not empty before submit event
  */ 
  const loginForm = document.getElementById('login-form'); 
 
@@ -28,10 +28,14 @@
 
 /**
  * Create Account Form Validation
+ * Validates all fields on account form 
+ * Uses industry standard expressions for accepted Regex values 
+ * Implements accepted character and length validations
+ * Includes real time password validation 
  */
 const accountForm = document.querySelector('.account-form');
 
-// Real time Password Match Validation
+// Real time Password Validation
 // Check for special characters, numbers, uppercase letters, and include length bounds
 const passwordInput = document.getElementById("password");
 const confirmPasswordInput = document.getElementById("confirm-password");
@@ -109,18 +113,18 @@ if (accountForm) {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Basic email format validation
         const usernameMin = 3;
         const usernameMax = 20;
-        // Validate First Name
+        // Validate First Name only contains accepted characters
         if (!nameRegex.test(firstNameInput.value.trim())) {
             event.preventDefault();
-            alert("First name can only contain letters.");
+            alert("First name can only contain letters, hyphens or apostrophes.");
             firstNameInput.focus();
             return false;
         }
 
-        // Validate Last Name
+        // Validate Last Name only contains accepted charaters
         if (!nameRegex.test(lastNameInput.value.trim())) {
             event.preventDefault();
-            alert("Last name can only contain letters.");
+            alert("Last name can only contain letters, hyphens, or apostrophes.");
             lastNameInput.focus();
             return false;
         }
