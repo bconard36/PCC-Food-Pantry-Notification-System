@@ -11,5 +11,6 @@ _The images folder contains the necessary images for template.html, as well as o
 # Tools Used 
 - VS Code
 - GitHub
+- Quill.js - secure form validation and editing
 
-_This repository is actively maintained and continuously updated as new projects and coursework are completed._
+_This repository is actively maintained and continuously updated as new projects and coursework are completed.
