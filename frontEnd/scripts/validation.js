@@ -135,6 +135,9 @@ if (accountForm) {
             usernameInput.focus();
         }
 
+        // Implement fetch call for real time username validation
+        // Call on blur or input event like password above
+
         // Next, check if username contains only allowed characters
         if (!usernameRegex.test(usernameValue)) {
             event.preventDefault();
