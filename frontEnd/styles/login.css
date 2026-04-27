@@ -141,9 +141,21 @@ main {
     padding-bottom: 2rem;
 }
 
-/* Different Desktop Background Image */
+/* Desktop Media Query */
 @media (min-width: 1024px) {
+
+    /* Different Desktop Background Image */
     .bg-fixed {
         background-image: url("../images/desktop-background3.png");
     }
+
+    .header-container{
+        margin-top: 40px;
+    }
+
+    /* Hover Effect on Buttons */
+    .btn-primary:hover, .btn-secondary:hover {
+        background: #006087;
+    }
+ 
 }
