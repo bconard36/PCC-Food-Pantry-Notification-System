@@ -115,17 +115,22 @@ if (accountForm) {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Basic email format validation
         const usernameMin = 3;
         const usernameMax = 20;
+        const errorMessage = document.getElementById("error-message");
         // Validate First Name only contains accepted characters
         if (!nameRegex.test(firstNameInput.value.trim())) {
             event.preventDefault();
-            alert("First name can only contain letters, hyphens or apostrophes.");
+            errorMessage.textContent = "First name can only contain letters, hyphens or apostrophes.";
+            errorMessage.style.color = "#0080AA";
+            errorMessage.style.fontWeight = "400";
             firstNameInput.focus();
         }
 
         // Validate Last Name only contains accepted charaters
         if (!nameRegex.test(lastNameInput.value.trim())) {
             event.preventDefault();
-            alert("Last name can only contain letters, hyphens, or apostrophes.");
+            errorMessage.textContent = "Last name can only contain letters, hyphens, or apostrophes.";
+            errorMessage.style.color = "#0080AA";
+            errorMessage.style.fontWeight = "400";
             lastNameInput.focus();
         }
 
@@ -134,7 +139,9 @@ if (accountForm) {
         // First, check if username value is empty
         if (usernameValue === "") {
             event.preventDefault();
-            alert("Username cannot be empty.");
+            errorMessage.textContent = "Username cannot be empty.";
+            errorMessage.style.color = "#0080AA";
+            errorMessage.style.fontWeight = "400";
             usernameInput.focus();
         }
 
@@ -144,7 +151,9 @@ if (accountForm) {
         // Next, check if username contains only allowed characters
         if (!usernameRegex.test(usernameValue)) {
             event.preventDefault();
-            alert("Username can only contain letters, numbers, underscores, and hyphens.");
+            errorMessage.textContent = "Username can only contain letters, numbers, underscores, and hyphens.";
+            errorMessage.style.color = "#0080AA";
+            errorMessage.style.fontWeight = "400";
             usernameInput.focus();
         }
 
@@ -152,7 +161,9 @@ if (accountForm) {
         // Helps prevent usernames that could cause issues (i.e. buffer overflow, database constraints, etc.)
         if (usernameValue.length < usernameMin || usernameValue.length > usernameMax) {
             event.preventDefault();
-            alert("Username must be between 3 and 20 characters long.");
+            errorMessage.textContent = "Username must be between 3 and 20 characters long.";
+            errorMessage.style.color = "#0080AA";
+            errorMessage.style.fontWeight = "400";
             usernameInput.focus();
         }
 
@@ -160,7 +171,9 @@ if (accountForm) {
         // Basic email format (HTML has type="email", extra validation added here)
         if (!emailRegex.test(emailInput.value.trim())) {
             event.preventDefault();
-            alert("Please enter a valid email address.");
+            errorMessage.textContent = "Please enter a valid email address.";
+            errorMessage.style.color = "#0080AA";
+            errorMessage.style.fontWeight = "400";
             emailInput.focus();
         }
 
@@ -168,7 +181,9 @@ if (accountForm) {
         // Place a buffer of 100 characters for similar precautions as username
         if (emailInput.value.trim().length > 100) {
             event.preventDefault();
-            alert("Email address is too long.");
+            errorMessage.textContent = "Email address is too long.";
+            errorMessage.style.color = "#0080AA";
+            errorMessage.style.fontWeight = "400";
             emailInput.focus();
         }
 
@@ -176,7 +191,9 @@ if (accountForm) {
         // Prevent Empty Strings 
         if (passwordInput.value === "" || confirmPasswordInput.value === "") {
             event.preventDefault();
-            alert("Password cannot be empty.")
+            errorMessage.textContent = "Password cannot be empty.";
+            errorMessage.style.color = "#0080AA";
+            errorMessage.style.fontWeight = "400";
             passwordInput.focus();
         }
         
@@ -186,7 +203,9 @@ if (accountForm) {
         || confirmPasswordInput.value.length > passwordMax
         || confirmPasswordInput.value.length < passwordMin) {
             event.preventDefault();
-            alert("Password must be between 12 and 20 characters.");
+            errorMessage.textContent = "Password must be between 12 and 20 characters.";
+            errorMessage.style.color = "#0080AA";
+            errorMessage.style.fontWeight = "400";
             passwordInput.focus();
         }   
 
@@ -195,13 +214,17 @@ if (accountForm) {
         || !numberRegex.test(passwordInput.value)
         || !specialCharRegex.test(passwordInput.value)) {
             event.preventDefault();
-            alert("Password must contain at least one Uppercase character, one number (0-9), and one special character(!@#$%^&*(),.?\":{}|<>)");
+            errorMessage.textContent = "Password must contain at least one Uppercase character, one number (0-9), and one special character(!@#$%^&*(),.?\":{}|<>)";
+            errorMessage.style.color = "#0080AA";
+            errorMessage.style.fontWeight = "400";
         }
 
         // Lastly, ensure passwords match
         if (confirmPasswordInput.value !== passwordInput.value) {
             event.preventDefault();
-            alert("Passwords do not match");
+            errorMessage.textContent = "Passwords do not match";
+            errorMessage.style.color = "#FF0000";
+            errorMessage.style.fontWeight = "400";
         } 
     });
 }

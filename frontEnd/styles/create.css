@@ -241,7 +241,7 @@ main {
     }
 
     /* Password error spans both columns */
-    #password-error {
+    #error-message {
         grid-column: 1 / -1;
         grid-row: 4;
         text-align: center;
