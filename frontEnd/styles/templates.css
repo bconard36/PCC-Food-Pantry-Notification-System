@@ -1,0 +1,306 @@
+/* ======================================================================================================
+Specific styles for the Template Authoring Tool.
+Features a 2-column Grid for 1080p fit, semantic coloring, and creative UI elevation.
+====================================================================================================== */
+
+main {
+    flex-grow: 1;
+    padding-top: 85px;
+    padding-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ==============================================
+   MAIN CONTAINER (Strict Height for 1080p fit)
+============================================== */
+.authoring-container {
+    background-color: transparent;
+    width: 95%;
+    max-width: 1400px;
+    height: calc(100vh - 150px);
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Area */
+.authoring-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+.page-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #0080AA;
+    margin: 0;
+}
+
+.saved-templates-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.saved-templates-group label {
+    font-weight: bold;
+    color: #444;
+    font-size: 0.95rem;
+}
+
+/* ==============================================
+   GRID LAYOUT (2 Columns)
+============================================== */
+.form-body-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 25px;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.left-col, 
+.right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 0;
+}
+
+/* Semantic Cards */
+.semantic-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border-top: 4px solid #EBF4F7;
+}
+
+.primary-card {
+    border-top-color: #0080AA;
+}
+
+.tools-card {
+    border-top-color: #6B7280;
+    flex-grow: 1;
+}
+
+.editor-card { 
+    border-top-color: #0080AA;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+} 
+
+/* ==============================================
+   FORM ELEMENTS
+============================================== */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 700;
+    color: #374151;
+    font-size: 0.95rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #D1D5DB;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #0080AA;
+    box-shadow: 0 0 0 3px rgba(0, 128, 170, 0.15);
+}
+
+.input-with-button {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-insert {
+    background-color: #EBF4F7;
+    color: #0080AA;
+    border: 1px solid #0080AA;
+    padding: 0 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-insert:hover {
+    background-color: #0080AA;
+    color: #FFF;
+}
+
+/* Drag and Drop Zone */
+.dnd-zone {
+    border: 2px dashed #9CA3AF;
+    background-color: #F9FAFB;
+    border-radius: 6px;
+    padding: 25px 20px;
+    text-align: center;
+    color: #4B5563;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+.dnd-zone:hover {
+    background-color: #EBF4F7;
+    border-color: #0080AA;
+}
+
+.dnd-zone p {
+    margin: 0;
+    font-weight: 600;
+}
+
+.dnd-zone span {
+    font-size: 0.8rem;
+    color: #6B7280;
+    font-weight: normal;
+}
+
+/* ==============================================
+   EDITOR (Quill Vertically Stretches)
+============================================== */
+#toolbar-container {
+    border: 1px solid #D1D5DB;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    background-color: #F3F4F6;
+}
+
+#editor {
+    flex-grow: 1;
+    min-height: 0;
+    overflow-y: auto;
+    border: 1px solid #D1D5DB;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border-top: none;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+/* Override base.css to ensure default editor text is black */
+.ql-editor p, 
+.ql-editor li {
+    color: #000 !important;
+}
+
+/* ==============================================
+   SEMANTIC ACTION BUTTONS
+============================================== */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.btn-semantic-danger {
+    background-color: #FEF2F2;
+    color: #DC2626;
+    border: 1px solid #FCA5A5;
+    padding: 10px 30px;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-semantic-danger:hover {
+    background-color: #FEE2E2;
+    border-color: #EF4444;
+}
+
+/* Brand Blue Save Button */
+.btn-semantic-brand {
+    background-color: #0080AA;
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 128, 170, 0.2);
+    padding: 10px 40px;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-semantic-brand:hover {
+    background-color: #005F80;
+}
+
+/* ==============================================
+   MOBILE RESPONSIVE
+============================================== */
+@media (max-width: 950px) {
+    .authoring-container {
+        height: auto;
+        min-height: unset;
+        padding: 15px 10px;
+        width: 100%;
+    }
+
+    .authoring-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .saved-templates-group {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .form-body-grid {
+        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #editor {
+        height: 350px;
+        flex-grow: unset;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn-semantic-danger, 
+    .btn-semantic-brand {
+        width: 100%;
+    }
+}

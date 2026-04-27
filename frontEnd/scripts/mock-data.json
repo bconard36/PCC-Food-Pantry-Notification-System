@@ -1,0 +1,37 @@
+[{ 
+        "datetime": "2026-4-20<br>08:00 AM", 
+        "subject": "Apples<br>Arrived", 
+        "staff": "Jane<br>(Manager)", 
+        "sentTo": "150 subs" 
+    },
+    { 
+        "datetime": "2026-4-15<br>02:30 PM", 
+        "subject": "Bread Drop", 
+        "staff": "John (Temp)", 
+        "sentTo": "145 subs" 
+    },
+    { 
+        "datetime": "2026-4-13<br>09:00 AM", 
+        "subject": "Thanksgiving<br>Hours", 
+        "staff": "Jane<br>(Manager)", 
+        "sentTo": "160 subs" 
+    },
+    { 
+        "datetime": "2026-4-6<br>09:00 AM", 
+        "subject": "Canned Goods", 
+        "staff": "Alex (Staff)", 
+        "sentTo": "155 subs" 
+    },
+    { 
+        "datetime": "2026-4-5<br>10:15 AM", 
+        "subject": "Temporary<br>Closure", 
+        "staff": "Alex (Staff)", 
+        "sentTo": "160 subs" 
+    },
+    { 
+        "datetime": "2026-3-31<br>02:30 PM", 
+        "subject": "Popular<br>Product", 
+        "staff": "Violet (Staff)", 
+        "sentTo": "142 subs" 
+    }
+]
