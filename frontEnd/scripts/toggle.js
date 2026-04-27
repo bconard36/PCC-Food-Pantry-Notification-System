@@ -48,3 +48,16 @@ userToggle.addEventListener('click', () => {
 });
 
 // Toggle Password Visibility on Create Account Page
+document.querySelectorAll(".password-toggle").forEach(eyeIcon => {
+    eyeIcon.addEventListener("click", function() {
+        // Get the password input before this SVG
+        const passwordInput = this.previousElementSibling;
+
+        // Toggle between password and text input type
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+        } else {
+            passwordInput.type = "password";
+        }
+    });
+})
