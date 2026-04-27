@@ -1,9 +1,9 @@
-/**
+/**============================================
  * Author: Billy Conard
  * Date: 04/27/2026
  * Overview: This file contains the toggle logic for the client side of the 
  * PCC food notification system. 
- */
+ ============================================*/
 
 // Constants for Menus and Toggles 
 const navToggle = document.getElementById("nav-toggle");
