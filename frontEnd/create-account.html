@@ -136,24 +136,28 @@
                         <input class="form-input" id="last-name" type="text" name="last-name" placeholder="Last Name*" required>
                         <input class="form-input" id="email" type="email" name="email" placeholder="Email Address*" required>
                         <input class="form-input" id="username" type="text" name="username" placeholder="Username*" required>
-                        <input class="form-input" id="password" type="password" name="password" placeholder="Password*" required>
-                        <svg class="password-toggle" width="33" height="17" viewBox="0 0 33 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M30.7182 6.34564C22.7392 -1.78188 9.76078 -1.78188 1.78183 6.34564L0.502499 7.63788C0.165834 7.97794 0.165834 8.52204 
-                            0.502499 8.86211L1.78183 10.1544C9.76078 18.2819 22.7392 18.2819 30.7182 10.1544L31.9975 8.86211C32.3342 8.52204 32.3342 7.97794 
-                            31.9975 7.63788L30.7182 6.34564Z" stroke="#0F0F0F" stroke-opacity="0.5" stroke-width="0.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M16.25 12.25C18.4592 12.25 20.25 10.4592 20.25 8.25C20.25 6.04094 18.4592 4.25 16.25 4.25C14.0409 4.25 12.25 6.04094 
-                            12.25 8.25C12.25 10.4592 14.0409 12.25 16.25 12.25Z" stroke="#0F0F0F" stroke-opacity="0.5" stroke-width="0.5" stroke-miterlimit="10" 
-                            stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        <input class="form-input" id="confirm-password" type="password" name="confirm-password" placeholder="Confirm Password*" required>
-                            <svg class="password-toggle" width="33" height="17" viewBox="0 0 33 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M30.7182 6.34564C22.7392 -1.78188 9.76078 -1.78188 1.78183 6.34564L0.502499 7.63788C0.165834 7.97794 0.165834 8.52204 
-                            0.502499 8.86211L1.78183 10.1544C9.76078 18.2819 22.7392 18.2819 30.7182 10.1544L31.9975 8.86211C32.3342 8.52204 32.3342 7.97794 
-                            31.9975 7.63788L30.7182 6.34564Z" stroke="#0F0F0F" stroke-opacity="0.5" stroke-width="0.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M16.25 12.25C18.4592 12.25 20.25 10.4592 20.25 8.25C20.25 6.04094 18.4592 4.25 16.25 4.25C14.0409 4.25 12.25 6.04094 
-                            12.25 8.25C12.25 10.4592 14.0409 12.25 16.25 12.25Z" stroke="#0F0F0F" stroke-opacity="0.5" stroke-width="0.5" stroke-miterlimit="10" 
-                            stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
+                        <div class="password-wrapper">
+                            <input class="form-input" id="password" type="password" name="password" placeholder="Password*" required>
+                            <svg class="password-toggle" id="password-toggle" width="33" height="17" viewBox="0 0 33 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M30.7182 6.34564C22.7392 -1.78188 9.76078 -1.78188 1.78183 6.34564L0.502499 7.63788C0.165834 7.97794 0.165834 8.52204 
+                                0.502499 8.86211L1.78183 10.1544C9.76078 18.2819 22.7392 18.2819 30.7182 10.1544L31.9975 8.86211C32.3342 8.52204 32.3342 7.97794 
+                                31.9975 7.63788L30.7182 6.34564Z" stroke="#0F0F0F" stroke-opacity="1.0" stroke-width="1.0" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.25 12.25C18.4592 12.25 20.25 10.4592 20.25 8.25C20.25 6.04094 18.4592 4.25 16.25 4.25C14.0409 4.25 12.25 6.04094 
+                                12.25 8.25C12.25 10.4592 14.0409 12.25 16.25 12.25Z" stroke="#0F0F0F" stroke-opacity="1.0" stroke-width="1.0" stroke-miterlimit="10" 
+                                stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="password-wrapper">
+                            <input class="form-input" id="confirm-password" type="password" name="confirm-password" placeholder="Confirm Password*" required>
+                                <svg class="password-toggle" id="confirm-password-toggle" width="33" height="17" viewBox="0 0 33 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M30.7182 6.34564C22.7392 -1.78188 9.76078 -1.78188 1.78183 6.34564L0.502499 7.63788C0.165834 7.97794 0.165834 8.52204 
+                                0.502499 8.86211L1.78183 10.1544C9.76078 18.2819 22.7392 18.2819 30.7182 10.1544L31.9975 8.86211C32.3342 8.52204 32.3342 7.97794 
+                                31.9975 7.63788L30.7182 6.34564Z" stroke="#0F0F0F" stroke-opacity="1.0" stroke-width="1.0" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.25 12.25C18.4592 12.25 20.25 10.4592 20.25 8.25C20.25 6.04094 18.4592 4.25 16.25 4.25C14.0409 4.25 12.25 6.04094 
+                                12.25 8.25C12.25 10.4592 14.0409 12.25 16.25 12.25Z" stroke="#0F0F0F" stroke-opacity="1.0" stroke-width="1.0" stroke-miterlimit="10" 
+                                stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
                         <div id="password-error"></div>
                         <!-- Cancel and Submit Buttons -->
                         <div class="create-btn-container">
