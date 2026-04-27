@@ -31,4 +31,9 @@ userToggle.addEventListener('click', () => {
     userToggle.setAttribute("aria-expanded", !isHidden);
 });
 
+// Right now, both menus can be open at the same time. 
+// Write a method closeAllMenus() that:
+// closes any menu that does not have an attribute of hidden
+// Apply that method to the event listeners above
+
 // Toggle Password Visibility on Create Account Page
