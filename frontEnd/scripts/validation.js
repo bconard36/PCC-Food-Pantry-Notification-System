@@ -21,7 +21,6 @@
                 event.preventDefault(); // Prevent form submission for validation
                 alert("Please enter both username and password.");
                 usernameInput.focus();
-                return false;
         }
     });
 }
@@ -78,14 +77,14 @@ if (passwordInput && confirmPasswordInput) {
     confirmPasswordInput.addEventListener('input', () => {
         // If the values do match, ensure password requirements are met 
         if (confirmPasswordInput.value === passwordInput.value) {
-            if (!specialCharRegex.test(confirmPasswordInput.value)) {
-                passwordError.textContent = "Password must contain at least one special character (!@#$%^&*(),.?\":{}|<>)";
+            if (!upperCaseRegex.test(confirmPasswordInput.value)) {
+                passwordError.textContent = "Password must contain at least one Uppercase letter"
                 passwordError.style.color = "#FF0000";
             } else if (!numberRegex.test(confirmPasswordInput.value)) {
                 passwordError.textContent = "Password must contain at least one number (0-9)";
                 passwordError.style.color = "#FF0000";
-            } else if (!upperCaseRegex.test(confirmPasswordInput.value)) {
-                passwordError.textContent = "Password must contain at least one Uppercase letter"
+            } else if  (!specialCharRegex.test(confirmPasswordInput.value)) {
+                passwordError.textContent = "Password must contain at least one special character (!@#$%^&*(),.?\":{}|<>)";
                 passwordError.style.color = "#FF0000";
             } else {
                 passwordError.textContent = "";
@@ -118,7 +117,6 @@ if (accountForm) {
             event.preventDefault();
             alert("First name can only contain letters, hyphens or apostrophes.");
             firstNameInput.focus();
-            return false;
         }
 
         // Validate Last Name only contains accepted charaters
@@ -126,7 +124,6 @@ if (accountForm) {
             event.preventDefault();
             alert("Last name can only contain letters, hyphens, or apostrophes.");
             lastNameInput.focus();
-            return false;
         }
 
         // Validate Username
@@ -136,7 +133,6 @@ if (accountForm) {
             event.preventDefault();
             alert("Username cannot be empty.");
             usernameInput.focus();
-            return false;
         }
 
         // Next, check if username contains only allowed characters
@@ -144,7 +140,6 @@ if (accountForm) {
             event.preventDefault();
             alert("Username can only contain letters, numbers, underscores, and hyphens.");
             usernameInput.focus();
-            return false;
         }
 
         // Last, place bounds on username length (e.g., 3-20 characters)
@@ -153,7 +148,6 @@ if (accountForm) {
             event.preventDefault();
             alert("Username must be between 3 and 20 characters long.");
             usernameInput.focus();
-            return false;
         }
 
         // Validate Email 
@@ -162,7 +156,6 @@ if (accountForm) {
             event.preventDefault();
             alert("Please enter a valid email address.");
             emailInput.focus();
-            return false;
         }
 
         // Add length bounds to email address
@@ -171,7 +164,6 @@ if (accountForm) {
             event.preventDefault();
             alert("Email address is too long.");
             emailInput.focus();
-            return false;
         }
 
         // Validate Passwords on Submit 
@@ -180,7 +172,6 @@ if (accountForm) {
             event.preventDefault();
             alert("Password cannot be empty.")
             passwordInput.focus();
-            return false;
         }
         
         // Bounds check again (buffer overflow safeguard)
@@ -191,7 +182,6 @@ if (accountForm) {
             event.preventDefault();
             alert("Password must be between 12 and 20 characters.");
             passwordInput.focus();
-            return false;
         }   
 
         // Confirm formatting for both password and confirm password
@@ -200,14 +190,12 @@ if (accountForm) {
         || !specialCharRegex.test(passwordInput.value)) {
             event.preventDefault();
             alert("Password must contain at least one Uppercase character, one number (0-9), and one special character(!@#$%^&*(),.?\":{}|<>)");
-            return false;
         }
 
         // Lastly, ensure passwords match
         if (confirmPasswordInput.value !== passwordInput.value) {
             event.preventDefault();
             alert("Passwords do not match");
-            return false;
         } 
     });
 }
