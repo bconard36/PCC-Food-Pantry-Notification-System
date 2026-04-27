@@ -15,11 +15,14 @@
      loginForm.addEventListener('submit', (event) => {
         const usernameInput = document.getElementById("username");
         const passwordInput = document.getElementById("password");
+        const loginError = document.getElementById("error-message");
 
         // Prevent form submission if either field is empty and alert the user
         if (usernameInput.value.trim() === "" || passwordInput.value.trim() === "") {
                 event.preventDefault(); // Prevent form submission for validation
-                alert("Please enter both username and password.");
+                loginError.textContent = "Username and password fields may not be empty."
+                loginError.style.color = "#FF0000";
+                loginError.style.fontWeight = "bold";
                 usernameInput.focus();
         }
     });
@@ -38,7 +41,7 @@ const accountForm = document.querySelector('.account-form');
 // Check for special characters, numbers, uppercase letters, and include length bounds
 const passwordInput = document.getElementById("password");
 const confirmPasswordInput = document.getElementById("confirm-password");
-const passwordError = document.getElementById("password-error");
+const passwordError = document.getElementById("error-message");
 const specialCharRegex = /[!@#$%^&*(),.?":{}|<>]/; // Regular expression to check for special characters
 const numberRegex = /\d/; // Regular expression to check for numbers
 const upperCaseRegex = /[A-Z]/; // Regular expression to check for upper case letters
