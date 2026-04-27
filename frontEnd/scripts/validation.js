@@ -22,7 +22,7 @@
                 event.preventDefault(); // Prevent form submission for validation
                 loginError.textContent = "Username and password fields may not be empty."
                 loginError.style.color = "#FF0000";
-                loginError.style.fontWeight = "bold";
+                loginError.style.fontWeight = "400";
                 usernameInput.focus();
         }
     });
