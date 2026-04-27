@@ -27,7 +27,7 @@ main {
 /* Place in top left of page, above header text */
 .login-return {
     position: absolute;
-    top: 6rem;
+    top: 4.5rem;
     left: 0;
     display: inline-flex;
     justify-content: flex-start;
@@ -160,6 +160,11 @@ main {
 
 /* Desktop Media Query */
 @media (min-width: 1024px) {
+    /* Spacing and Layout of Header and Return Link */
+    .login-return {
+        top: 6rem;
+    }
+
     .header-container {
         margin-top: -50px;
     }
