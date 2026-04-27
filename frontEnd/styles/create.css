@@ -72,7 +72,7 @@ main {
 }
 
 /* Style Rules for Form Container */
-.mobile-account-form-container {
+.account-form-container {
     width: 100%;
     max-width: 460px;
     display: flex;
@@ -80,12 +80,12 @@ main {
     align-items: center;
 }
 
-.mobile-account-form-panel {
+.account-form-panel {
     width: min(90%, 320px);
     min-width: 180px;
 }
 
-.mobile-account-form {
+.account-form {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -100,10 +100,6 @@ main {
     border: 1px solid #000;
     border-radius: 10px;
     font-size: 1rem;
-}
-
-.desktop-account-form-container {
-    display: none;
 }
 
 /* Style Rules for Buttons */
@@ -161,42 +157,64 @@ main {
         font-size: 1.2rem
     }
 
-    /* Hide mobile create account form */
-    .mobile-account-form-container{
-        display: none;
-    }
-
-    /* Adjust form layout to two columns for desktop */
-    .desktop-account-form-container {
-        display: flex;
-        flex-direction: row;
+    /* Convert form to 2-column grid layout */
+    .account-form-container {
         max-width: 800px;
-        width: 100%;
     }
 
-    .desktop-account-form-panel {
+    .account-form-panel {
         width: min(90%, 700px);
+        margin: 0 auto;
     }
 
-    .desktop-account-form {
+    .account-form {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 2rem;
-        width: 100%;
         align-items: start;
+        flex-direction: row;
     }
 
-    .form-column {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        min-width: 0;
+    /* Arrange inputs in 2-column grid */
+    /* Input 1: first-name - Row 1, Col 1 */
+    .form-input:nth-of-type(1) {
+        grid-row: 1;
+        grid-column: 1;
     }
 
-    .desktop-account-form-panel {
-        width: 100%;
-        min-width: 180px;
-        margin: 0 auto;
+    /* Input 2: last-name - Row 1, Col 2 */
+    .form-input:nth-of-type(2) {
+        grid-row: 1;
+        grid-column: 2;
+    }
+
+    /* Input 3: email - Row 2, Col 2 */
+    .form-input:nth-of-type(3) {
+        grid-row: 2;
+        grid-column: 2;
+    }
+
+    /* Input 4: username - Row 2, Col 1 */
+    .form-input:nth-of-type(4) {
+        grid-row: 2;
+        grid-column: 1;
+    }
+
+    /* Input 5: password - Row 3, Col 1 */
+    .form-input:nth-of-type(5) {
+        grid-row: 3;
+        grid-column: 1;
+    }
+
+    /* Input 6: confirm-password - Row 3, Col 2 */
+    .form-input:nth-of-type(6) {
+        grid-row: 3;
+        grid-column: 2;
+    }
+
+    /* Password error spans both columns */
+    #password-error {
+        grid-column: 1 / -1;
     }
 
     .form-input {
@@ -209,8 +227,8 @@ main {
     }
 
     .create-btn-container {
-        width: 100%;
         grid-column: 1 / -1;
+        width: 100%;
         display: flex;
         justify-content: center;
         gap: 1rem;
