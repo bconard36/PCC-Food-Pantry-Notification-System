@@ -88,13 +88,6 @@ h1, h2, h3, h4, p {
     justify-content: center;
 }
 
-.top-nav .pcc-logo svg {
-    fill: #fff;
-    max-height: 44px;
-    width: auto;
-    object-fit: contain;
-}
-
 /* Hamburger Icon */
 .top-nav .nav-toggle {
     background: none;
@@ -109,13 +102,6 @@ h1, h2, h3, h4, p {
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.top-nav .nav-toggle svg {
-    fill: #fff;
-    width: 30px;
-    height: 30px;
-    cursor: pointer;
 }
 
 /* Style Rules for Navigation and User Menus */
@@ -195,13 +181,21 @@ h1, h2, h3, h4, p {
 }
 
 .top-nav .nav-toggle svg,
-.top-nav .pcc-logo svg,
 .top-nav .user-icon svg {
     fill: #fff;
     display: inline-block;
     vertical-align: middle;
     width: 30px;
     height: 30px;
+    cursor: pointer;
+}
+
+.top-nav .pcc-logo svg {
+    fill: #fff;
+    display: inline-block;
+    vertical-align: middle;
+    width: 35px;
+    height: 35px;
     cursor: pointer;
 }
 
@@ -260,7 +254,34 @@ footer p {
 
 /* Desktop Viewport */
 @media (min-width: 1024px) {
+    /* Adjust spacing of icons in nav bar */
     .top-nav .pcc-logo {
         flex: 0;
+    }
+
+    .top-nav .pcc-logo svg {
+        height: 65px;
+        width: 65px;
+        max-height: none;
+        padding: 3px;
+    }
+
+    .top-nav .nav-toggle svg,
+    .top-nav .user-icon svg {
+        width: 45px;
+        height: 45px;
+    }
+
+    .top-nav .nav-toggle {
+        margin-left: 10px;
+    }
+
+    .top-nav .user-icon {
+        margin-right: 10px;
+    }
+
+    /* Style Rules for Header Sizing */
+    .top-nav {
+        padding: 0.675rem;
     }
 }
