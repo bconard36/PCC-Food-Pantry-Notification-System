@@ -157,5 +157,18 @@ main {
     .btn-primary:hover, .btn-secondary:hover {
         background: #006087;
     }
+
+    /* Responsive Font Sizes */
+    .main-header{
+        font-size: 3rem;
+    } 
+
+    .page-header{
+        font-size: 2.5rem;
+    }
+
+    h3 {
+        font-size: 1.75rem;
+    }
  
 }
