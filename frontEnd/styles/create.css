@@ -139,10 +139,6 @@ main {
     transition: background 0.2s;
 }
 
-.btn-primary:hover, .btn-secondary:hover {
-    background: #006087;
-}
-
 /* Desktop Media Query */
 @media (min-width: 1024px) {
     .header-container {
@@ -236,6 +232,10 @@ main {
 
     .btn-secondary {
         max-width: 120px;
+    }
+
+    .btn-primary:hover, .btn-secondary:hover {
+        background: #006087;
     }
 
     .login-return a:hover {
