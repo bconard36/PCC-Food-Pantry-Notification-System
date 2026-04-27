@@ -3,7 +3,7 @@ Author: Nelson Jeffers
 Date: 4/25/2026
 Description: Adds the Quilljs Rich Text Editor to the Send Notification Page.
 */
-
+  
 document.addEventListener('DOMContentLoaded', () => {
   
   const initialData = {

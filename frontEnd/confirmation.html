@@ -1,9 +1,8 @@
 <!-- ---------------------------------------------------------------------------------------------------------------------
-    Notification Confirmation Page 
+    Send Notification Page 
     Author: Nelson Jeffers
     Date: 04/25/26
-    Description: This HTML file is accessed when a user sends a notification via the Send Notification page. It acts
-    as confirmation saying that the notification sent, and will show how it looks (once refactored into Pug or ESJ)
+    Description: This HTML file is the confirmation page after the notification is sent.
 ------------------------------------------------------------------------------------------------------------------------->
 
 <!DOCTYPE html>
@@ -15,9 +14,10 @@
         <title>PCC Send Notification</title> <!-- Change title with new page title-->
         <link rel="stylesheet" href="styles/notification.css">
         <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
+        <!-- <script></script> --> 
         <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
         <script src="scripts/quill.js"></script>
-        <!-- <script></script> --> 
+        <script src="scripts/toggle.js" defer></script>
     </head>
 
     <body>
@@ -75,19 +75,6 @@
             <nav class="nav-menu" id="student-nav" hidden>
                 <ul>
                     <li><a href="">My Notifications</a></li>
-                    <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
-                    <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> <!-- Double check this link -->
-                </ul>
-            </nav>
-
-            <!-- Admin Navigation -->
-            <nav class="nav-menu" id="admin-nav" hidden>
-                <ul>
-                    <li><a href="">My Notifications</a></li>
-                    <li><a href="">Create New Notification</a></li> <!-- Link to Send Notification page-->
-                    <li><a href="">Notification Log</a></li> <!-- Link to notification log page -->
-                    <li><a href="">Manage Notifications</a></li> <!-- Link to specific area of notification log page -->
-                    <li><a href="">Manage User Access</a></li> <!-- Link to user access management (e.g., User Roles, Permissions) -->
                     <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
                     <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> <!-- Double check this link -->
                 </ul>

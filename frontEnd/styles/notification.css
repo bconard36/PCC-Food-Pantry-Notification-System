@@ -6,7 +6,8 @@ Date: 04/24/26
 Description: This CSS file builds off of the base styles for the PCC Food Pantry web application, 
 including a CSS reset, general styles, and specific styles for navigation, buttons, and footer.
 It also includes the CSS functions for the Send Notification page. 
-The design will be mobile-first and includes responsive adjustments for tablet and desktop viewports. 
+The design is mobile-first and includes responsive adjustments for tablet and desktop viewports. 
+The background image is fixed across different operating systems to ensure a consistent user experience.
 
 ====================================================================================================== */
 
@@ -63,8 +64,8 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 1rem;
-    padding: 0.75rem 1rem;
+    gap: clamp(0.75rem, 2vw, 1rem);
+    padding: clamp(0.75rem, 1.5vw, 1.25rem) 1rem;
     background: #0080AA;
 }
 
@@ -84,13 +85,6 @@ body {
     justify-content: center;
 }
 
-.top-nav .pcc-logo svg {
-    fill: #fff;
-    max-height: 44px;
-    width: auto;
-    object-fit: contain;
-}
-
 /* Hamburger Icon */
 .top-nav .nav-toggle {
     background: none;
@@ -107,13 +101,64 @@ body {
     justify-content: center;
 }
 
-.top-nav .nav-toggle svg {
-    fill: #fff;
-    width: 30px;
-    height: 30px;
-    cursor: pointer;
+/* Style Rules for Navigation and User Menus */
+.nav-menu {
+  position: fixed;
+  top: 65px;
+  left: 0;
+  max-width: 250px;
+  min-width: 220px;
+  background-color: #0080AA;
+  border-radius: 0 0 8px 8px;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  z-index: 9;
 }
 
+.nav-menu[hidden],
+.user-menu[hidden] {
+  display: none;
+}
+
+.nav-menu ul, .user-menu ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.nav-menu li, .user-menu li {
+    list-style-type: none;
+}
+
+.nav-menu li a, .user-menu li a {
+    display: inline-block;
+    width: 100%;
+    padding: 0.75rem 0.5rem;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-menu li:visited, .user-menu li:visited {
+    color: #800080;
+}
+
+.user-menu {
+    position: fixed;
+    top: 65px;
+    right: 0;
+    max-width: 250px;
+    min-width: 220px;
+    background-color: #0080AA;
+    border-radius: 0 0 8px 8px;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    z-index: 9;
+}
 /* User Icon */
 .top-nav .user-icon {
     height: 50px;
@@ -133,13 +178,21 @@ body {
 }
 
 .top-nav .nav-toggle svg,
-.top-nav .pcc-logo svg,
 .top-nav .user-icon svg {
     fill: #fff;
     display: inline-block;
     vertical-align: middle;
     width: 30px;
     height: 30px;
+    cursor: pointer;
+}
+
+.top-nav .pcc-logo svg {
+    fill: #fff;
+    display: inline-block;
+    vertical-align: middle;
+    width: 35px;
+    height: 35px;
     cursor: pointer;
 }
 
