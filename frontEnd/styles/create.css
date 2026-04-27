@@ -51,6 +51,7 @@ main {
     flex-direction: column;
     align-items: center;
     min-width: 300px;
+    margin-top: 35px;
 }
 
 .page-header {
@@ -71,7 +72,7 @@ main {
 }
 
 /* Style Rules for Form Container */
-.account-form-container {
+.mobile-account-form-container {
     width: 100%;
     max-width: 460px;
     display: flex;
@@ -79,24 +80,17 @@ main {
     align-items: center;
 }
 
-.account-form-panel {
+.mobile-account-form-panel {
     width: min(90%, 320px);
     min-width: 180px;
 }
 
-.account-form {
+.mobile-account-form {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 30px;
-    width: 100%;
-}
-
-.form-column {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
     width: 100%;
 }
 
@@ -106,6 +100,10 @@ main {
     border: 1px solid #000;
     border-radius: 10px;
     font-size: 1rem;
+}
+
+.desktop-account-form-container {
+    display: none;
 }
 
 /* Style Rules for Buttons */
@@ -147,29 +145,61 @@ main {
 
 /* Desktop Media Query */
 @media (min-width: 1024px) {
-    /* Adjust form layout to two columns for desktop */
-    .account-form-container {
-        max-width: 800px;
+    .header-container {
+        margin-top: -50px;
+    }
+    /* Hide mobile create account form */
+    .mobile-account-form-container{
+        display: none;
     }
 
-    .account-form-panel {
+    /* Adjust form layout to two columns for desktop */
+    .desktop-account-form-container {
+        display: flex;
+        flex-direction: row;
+        max-width: 800px;
+        width: 100%;
+    }
+
+    .desktop-account-form-panel {
         width: min(90%, 700px);
     }
 
-    .account-form {
-        flex-direction: row;
-        flex-wrap: wrap;
+    .desktop-account-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 2rem;
+        width: 100%;
+        align-items: start;
     }
 
     .form-column {
-        flex: 1;
-        min-width: 250px;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        min-width: 0;
+    }
+
+    .desktop-account-form-panel {
+        width: 100%;
+        min-width: 180px;
+        margin: 0 auto;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 10px;
+        margin: 0;
+        border: 1px solid #000;
+        border-radius: 10px;
+        font-size: 1rem;
     }
 
     .create-btn-container {
         width: 100%;
-        flex-direction: row;
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: center;
         gap: 1rem;
     }
 
@@ -181,7 +211,8 @@ main {
     .btn-group-desktop {
         display: flex;
         flex-direction: row;
-        justify-content: center;
+        justify-content: space-around;
+        align-items: center;
         width: 100%;
         gap: 1rem;
     }
