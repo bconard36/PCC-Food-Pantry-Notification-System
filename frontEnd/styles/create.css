@@ -148,6 +148,23 @@ main {
     .header-container {
         margin-top: -50px;
     }
+
+    .main-header{
+        font-size: 2.5rem;
+    } 
+
+    .page-header{
+        font-size: 2rem;
+    }
+
+    h3 {
+        font-size: 1.75rem;
+    }
+
+    .message-container p {
+        font-size: 1.2rem
+    }
+
     /* Hide mobile create account form */
     .mobile-account-form-container{
         display: none;
