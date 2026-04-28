@@ -1,0 +1,25 @@
+{
+  "name": "billy-c-account-creation-login",
+  "version": "1.0.0",
+  "description": "This is a collection of folders and files for Story 1 of our Food Pantry Notification System project, which entails account creation and login. Template.html and base.css files provide a boilerplate design for the other pages within the application.",
+  "homepage": "https://github.com/PCC-CIS-234A/CIS234A_First_Degree#readme",
+  "bugs": {
+    "url": "https://github.com/PCC-CIS-234A/CIS234A_First_Degree/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PCC-CIS-234A/CIS234A_First_Degree.git"
+  },
+  "license": "ISC",
+  "author": "billy conard",
+  "type": "commonjs",
+  "main": "passwordHasher.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "body-parser": "^2.2.2",
+    "express": "^5.2.1"
+  }
+}
