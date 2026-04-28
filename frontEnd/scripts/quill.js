@@ -5,7 +5,7 @@ Description: Adds the Quilljs Rich Text Editor to the Send Notification Page.
 */
   
 document.addEventListener('DOMContentLoaded', () => {
-  
+  //Creates initial information in Subject bar and message textbox
   const initialData = {
     subject: 'Subject',
     // `about` is a Delta object
@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
       },
     ],
   };  
-
+  //Rich Text Editor Toolbar Settings
   const toolbarOptions = [
     [{ font: [] }],
 
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ["link", "image"]
 
   ];
-
+  //Creates Toolbar
   const quill = new Quill('#editor-container', {
     modules: {
       toolbar: toolbarOptions
@@ -42,13 +42,15 @@ document.addEventListener('DOMContentLoaded', () => {
     theme: 'snow'
   });
 
-
+  //Function to reset form data
   const resetForm = () => {
     document.querySelector('[name="new-notif"]').value = initialData.subject;
     quill.setContents(initialData.about);
   };
 
+  //Initializes form
   resetForm();
+
 
   const form = document.querySelector('form');
   form.addEventListener('formdata', (event) => {
@@ -56,12 +58,15 @@ document.addEventListener('DOMContentLoaded', () => {
     event.formData.append('about', JSON.stringify(quill.getContents().ops));
   });
 
+  //Cancel button resets data to the initialData constant
   document.querySelector('#resetForm').addEventListener('click', () => {
     resetForm();
   });
 
+  //Function to send form data to database (Will be moved to new JS file later)
   const sendForm = () => {}
 
+  //Send button functionality
   document.querySelector('#sendForm').addEventListener('click', () => {
 
   })

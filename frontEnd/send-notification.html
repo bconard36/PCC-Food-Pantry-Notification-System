@@ -95,22 +95,27 @@
             <h1 class="send-title" id="send-title">Send Notification</h1>
             <div class="container">
             <form action="confirmation.html" method="POST">
+                <!--Dropdown for Template select-->
                 <div class="form-group">
                     <label for="resend">Resend Notification:</label>
                     <select id="resend" name="resend">
                         <option value="select">Select Template</option>
                     </select>
                 </div>
+                <!--Subject Bar-->
                 <div class="form-group">
                     <label for="new-notif">Create New:</label>
                     <input id="new-notif" name="new-notif" type="text">
                 </div>
+                <!--Main Textbox-->
                 <div class="form-group">
                     <div class="editor">
                         <label for="editor-container">Message:</label>
                         <div id="editor-container"></div>
                     </div>
+                <!--Cancel Button-->
                 <button type="button" class="cancel" id="resetForm">Cancel</button>
+                <!--Send Notification Button-->
                 <button type="submit" class="send" id="sendForm" onclick="return confirm('Confirm Send')">Send</button>
             </form>
             </div>
