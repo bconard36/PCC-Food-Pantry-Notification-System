@@ -2,8 +2,9 @@
  * Input Validation Script for PCC Food Pantry Account Creation and Login
  * Author: Billy Conard
  * Date: 04/24/2026
- * Overview: This script provides client-side validation for the account creation and login forms on the PCC Food Pantry website. 
- * It ensures that user inputs meet specified criteria before allowing form submission, enhancing user experience and reducing server load.
+ * Overview: This script provides client-side validation for the account creation and 
+ * login forms on the PCC Food Pantry website. It ensures that user inputs meet specified 
+ * criteria before allowing form submission, enhancing user experience.
  ============================================*/
 /**
  * Login Form Validation
@@ -115,7 +116,10 @@ if (accountForm) {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Basic email format validation
         const usernameMin = 3;
         const usernameMax = 20;
+        const emailMax = 100;
         const errorMessage = document.getElementById("error-message");
+
+        // Validate Form Inputs Individually
         // Validate First Name only contains accepted characters
         if (!nameRegex.test(firstNameInput.value.trim())) {
             event.preventDefault();
@@ -135,7 +139,6 @@ if (accountForm) {
         }
 
         // Validate Username
-        // Validations for username can be added here (e.g., length, allowed characters)
         // First, check if username value is empty
         if (usernameValue === "") {
             event.preventDefault();
@@ -178,8 +181,8 @@ if (accountForm) {
         }
 
         // Add length bounds to email address
-        // Place a buffer of 100 characters for similar precautions as username
-        if (emailInput.value.trim().length > 100) {
+        // Place a buffer for similar precautions as username
+        if (emailInput.value.trim().length > emailMax) {
             event.preventDefault();
             errorMessage.textContent = "Email address is too long.";
             errorMessage.style.color = "#0080AA";
@@ -214,7 +217,8 @@ if (accountForm) {
         || !numberRegex.test(passwordInput.value)
         || !specialCharRegex.test(passwordInput.value)) {
             event.preventDefault();
-            errorMessage.textContent = "Password must contain at least one Uppercase character, one number (0-9), and one special character(!@#$%^&*(),.?\":{}|<>)";
+            errorMessage.textContent = `Password must contain at least one Uppercase character, 
+                                        one number (0-9), and one special character(!@#$%^&*(),.?\":{}|<>)`;
             errorMessage.style.color = "#0080AA";
             errorMessage.style.fontWeight = "400";
         }
