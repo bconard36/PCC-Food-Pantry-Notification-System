@@ -5,13 +5,12 @@ Author: Billy Conard
 Date: 04/23/26
 Description: This CSS file contains the styles for the login page of the PCC Food Pantry web application, 
 including specific styles for the login form, buttons, and layout. The design is mobile-first and includes 
-responsive adjustments for tablet and desktop viewports. The background image is fixed across different 
-operating systems to ensure a consistent user experience.
+responsive adjustments for desktop viewports including different background images and font scaling. 
+The background image is fixed across different operating systems to ensure a consistent user experience.
 
 ====================================================================================================== */
 
 /* Mobile First Design */
-
 /* Style Rules for Login Page */
 /* Change Background Image First */
 .bg-fixed {
@@ -31,6 +30,7 @@ main {
     flex: 1;
 }
 
+/* Style Rules for Heading Text Content */
 .header-container {
     display: flex;
     flex-direction: column;
@@ -62,6 +62,7 @@ main {
     padding-top: 10px;
 }
 
+/* Style Rules for Login Form */
 .login-page {
     width: 100%;
     max-width: 460px;
@@ -102,6 +103,7 @@ main {
     margin: 0;
 }
 
+/* Style Rules for PCC Seal Graphic */
 .seal-container {
     position: absolute;
     inset: 0;
@@ -119,7 +121,7 @@ main {
     opacity: 0.6;
 }
 
-/* Button Container */
+/* Login Button Container */
 .login-btn-container {
     width: 100%;
     display: flex;
@@ -129,7 +131,7 @@ main {
     align-items: center;
 }
 
-/* Sign Up Container */
+/* Sign Up Button Container */
 .signup-container {
     position: relative;
     display: flex;
@@ -149,16 +151,16 @@ main {
         background-image: url("../images/desktop-background3.png");
     }
 
-    .header-container{
-        margin-top: 40px;
-    }
-
     /* Hover Effect on Buttons */
     .btn-primary:hover, .btn-secondary:hover {
         background: #006087;
     }
 
-    /* Responsive Font Sizes */
+    /* Style Rules for Heading Text Content */
+      .header-container{
+        margin-top: 40px;
+    }
+
     .main-header{
         font-size: 3rem;
     } 
