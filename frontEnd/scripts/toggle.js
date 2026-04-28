@@ -2,7 +2,8 @@
  * Author: Billy Conard
  * Date: 04/27/2026
  * Overview: This file contains the toggle logic for the client side of the 
- * PCC food notification system. 
+ * PCC food notification system. Toggles include Navigation and User Menus, 
+ * and Password Visibility. 
  ============================================*/
 
 // Constants for Menus and Toggles 
@@ -48,9 +49,10 @@ userToggle.addEventListener('click', () => {
 });
 
 // Toggle Password Visibility on Create Account Page
+// Use forEach to target both icons 
 document.querySelectorAll(".password-toggle").forEach(eyeIcon => {
     eyeIcon.addEventListener("click", function() {
-        // Get the password input before this SVG
+        // Get the password input before (to the left of) the clicked SVG
         const passwordInput = this.previousElementSibling;
 
         // Toggle between password and text input type
