@@ -130,7 +130,7 @@
             <!-- Single Form - Layout Controlled by CSS Media Queries -->
             <div class="account-form-container">
                 <div class="account-form-panel">
-                    <form class="account-form" action="" method="post"> <!-- Update action and method as needed -->
+                    <form class="account-form" action="/createAccount" method="post"> <!-- Update action and method as needed -->
                         <!-- Form Fields - Inputs in mobile order, CSS reorders for desktop -->
                         <label for="first-name" hidden>First Name</label>
                         <input class="form-input" id="first-name" type="text" name="first-name" placeholder="First Name*" required>
@@ -174,7 +174,7 @@
                             <!-- Desktop: Separate Buttons -->
                             <div class="btn-group-desktop">
                                 <button class="btn-primary" type="submit">Create Account</button>
-                                <button class="btn-primary" type="submit">Sign In</button>
+                                <button class="btn-primary" type="button">Sign In</button>
                             </div>
                         </div>
                     </form>
