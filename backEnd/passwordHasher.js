@@ -1,12 +1,14 @@
-/**
+/**===================================
  * Author: Billy Conard
  * Date: 04/24/2026
  * Overview: This file contains the password hashing algorithms for PCC's Food Pantry
- * Notification System. Express, bcrypt, and bodyparser are external modules needed. 
- * Ensure to run npm install before testing functionality 
- */
+ * Notification System. Express, bcrypt, and bodyparser are external modules specified in package.json. 
+ * node_modules folder is part of .gitignore, so no installation needed upon execution. 
+ * NOTE: The password hashing route will be changed as more functionality is added.
+ *    - The route to /createAccount is for demo purposes only 
+ ====================================*/
 
-// Require Modules
+// Require & Store Global Modules and Constants
 const express = require("express");
 const bodyParser = require("body-parser");
 const bcrypt = require("bcrypt");
@@ -23,6 +25,8 @@ app.use(bodyParser.urlencoded({ extended: false }));
 // Static middleware
 app.use("/", express.static(__dirname + "/../frontEnd"));
 
+// POST route for displaying hashed passwords
+// FOR DEMO PURPOSES ONLY. Route will be modified. 
 app.post("/createAccount", async (req, res) => {
     // Validate password inputs first before hashing 
     const password = req.body.password
@@ -31,7 +35,7 @@ app.post("/createAccount", async (req, res) => {
         console.log(errorMsg);
         return;
     }
-
+    // Try/catch blocks for async bcrypt.hash method
     try {
         const hash = await bcrypt.hash(confirmPassword, saltRounds);
         console.log(hash);
