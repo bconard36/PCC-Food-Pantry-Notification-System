@@ -5,8 +5,8 @@ Author: Billy Conard
 Date: 04/23/26
 Description: This CSS file contains the styles for the create account page of the PCC Food Pantry web 
 application, including specific styles for the account creation form, buttons, and layout. The design is 
-mobile-first and includes responsive adjustments for tablet and desktop viewports. The background image is 
-fixed across different operating systems to ensure a consistent user experience. 
+mobile-first and includes responsive adjustments for desktop viewports, including a modified form layout 
+and font adjustments. 
 
 ====================================================================================================== */
 
@@ -46,6 +46,7 @@ main {
     font-size: 0.875rem;
 }
 
+/* Style Rules for Heading Text Content */
 .header-container {
     display: flex;
     flex-direction: column;
@@ -102,7 +103,7 @@ main {
     font-size: 1rem;
 }
 
-/* Style Rules for Buttons */
+/* Style Rules for Form Buttons */
 .create-btn-container {
     width: 100%;
     display: flex;
@@ -135,7 +136,7 @@ main {
     transition: background 0.2s;
 }
 
-/* Style Rules for Password Icons */
+/* Style Rules for Password Visibility Icons */
 .password-wrapper {
     position: relative;
     display: flex;
@@ -165,6 +166,7 @@ main {
         top: 6rem;
     }
 
+    /* Spacing and Font Size of Heading Text Content */
     .header-container {
         margin-top: -50px;
     }
@@ -185,6 +187,7 @@ main {
         font-size: 1.2rem
     }
 
+    /* Style Rules for Desktop Form Layout */
     /* Convert form to 2-column grid layout */
     .account-form-container {
         max-width: 800px;
@@ -240,7 +243,6 @@ main {
         grid-column: 2;
     }
 
-    /* Password error spans both columns */
     #error-message {
         grid-column: 1 / -1;
         grid-row: 4;
@@ -265,11 +267,12 @@ main {
         gap: 1rem;
     }
 
-    /* Hide the combined button and show the separate buttons on desktop */
+    /* Hide mobile button layout on desktop */
     .btn-combined {
         display: none;
     }
 
+    /* Show desktop button layout */
     .btn-group-desktop {
         display: flex;
         flex-direction: row;
