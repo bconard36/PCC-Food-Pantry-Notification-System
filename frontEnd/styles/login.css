@@ -1,7 +1,7 @@
 /* ======================================================================================================
 CSS File for Login / Home Page - PCC Food Pantry Project - CIS234A
 Author: Billy Conard
-Date: 04/23/26
+Date: 04/29/26
 Description: This CSS file contains the styles for the login page of the PCC Food Pantry web application, 
 including specific styles for the login form, buttons, and layout. The design is mobile-first and includes 
 responsive adjustments for desktop viewports including different background images and font scaling. 
@@ -124,7 +124,7 @@ main {
     width: min(280px, 50%);
     max-width: 280px;
     height: auto;
-    opacity: 0.25;
+    opacity: 0.25; /* Reduced to assist with label readability */
 }
 
 /* Login Button Container */
@@ -153,7 +153,6 @@ main {
 
 /* Desktop Media Query */
 @media (min-width: 1024px) {
-
     /* Different Desktop Background Image */
     .bg-fixed {
         background-image: url("../images/desktop-background3.png");
@@ -180,5 +179,4 @@ main {
     h3 {
         font-size: 1.75rem;
     }
- 
 }

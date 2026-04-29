@@ -1,7 +1,7 @@
 <!-- 
     Account Sign In Page 
     Author: Billy Conard
-    Date: 04/23/26
+    Date: 04/29/26
     Description: This HTML file will serve as the structure for the login page 
     of the PCC Food Pantry web application. It includes a header with hidden navigation, 
     a main section with a login form and inputs, and a footer. JavaScript will be used to toggle the 
@@ -15,12 +15,12 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>PCC Food Pantry - Welcome</title> <!-- Change title with new page title-->
+        <title>PCC Food Pantry - Welcome</title> 
         <link rel="stylesheet" href="styles/base.css">
-        <link rel="stylesheet" href="styles/login.css">
+        <link rel="stylesheet" href="styles/login.css"> <!-- Add CSS file for specific login page styles -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet"> <!-- Add new CSS file for specific page styles -->
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet"> 
         <script src="scripts/clickHandler.js" defer></script>
         <script src="scripts/validation.js" defer></script>
         <script src="scripts/toggle.js" defer></script>
@@ -28,11 +28,10 @@
 
     <body>
         <div class="bg-fixed"></div>
-        <!-- <script></script> --> 
         <header>
             <!-- Container for top nav -->
             <div class="top-nav">
-                <!-- No links here - JS click handlers will be used to show navigation links-->
+                <!-- JS click handlers will be used to show navigation links-->
                 <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false">
                     <svg id="nav-icon" width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M20 1C20 0.734784 19.8946 0.48043 19.7071 0.292893C19.5196 0.105357 19.2652 0 19 
@@ -50,7 +49,7 @@
                 </button>
 
                 <!-- Middle PCC Logo -->
-                <!-- Link Here to PCC Website-->
+                <!-- Link to PCC Website-->
                 <div class="pcc-logo">
                     <a href="https://www.pcc.edu/" target="_blank" rel="noopener noreferrer">
                         <svg id="pcc-logo" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -65,7 +64,7 @@
                 </div>
 
                 <!-- User Icon-->
-                 <!-- No links here - JS click handlers will be used to show user options-->
+                <!-- JS click handlers will be used to show user options-->
                 <div class="user-icon" aria-label="Open user menu" aria-expanded="false">
                     <svg id="user-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M12 10.5C14.4853 10.5 16.5 8.48528 16.5 6C16.5 3.51472 14.4853 1.5 12 1.5C9.51472 1.5 7.5 3.51472 
@@ -82,7 +81,7 @@
                 <ul>
                     <li><a href="">My Notifications</a></li>
                     <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
-                    <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> <!-- Double check this link -->
+                    <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li>
                 </ul>
             </nav>
 
@@ -131,12 +130,12 @@
                         <div id="error-message"></div>
                         <div class="input-container">
                             <!-- Username Input Field -->
-                            <div class="form-group login-form-group">
+                            <div class="login-form-group">
                                 <label for="username">Username</label>
                                 <input type="text" id="username" name="username" placeholder="Username">
                             </div>
                             <!-- Password Input Field -->
-                            <div class="form-group login-form-group">
+                            <div class="login-form-group">
                                 <label for="password">Password</label>
                                 <input type="password" id="password" name="password" placeholder="Password">
                             </div>

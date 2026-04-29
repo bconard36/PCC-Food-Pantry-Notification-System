@@ -1,7 +1,7 @@
 <!-- 
     Create Account Page 
     Author: Billy Conard
-    Date: 04/23/26
+    Date: 04/29/26
     Description: This HTML file serves as the structure for the Create Account page of the PCC Food Pantry web application. 
     It includes a header with hidden navigation, a main section with a form for creating a new account, and a footer. 
     JavaScript will be used to toggle the visibility of elements like the navigation and user menus and the password fields,
@@ -14,7 +14,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>PCC Food Pantry - Create Account</title> <!-- Change title with new page title-->
+        <title>PCC Food Pantry - Create Account</title> 
         <link rel="stylesheet" href="styles/base.css">
         <link rel="stylesheet" href="styles/create.css"> <!-- Add new CSS file for specific page styles -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
         <header>
             <!-- Container for top nav -->
             <div class="top-nav">
-                <!-- No links here - JS click handlers will be used to show navigation links-->
+                <!-- JS click handlers will be used to show navigation links-->
                 <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false">
                     <svg id="nav-icon" width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M20 1C20 0.734784 19.8946 0.48043 19.7071 0.292893C19.5196 0.105357 19.2652 0 19 
@@ -64,7 +64,7 @@
                 </div>
 
                 <!-- User Icon-->
-                 <!-- No links here - JS click handlers will be used to show user options-->
+                 <!-- JS click handlers will be used to show user options-->
                 <div class="user-icon" aria-label="Open user menu" aria-expanded="false">
                     <svg id="user-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M12 10.5C14.4853 10.5 16.5 8.48528 16.5 6C16.5 3.51472 14.4853 1.5 12 1.5C9.51472 1.5 7.5 3.51472 
@@ -81,7 +81,7 @@
                 <ul>
                     <li><a href="">My Notifications</a></li>
                     <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
-                    <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> <!-- Double check this link -->
+                    <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> 
                 </ul>
             </nav>
 
@@ -131,6 +131,7 @@
             <div class="account-form-container">
                 <div class="account-form-panel">
                     <form class="account-form" action="/createAccount" method="post"> <!-- Update action and method as needed -->
+
                         <!-- Form Fields - Inputs in mobile order, CSS reorders for desktop -->
                         <div class="form-group">
                             <label for="first-name" class="form-label">First Name</label>
@@ -148,7 +149,6 @@
                             <label for="username" class="form-label">Username</label>
                             <input class="form-input" id="username" type="text" name="username" placeholder="Username*" required>
                         </div>
-               
                         <div class="password-wrapper">
                             <div class="form-group">
                                 <label for="password" class="form-label">Password</label>
@@ -195,10 +195,10 @@
                                 <button class="btn-primary" type="button">Sign In</button>
                             </div>
                         </div>
+
                     </form>
                 </div>
             </div>
-
         </main>
 
         <footer>

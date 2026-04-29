@@ -1,7 +1,7 @@
 /* ======================================================================================================
 Base CSS File for PCC Food Pantry Project - CIS234A
 Author: Billy Conard
-Date: 04/23/26
+Date: 04/29/26
 Description: This CSS file contains the base styles for the PCC Food Pantry web application, 
 including a CSS reset, general styles, and specific styles for navigation, buttons, and footer. 
 The design is mobile-first and includes responsive adjustments for tablet and desktop viewports. 
@@ -41,7 +41,7 @@ html, body {
 }
 
 body {
-    font-family: "Open Sans", sans-serif; /* Look for an adobe/google font? */
+    font-family: "Open Sans", sans-serif; 
     font-weight: 300;
     display: flex;
     flex-direction: column;
@@ -65,7 +65,7 @@ h1, h2, h3, h4, p {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: clamp(0.75rem, 2vw, 1rem);
+    gap: clamp(0.75rem, 2vw, 1rem); /* Use clamp for responsive spacing */
     padding: clamp(0.75rem, 1.5vw, 1.25rem) 1rem;
     background: #0080AA;
 }
@@ -160,6 +160,7 @@ h1, h2, h3, h4, p {
     flex-direction: column;
     z-index: 9;
 }
+
 /* User Icon */
 .top-nav .user-icon {
     height: 50px;
@@ -178,6 +179,7 @@ h1, h2, h3, h4, p {
     position: relative;
 }
 
+/* Style Rules for Nav Bar SVGs */
 .top-nav .nav-toggle svg,
 .top-nav .user-icon svg {
     fill: #fff;

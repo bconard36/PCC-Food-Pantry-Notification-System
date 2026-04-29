@@ -94,7 +94,6 @@ main {
     width: 100%;
 }
 
-/* .form-group pertains to both login and create account pages */
 .form-group {
     display: flex;
     flex-direction: column;
@@ -294,7 +293,7 @@ main {
         display: none;
     }
 
-    /* Show desktop button layout */
+    /* Show multi-button desktop layout */
     .btn-group-desktop {
         display: flex;
         flex-direction: row;
