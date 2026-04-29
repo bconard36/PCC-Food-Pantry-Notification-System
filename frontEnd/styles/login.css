@@ -93,7 +93,7 @@ main {
     font-weight: 600;
     color: #0080AA;
     align-items: center;
-    transform: translateX(10px);
+    transform: translateX(12px);
 }
 
 #username, #password {
