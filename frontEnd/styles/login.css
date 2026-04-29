@@ -92,6 +92,8 @@ main {
 .login-form-group {
     font-weight: 600;
     color: #0080AA;
+    align-items: center;
+    transform: translateX(10px);
 }
 
 #username, #password {
@@ -115,13 +117,14 @@ main {
     justify-content: center;
     pointer-events: none;
     z-index: 1;
+    transform: translateY(-65px);
 }
 
 .pcc-seal {
     width: min(280px, 50%);
     max-width: 280px;
     height: auto;
-    opacity: 0.3;
+    opacity: 0.25;
 }
 
 /* Login Button Container */
@@ -132,6 +135,7 @@ main {
     justify-content: center;
     gap: 1rem;
     align-items: center;
+    margin-top: 2rem;
 }
 
 /* Sign Up Button Container */
@@ -144,6 +148,7 @@ main {
     font-size: 0.9rem;
     margin-top: 0;
     padding-bottom: 2rem;
+    padding-top: 2rem;
 }
 
 /* Desktop Media Query */
