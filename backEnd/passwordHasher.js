@@ -1,12 +1,12 @@
-/**===================================
+/**============================================
  * Author: Billy Conard
- * Date: 04/24/2026
+ * Date: 04/27/2026
  * Overview: This file contains the password hashing algorithms for PCC's Food Pantry
  * Notification System. Express, bcrypt, and bodyparser are external modules specified in package.json. 
  * node_modules folder is part of .gitignore, so no installation needed upon execution. 
  * NOTE: The password hashing route will be changed as more functionality is added.
  *    - The route to /createAccount is for demo purposes only 
- ====================================*/
+ ============================================*/
 
 // Require & Store Global Modules and Constants
 const express = require("express");
