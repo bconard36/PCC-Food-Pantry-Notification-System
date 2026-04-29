@@ -93,18 +93,30 @@ main {
     width: 100%;
 }
 
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.form-label {
+    width: 100%;
+}
+
 .form-input {
     width: 100%;
     padding: 10px;
     border: 1px solid #000;
     border-radius: 10px;
     font-size: 1rem;
+    box-sizing: border-box;
 }
 
 /* Style Rules for Form Buttons */
 .create-btn-container {
     width: 100%;
     display: flex;
+    padding-top: 45px;
     flex-direction: column;
     justify-content: center;
     gap: 2rem;
@@ -135,26 +147,34 @@ main {
 }
 
 /* Style Rules for Password Visibility Icons */
+.form-group,
 .password-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
+    width: min(100%, 320px);  /* Match .account-form-panel width */
+}
+
+.password-wrapper {
+    width: 100%;
+}
+
+.password-wrapper .form-group > div {
     width: 100%;
 }
 
 .password-wrapper .form-input {
     padding-right: 45px;
     width: 100%;
+    box-sizing: border-box;
 }
 
 .password-wrapper .password-toggle {
     position: absolute;
     right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
     cursor: pointer;
     pointer-events: auto;
     height: 20px;
     width: 20px;
-    flex-shrink: 0;
 }
 
 /* Desktop Media Query */
