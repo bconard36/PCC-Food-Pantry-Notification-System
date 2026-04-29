@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Template Authoring Tool - PCC</title>
     <link rel="stylesheet" href="styles/base.css">
-    <link rel="stylesheet" href="styles/templates.css">
+    <link rel="stylesheet" href="styles/author-templates.css">
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
 </head>
 
@@ -33,6 +33,22 @@
                 </svg>
             </div>
         </div>
+
+        <nav class="nav-menu student-nav" hidden>
+            <ul>
+                <li><a href="">My Notifications</a></li>
+                <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
+                <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li>
+            </ul>
+        </nav>
+
+        <div class="user-menu" id="user-menu" hidden>
+            <ul>
+                <li><a href="">Account Settings</a></li> 
+                <li><a href="">Preferences</a></li> 
+                <li><a href="">Sign Out</a></li>
+            </ul>
+        </div>
     </header>
 
     <main>
@@ -40,13 +56,16 @@
             <div class="authoring-header">
                 <h2 class="page-title">Template Authoring Tool</h2>
                 <div class="saved-templates-group">
-                    <label for="saved-templates">Load Template Database:</label>
-                    <select id="saved-templates" class="form-control">
-                        <option value="" disabled selected>-- Select a Saved Template --</option>
-                        <option value="produce-drop">Produce Drop</option>
-                        <option value="holiday-closure">Holiday Closure</option>
-                        <option value="pantry-restock">Pantry Restock</option>
-                    </select>
+                    <label>Load Template Database:</label>
+                    
+                    <!-- CUSTOM SAVED TEMPLATES DROPDOWN -->
+                    <div class="custom-select" id="template-dropdown">
+                        <div class="select-selected" id="template-selected-text">-- Select a Saved Template --</div>
+                        <div class="select-items select-hide" id="template-list">
+                            <!-- Items populated dynamically from mock-templates.json -->
+                        </div>
+                    </div>
+                    
                 </div>
             </div>
 
@@ -66,15 +85,21 @@
 
                     <div class="semantic-card tools-card">
                         <div class="form-group tags-section">
-                            <label for="available-tags">Available Tags</label>
+                            <label>Available Tags</label>
                             <div class="input-with-button">
-                                <select id="available-tags" class="form-control">
-                                    <option value="[(FullName)]">Full Name</option>
-                                    <option value="[(FirstName)]">First Name</option>
-                                    <option value="[(Count)]">Count</option>
-                                    <option value="[(Date)]">Date</option>
-                                    <option value="[(FlyerLink)]">Flyer Link</option>
-                                </select>
+                                
+                                <!-- CUSTOM AVAILABLE TAGS DROPDOWN -->
+                                <div class="custom-select" id="tags-dropdown" style="flex-grow: 1;">
+                                    <div class="select-selected" id="tags-selected-text">[(FullName)] - Full Name</div>
+                                    <div class="select-items select-hide" id="tags-list">
+                                        <div class="select-item tag-item" data-value="[(FullName)]">[(FullName)] - Full Name</div>
+                                        <div class="select-item tag-item" data-value="[(FirstName)]">[(FirstName)] - First Name</div>
+                                        <div class="select-item tag-item" data-value="[(Count)]">[(Count)] - Count</div>
+                                        <div class="select-item tag-item" data-value="[(Date)]">[(Date)] - Date</div>
+                                        <div class="select-item tag-item" data-value="[(FlyerLink)]">[(FlyerLink)] - Flyer Link</div>
+                                    </div>
+                                </div>
+
                                 <button type="button" class="btn-insert" id="insert-tag-btn">Insert</button>
                             </div>
                         </div>
@@ -104,7 +129,6 @@
                                 <button class="ql-italic"></button>
                                 <button class="ql-underline"></button>
                             </span>
-                            <!-- Added color picker to toolbar -->
                             <span class="ql-formats"><select class="ql-color"></select></span>
                             <span class="ql-formats">
                                 <button class="ql-list" value="ordered"></button>
@@ -117,7 +141,6 @@
 
                     <div class="form-actions">
                         <button type="button" class="btn-semantic-danger" id="clear-btn">Clear</button>
-                        <!-- Class changed to use brand blue -->
                         <button type="button" class="btn-semantic-brand" id="save-btn">Save Template</button>
                     </div>
                 </div>
@@ -129,7 +152,27 @@
         <p>&copy; 2026 PCC. All rights reserved.</p>
     </footer>
 
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div id="deleteModalOverlay" class="modal-overlay">
+        <div class="modal-content delete-modal">
+            <div class="modal-header delete-header">
+                <span>Confirm Deletion</span>
+                <span class="modal-close" id="close-delete-modal">&times;</span>
+            </div>
+            <div class="modal-body delete-body">
+                <p>Are you sure you want to permanently delete the <strong id="delete-template-name"></strong> template?</p>
+            </div>
+            <div class="modal-footer delete-footer">
+                <!-- Updated semantic classes just for this modal -->
+                <button class="btn-solid-danger" id="confirm-delete-btn">Yes, Delete</button>
+                <button class="btn-cancel-modal" id="cancel-delete-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
-    <script src="scripts/templates.js"></script>
+    <script src="scripts/author-template.js"></script>
+    <script src="scripts/toggle.js"></script>
+
 </body>
 </html>

@@ -1,0 +1,19 @@
+[{
+        "id": "tpl-1",
+        "name": "Produce Drop",
+        "subject": "Fresh Produce Arriving Tomorrow!",
+        "content": "<p>Hey <strong>[(FirstName)]</strong>!</p><p><br></p><p>We are getting a fresh produce drop tomorrow at the pantry. There will be plenty of items available for pickup.</p><p><br></p><p><u>Items expected include:</u></p><ul><li>Fresh Apples</li><li>Carrots</li><li>Potatoes</li></ul><p><br></p><p>Hope to see you there!</p><p><br></p><p><strong style=\"color: rgb(0, 128, 170);\">PCC Pantry Team</strong></p>"
+    },
+    {
+        "id": "tpl-2",
+        "name": "Holiday Closure",
+        "subject": "Pantry Closed for the Holidays",
+        "content": "<p>Hello [(FullName)],</p><p><br></p><p>Please be advised that the pantry will be <strong style=\"color: rgb(220, 38, 38);\">CLOSED</strong> on [(Date)] due to the upcoming holiday.</p><p><br></p><p>We will resume normal operations the following week. If you need emergency resources, please check our main flyer: [(FlyerLink)].</p><p><br></p><p>Stay safe and happy holidays,</p><p>PCC Pantry Team</p>"
+    },
+    {
+        "id": "tpl-3",
+        "name": "Pantry Restock",
+        "subject": "Popular Items Restocked!",
+        "content": "<p>Hi [(FirstName)],</p><p><br></p><p>We just wanted to let you know that we have fully restocked the pantry today! We currently have a count of <strong>[(Count)]</strong> high-demand items back on the shelves.</p><p><br></p><p>Drop by during our open hours to grab what you need.</p><p><br></p><p>Best,</p><p>PCC Team</p>"
+    }
+]

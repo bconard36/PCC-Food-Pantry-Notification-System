@@ -8,6 +8,7 @@
     
     <link rel="stylesheet" href="styles/base.css">
     <link rel="stylesheet" href="styles/review.css">
+    
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
 </head>
 
@@ -52,6 +53,35 @@
                 </svg>
             </div>
         </div>
+
+        <nav class="nav-menu" id="student-nav" hidden>
+                <ul>
+                    <li><a href="">My Notifications</a></li>
+                    <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
+                    <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> <!-- Double check this link -->
+                </ul>
+        </nav>
+
+          <!-- <nav class="nav-menu" hidden>
+                <ul>
+                    <li><a href="">My Notifications</a></li>
+                    <li><a href="">Create New Notification</a></li> 
+                    <li><a href="">Notification Log</a></li> 
+                    <li><a href="">Manage Notifications</a></li> 
+                    <li><a href="">Manage User Access</a></li> 
+                    <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
+                    <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> 
+                </ul>
+            </nav> -->
+
+            <!-- User Button Menu -->
+            <div class="user-menu" hidden>
+                <ul>
+                    <li><a href="">Account Settings</a></li> <!-- Plan to link to MyPCC account settings page-->
+                    <li><a href="">Preferences</a></li> <!-- Keep or remove? Could be within account settings-->
+                    <li><a href="">Sign Out</a></li>
+                </ul>
+            </div>
     </header>
 
     <main>
@@ -64,8 +94,7 @@
                     <span class="arrow" id="duplicate-arrow">▼</span>
                 </div>
                 <!-- Dynamic dropdown for recent duplicate warnings -->
-                <div class="duplicate-dropdown" id="duplicate-dropdown">
-                </div>
+                <div class="duplicate-dropdown" id="duplicate-dropdown"></div>
             </div>
         </div>
 
@@ -76,12 +105,12 @@
                 <div class="calendar-group">
                     <div class="calendar-wrapper">
                         <div class="calendar-label">Start Date</div>
-                        <!-- IDs added so JS can target and inject interactive calendars -->
                         <div class="calendar-mockup" id="calendar-start">
                             <div class="cal-head"></div>
                             <div class="cal-days"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
                             <div class="cal-grid"></div>
                         </div>
+                        <div class="selected-date-text" id="start-date-text">None selected</div>
                     </div>
                     
                     <div class="calendar-wrapper">
@@ -91,22 +120,47 @@
                             <div class="cal-days"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
                             <div class="cal-grid"></div>
                         </div>
+                        <div class="selected-date-text" id="end-date-text">None selected</div>
                     </div>
                 </div>
 
                 <div class="search-actions-group">
                     <div class="action-icons">
-                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0080AA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="4" y1="6" x2="20" y2="6"></line><line x1="8" y1="3" x2="8" y2="9"></line>
-                            <line x1="4" y1="12" x2="20" y2="12"></line><line x1="16" y1="9" x2="16" y2="15"></line>
-                            <line x1="4" y1="18" x2="20" y2="18"></line><line x1="12" y1="15" x2="12" y2="21"></line>
-                        </svg>
-                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0080AA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        
+                        <!-- Filter & Sort Menu Container -->
+                        <div class="filter-menu-container" id="filter-menu-container">
+                            <svg id="filter-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0080AA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="4" y1="6" x2="20" y2="6"></line><line x1="8" y1="3" x2="8" y2="9"></line>
+                                <line x1="4" y1="12" x2="20" y2="12"></line><line x1="16" y1="9" x2="16" y2="15"></line>
+                                <line x1="4" y1="18" x2="20" y2="18"></line><line x1="12" y1="15" x2="12" y2="21"></line>
+                            </svg>
+                            
+                            <!-- Expandable Sort/Filter Menu -->
+                            <div class="filter-dropdown select-hide" id="filter-dropdown">
+                                <div class="filter-header">Sort By</div>
+                                <div class="select-item sort-option active" data-sort="datetime">Date/Time</div>
+                                <div class="select-item sort-option" data-sort="staff">Staff Name</div>
+                                <div class="select-item sort-option" data-sort="sentTo">Sent To (Count)</div>
+                                
+                                <div class="filter-header" style="margin-top: 10px;">Filter By Staff</div>
+                                <div class="custom-select" id="staff-filter-select" style="width: 100%;">
+                                    <div class="select-selected" id="staff-selected-text">All Staff</div>
+                                    <div class="select-items select-hide" id="staff-list">
+                                        <div class="select-item staff-option" data-value="all">All Staff</div>
+                                        <!-- Injected dynamically based on JSON -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ascending / Descending Toggle Icon -->
+                        <svg id="sort-dir-icon" class="desc" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0080AA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="5" y1="19" x2="5" y2="5"></line><polyline points="2 8 5 5 8 8"></polyline>
                             <line x1="12" y1="6" x2="22" y2="6"></line><line x1="12" y1="12" x2="18" y2="12"></line>
                             <line x1="12" y1="18" x2="15" y2="18"></line>
                         </svg>
                     </div>
+
                     <button class="btn-primary btn-search" id="search-logs-btn">Search Logs</button>
                 </div>
             </div>
@@ -140,8 +194,8 @@
         <p>&copy; 2026 PCC. All rights reserved.</p>
     </footer>
 
-    <!-- Editor Modal Structure (Hidden by default) -->
-   <div id="editModalOverlay" class="modal-overlay">
+    <!-- Editor Modal Structure -->
+    <div id="editModalOverlay" class="modal-overlay">
         <div class="modal-content">
             <div class="modal-header">
                 <span>PCC</span>
@@ -152,7 +206,6 @@
             </div>
             
             <div class="modal-body">
-                <!-- Added functional Toolbar to the modal matching the Authoring Tool -->
                 <div id="modal-toolbar-container">
                     <span class="ql-formats"><select class="ql-header"></select></span>
                     <span class="ql-formats">
@@ -168,9 +221,8 @@
                     <span class="ql-formats"><button class="ql-link"></button></span>
                 </div>
                 
-                <!-- Editor wrapper -->
                 <div id="editor">
-                    <p>Hey,[(firstName)]!</p><br>
+                    <p>Hey, [(firstName)]!</p><br>
                     <p>We want to inform you that there is an item on your preference list:<br>[(preferenceListItem)], that is now available.</p><br>
                     <p>We hope that this was a helpful<br>message for you. Leave feedback here<br>[(feedbackLink)].</p><br>
                     <p>Other items that may be of interest<br>include:</p><br>
@@ -196,5 +248,6 @@
     <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
     <script src="scripts/tableLoader.js"></script>
     <script src="scripts/editModal.js"></script>
+    <script src="scripts/toggle.js"></script>
 </body>
 </html>
