@@ -89,6 +89,11 @@ main {
     gap: 1rem;
 }
 
+.login-form-group {
+    font-weight: 600;
+    color: #0080AA;
+}
+
 #username, #password {
     width: min(90%, 320px);
     min-width: 180px;
@@ -116,7 +121,7 @@ main {
     width: min(280px, 50%);
     max-width: 280px;
     height: auto;
-    opacity: 0.6;
+    opacity: 0.4;
 }
 
 /* Login Button Container */
