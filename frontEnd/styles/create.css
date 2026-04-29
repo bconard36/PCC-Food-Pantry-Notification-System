@@ -82,6 +82,7 @@ main {
 .account-form-panel {
     width: min(90%, 320px);
     min-width: 180px;
+    padding-top: 20px;
 }
 
 .account-form {
@@ -93,10 +94,13 @@ main {
     width: 100%;
 }
 
+/* .form-group pertains to both login and create account pages */
 .form-group {
     display: flex;
     flex-direction: column;
     gap: 2px;
+    color: #0080AA;
+    font-weight: 400;
 }
 
 .form-label {
