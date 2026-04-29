@@ -121,7 +121,7 @@ main {
     width: min(280px, 50%);
     max-width: 280px;
     height: auto;
-    opacity: 0.4;
+    opacity: 0.3;
 }
 
 /* Login Button Container */
