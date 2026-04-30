@@ -24,3 +24,6 @@ logs/
 # Build output
 dist/
 build/
+
+# .env
+.env/
