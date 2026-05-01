@@ -32,10 +32,10 @@ const db = new Database();
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 
-// Static middleware
+// Static middleware to serve static HTML files from frontEnd 
 app.use("/", express.static(path.join(__dirname, "..", "frontEnd")));
 
-// GET route for dashboard routing 
+// GET route for dashboard routing - sends proper path for dashboard.html
 app.get("/dashboard", (req, res) => {
     res.sendFile(path.join(__dirname, "..", "frontEnd" ,"dashboard.html"));
 });
