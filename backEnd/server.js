@@ -13,7 +13,8 @@ const express = require("express");
 const bodyParser = require("body-parser");
 const bcrypt = require("bcrypt");
 const dotenv = require("dotenv");
-const Database = require("./Database.js")
+const Database = require("./Database.js");
+const User = require("./User.js")
 const saltRounds = 10;
 const errorMsg = "Invalid Inputs. Please try again."
 
@@ -21,12 +22,6 @@ const errorMsg = "Invalid Inputs. Please try again."
 const app = express();
 
 const db = new Database();
-
-if (!db) {
-    console.error(error)
-} else {
-    console.log('Connected to Database!');
-}
 
 
 // Body-parser middleware 
@@ -37,24 +32,46 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use("/", express.static(__dirname + "/../frontEnd"));
 
 
-
 // POST route for account form submission
-// FOR DEMO PURPOSES ONLY. Route will be modified. 
 app.post("/createAccount", async (req, res) => {
+
     // Validate password inputs first before hashing 
-    const password = req.body.password
+    const firstName = req.body["first-name"];
+    const lastName = req.body["last-name"];
+    const username = req.body.username;
+    const email = req.body.email;
+    const password = req.body.password;
     const confirmPassword = req.body["confirm-password"];
+    const role = "Subscriber";
     if (password !== confirmPassword) {
         console.log(errorMsg);
-        return;
+        return res.send("Passwords do not match.");
     }
+
+    let hashedPassword;
     // Try/catch blocks for async bcrypt.hash method
     try {
-        const hash = await bcrypt.hash(confirmPassword, saltRounds);
-        console.log(hash);
-        res.send(hash);
+        hashedPassword = await bcrypt.hash(confirmPassword, saltRounds);
     } catch (err) {
         console.error("Error hashing password.", err);
+        res.send("Error Occurred. Please Try Again.")
+        return;
+    }
+
+    const user = new User(
+        firstName, 
+        lastName, 
+        username, 
+        email, 
+        hashedPassword, 
+        role);
+
+    try {
+        await db.addUser(user);
+        return res.send("Success! New User Created!")
+    } catch (err) {
+        console.error("User creation failed:", err)
+        return res.send("User creation failed. Email or username may already exist.")
     }
 });
 
