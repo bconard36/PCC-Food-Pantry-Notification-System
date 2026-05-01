@@ -71,7 +71,6 @@ app.post("/createAccount", async (req, res) => {
         res.send("Error Occurred. Please Try Again.")
         return;
     }
-
     /**
      * Create a new User using the User constructor
      * Only store the hashed password
