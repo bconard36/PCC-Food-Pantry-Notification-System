@@ -1,4 +1,4 @@
-/**============================================
+/**==================================================================================
  * Author: Billy Conard
  * Date: 04/30/2026
  * Overview: This file configures the server and defines the POST route for handling
@@ -9,13 +9,13 @@
  * 
  * The current implementation routes successful submissions to a static HTML
  * page, with plans to transition to a dynamic dashboard in future development. 
- ============================================*/
+  =================================================================================*/
 
 // Require & Store Global Modules and Constants
 const express = require("express");
 const bodyParser = require("body-parser");
 const bcrypt = require("bcrypt");
-const dotenv = require("dotenv");
+const dotenv = require("dotenv"); // Configured in Database.js
 const Database = require("./Database.js");
 const User = require("./User.js")
 const saltRounds = 10;
@@ -26,7 +26,6 @@ const app = express();
 
 // Store Database
 const db = new Database();
-
 
 // Body-parser middleware 
 app.use(bodyParser.json());
@@ -86,7 +85,6 @@ app.post("/accountLogin", async (req, res) => {
 });
 
 // POST route for account form submission
-// Browser submits from data via POST (First Action)
 app.post("/createAccount", async (req, res) => {
 
     // Constants for Form Data
@@ -97,20 +95,16 @@ app.post("/createAccount", async (req, res) => {
     const email = req.body.email;
     const password = req.body.password;
     const confirmPassword = req.body["confirm-password"];
-    // Default role is Subscriber in Users table 
-    // CHECK CONSTRAINTS added to Role column in users table 
-    // Pass "Subscriber" in for the role because a user cannot select their own
-    const role = "Subscriber";
+    const role = "Subscriber"; // SQL handles CHECK on this, hard-code default value
 
-    // Server processes the form data (Second Action)
     // Validate password inputs first before hashing
     if (password !== confirmPassword) {
         console.log("Invalid Inputs. Please try again.");
         return res.send("Passwords do not match.");
     }
+
     /**
      * Hash the password and return the hash
-     * Try/catch blocks for async bcrypt.hash method
      * Await needed to ensure proper error handling and hashing 
      * Store hashedPassword OUTSIDE of try/catch
      */
@@ -134,14 +128,11 @@ app.post("/createAccount", async (req, res) => {
         email, 
         hashedPassword, 
         role);
-    /**
-     * Need to use AWAIT here! db cannot add user until email and 
-     * username strings are validated as unique, so try to add the user
-     * but await the results before executing.
-     */
+
+    // AWAIT the results from db.addUser() to ensure proper data handling
     try {
         await db.addUser(user); // Invoke addUser() from Database.js
-        return res.redirect("/index.html")  // Server sends a redirect response (Third Action), then browser redirects with an automatic GET request (Fourth Action)
+        return res.redirect("/index.html")  
     } catch (err) {
         console.error("User creation failed:", err)
         return res.send("User creation failed. Email or username may already exist.")
