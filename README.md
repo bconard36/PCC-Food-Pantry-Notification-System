@@ -7,7 +7,7 @@ This is a collection of folders and files for Story 1 of our Food Pantry Notific
 # Folder List 
 - backEnd: parent folder for all server-side code 
     - Database.js: holds logic for the Database class and data specific methods, like adding a newUser to the database
-    - server.js: contains server configuration and POST route logic
+    - server.js: contains server configuration and route logic
     - User.js: holds the User class constructor
 
 - frontEnd: parent folder for all front-end code, such as images, stylesheets, front-end scripts and HTML structure
@@ -16,6 +16,7 @@ This is a collection of folders and files for Story 1 of our Food Pantry Notific
         - base.css: base styles for all pages and shared elements
         - login.css: stylesheet specifically for index.html
         - create.css: stylesheet specifically for create-account.html
+        - dashboard.css: stylesheet specifically for dashboard.html
     - scripts: parent folder for all client-side scripts: clickHandler.js, validation.js, and toggle.js
         - clickHandler.js: holds click handler logic for specific elements (i.e. "Create Account" button)
         - toggle.js: holds the toggle logic for nav menus (navigation and user menus) and password visibility
@@ -55,7 +56,8 @@ This is a collection of folders and files for Story 1 of our Food Pantry Notific
 # When Running
 - Once a browser window is opened with the above URL, the PCC Food Pantry Login Page will appear. 
 - This application features client-side input validation, menu toggles, real-time password matching, and a static page served through an Express server to the browser on the create account form submission.
-- When on the Create Account page, user data may be input and inserted into the specified Database by filling out the required fields and clicking "Create Account". If successful, a dashboard.html page will appear with a "Welcome, User" message. If not, an error message will appear in the browser and console of code editor.
+- Select the "Sign Up" button to create an account. User data may be input and inserted into the specified Database by filling out the required fields and clicking "Create Account". If successful, the browser will redirect to the login screen (index.html). If not, an error will appear in the browser. 
+- Once redirected to index.html, enter the username and password for the newly created account. If the login is successful, dashboard.html will load in the browser with a stock welcome message. If not, an error message will appear. 
 
 # Tools Used 
 - VS Code 
