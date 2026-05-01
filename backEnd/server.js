@@ -34,8 +34,7 @@ app.use(bodyParser.urlencoded({ extended: false }));
 // Static middleware to serve static HTML files from frontEnd 
 app.use("/", express.static(path.join(__dirname, "..", "frontEnd")));
 
-// GET route for dashboard routing - sends proper path for dashboard.html
-// Server serves the destination page in GET route (Fifth Action)
+// GET route for dashboard routing - sends path for dashboard.html
 app.get("/dashboard", (req, res) => {
     res.sendFile(path.join(__dirname, "..", "frontEnd" ,"dashboard.html"));
 });
@@ -64,9 +63,10 @@ app.post("/accountLogin", async (req, res) => {
 
         // Compare password hashes 
         const passwordMatch = await bcrypt.compare(password, hashedPassword);
+
         if (!passwordMatch) {
             console.error("Invalid Password. Please try again.");
-            res.send('Error Logging In. Please Try Again')
+            res.send('Error Logging In. Please Try Again'); // Should display an error alert vs a redirect
             return;
         } else {
             try {
@@ -74,7 +74,7 @@ app.post("/accountLogin", async (req, res) => {
                 res.redirect("/dashboard");
             } catch (err) {
                 console.error(err);
-                res.send('Error Logging In. Please try again.');
+                res.send('Error Logging In. Please try again.'); 
                 return;
             }
         }
