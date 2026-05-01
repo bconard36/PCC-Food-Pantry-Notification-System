@@ -19,7 +19,7 @@ const dotenv = require("dotenv");
 const Database = require("./Database.js");
 const User = require("./User.js")
 const saltRounds = 10;
-const path = require("path");
+const path = require("path"); // Built-in node module for handling file paths
 
 // Store express 
 const app = express();
@@ -47,14 +47,19 @@ app.post("/accountLogin", async (req, res) => {
     const username = req.body.username;
     // Compare username before password
     try {
+        // Store result of username query 
         let userCheck = await db.checkUser(username);
 
+        // Result will be an array
+        // If length is 0, invalid username
         if (userCheck.length === 0) {
             console.error("Invalid Username.")
             res.send('Error Logging In. Please try again.');
             return;
         }
 
+        // Retrieve hashedPassword from userCheck 
+        // First item in array [0], accessing the PasswordHash property
         const hashedPassword = userCheck[0].PasswordHash;
         const password = req.body.password;
 
@@ -66,7 +71,7 @@ app.post("/accountLogin", async (req, res) => {
             return;
         } else {
             try {
-                const user = await db.fetchUser(username);
+                // const user = await db.fetchUser(username); // Potential for session management - commented out for now. 
                 res.redirect("/dashboard");
             } catch (err) {
                 console.error(err);
