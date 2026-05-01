@@ -50,7 +50,7 @@ main {
     flex-direction: column;
     align-items: center;
     min-width: 300px;
-    margin-top: 35px;
+    margin-top: 40px;
 }
 
 .page-header {
@@ -188,9 +188,6 @@ main {
     }
 
     /* Spacing and Font Size of Heading Text Content */
-    .header-container {
-        margin-top: -50px;
-    }
 
     .main-header{
         font-size: 2.5rem;
