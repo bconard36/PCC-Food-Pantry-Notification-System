@@ -1,7 +1,7 @@
 /**============================================
  * Author: Billy Conard
  * Date: 04/30/2026
- * Overview: This file configures the server and defines the POSt route for handling
+ * Overview: This file configures the server and defines the POST route for handling
  * createAccount form submissions for the PCC Food Pantry Notification System.
  * 
  * Database credentials are managed through a .env file, with a corresponding
