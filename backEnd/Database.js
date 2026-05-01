@@ -30,7 +30,7 @@ module.exports = class Database {
         });
     }
 
-    // // Add User Method 
+    // Add User Method 
     async addUser(newUser) {
         try {
             let pool = await this.pool;
@@ -45,6 +45,36 @@ module.exports = class Database {
             return request;
         } catch (err) {
             console.error("DB Insert Error:", err);
+            throw err;
+        }
+    }
+
+    // Fetch User
+    async fetchUser(key) {
+        try {
+            let sql = this.sql;
+            let pool = await this.pool;
+            let records = await pool.request()
+                .input('key', sql.NVARCHAR(50), key)
+                .query('SELECT * FROM Users WHERE username = @key');
+            return records.recordset;
+        } catch (err) {
+            console.error(err);
+            throw err;
+        }
+    }
+
+    // Validate Username
+    async checkUser(username) {
+        try {
+            let sql = this.sql;
+            let pool = await this.pool;
+            let records = await pool.request()
+                .input('Username', sql.NVARCHAR(50), username)
+                .query('SELECT Username, PasswordHash FROM Users WHERE Username = @username')
+            return records.recordset;
+        } catch (err) {
+            console.error(err);
             throw err;
         }
     }
