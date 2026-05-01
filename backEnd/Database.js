@@ -26,20 +26,21 @@ module.exports = class Database {
     }
 
     // // Add User Method 
-    // async addUser(NewUser) {
-    //     try {
-    //         let pool = await this.pool;
-    //         let request = await pool.request()
-    //                         .input("Username", this.sql.NVARCHAR(50), NewUser.Username)
-    //                         .input("FirstName", this.sql.NVARCHAR(50), NewUser.FirstName)
-    //                         .input("LastName", this.sql.NVARCHAR(50), NewUser.LastName)
-    //                         .input("Email", this.sql.NVARCHAR(255), NewUser.Email)
-    //                         .input("PasswordHash", this.sql.NVARCHAR(255), NewUser.PasswordHash)
-    //                         .input("Role", this.sql.NVARCHAR(20), NewUser.Role)
-    //                         .query("INSERT INTO Users (Username, FirstName, LastName, Email, PasswordHash, Role) VALUES (@Username, @FirstName, @LastName, @Email, @PasswordHash, @Role);");
-    //         return request;
-    //     } catch (err) {
-    //         console.log(err);
-    //     }
-    // }
+    async addUser(newUser) {
+        try {
+            let pool = await this.pool;
+            let request = await pool.request()
+                            .input("Username", this.sql.NVARCHAR(50), newUser.username)
+                            .input("FirstName", this.sql.NVARCHAR(50), newUser.firstName)
+                            .input("LastName", this.sql.NVARCHAR(50), newUser.lastName)
+                            .input("Email", this.sql.NVARCHAR(255), newUser.email)
+                            .input("PasswordHash", this.sql.NVARCHAR(255), newUser.hashedPassword)
+                            .input("Role", this.sql.NVARCHAR(20), newUser.role)
+                            .query("INSERT INTO Users (Username, FirstName, LastName, Email, PasswordHash, Role) VALUES (@Username, @FirstName, @LastName, @Email, @PasswordHash, @Role);");
+            return request;
+        } catch (err) {
+            console.error("DB Insert Error:", err);
+            throw err;
+        }
+    }
 }
