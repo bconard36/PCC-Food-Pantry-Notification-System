@@ -12,11 +12,22 @@
 const express = require("express");
 const bodyParser = require("body-parser");
 const bcrypt = require("bcrypt");
+const dotenv = require("dotenv");
+const Database = require("./Database.js")
 const saltRounds = 10;
 const errorMsg = "Invalid Inputs. Please try again."
 
 // Store express 
 const app = express();
+
+const db = new Database();
+
+if (!db) {
+    console.error(error)
+} else {
+    console.log('Connected to Database!');
+}
+
 
 // Body-parser middleware 
 app.use(bodyParser.json());
@@ -25,7 +36,9 @@ app.use(bodyParser.urlencoded({ extended: false }));
 // Static middleware
 app.use("/", express.static(__dirname + "/../frontEnd"));
 
-// POST route for displaying hashed passwords
+
+
+// POST route for account form submission
 // FOR DEMO PURPOSES ONLY. Route will be modified. 
 app.post("/createAccount", async (req, res) => {
     // Validate password inputs first before hashing 
