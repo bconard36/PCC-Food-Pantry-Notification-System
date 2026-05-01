@@ -23,6 +23,7 @@ This is a collection of folders and files for Story 1 of our Food Pantry Notific
     - template.html: A boilerplate file for new page generation. It does not pertain to the template story for this project.
     - index.html: Login/Home Page 
     - create-account.html - Create Account page with form inputs
+    - dashboard.html - A landing page after account creation 
 
 - .env.example: template file for managing database environment variables through a .env file. Variable names are: 
     - DB_SERVER
@@ -54,7 +55,7 @@ This is a collection of folders and files for Story 1 of our Food Pantry Notific
 # When Running
 - Once a browser window is opened with the above URL, the PCC Food Pantry Login Page will appear. 
 - This application features client-side input validation, menu toggles, real-time password matching, and a static page served through an Express server to the browser on the create account form submission.
-- When on the Create Account page, user data may be input and inserted into the specified Database by filling out the required fields and clicking "Create Account". If successful, a plain text message will appear on the next page. If not, a plain text error message will appear instead. 
+- When on the Create Account page, user data may be input and inserted into the specified Database by filling out the required fields and clicking "Create Account". If successful, a dashboard.html page will appear with a "Welcome, User" message. If not, an error message will appear in the browser and console of code editor.
 
 # Tools Used 
 - VS Code 
