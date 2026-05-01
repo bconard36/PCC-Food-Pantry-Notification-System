@@ -1,0 +1,21 @@
+/* ======================================================================================================
+Dashboard.css
+Author: Billy Conard
+Date: 05/01/2026
+Description: This CSS file contains the style rules for the dashboard page of the PCC Food Pantry
+Notification System project. This is a bare bones style sheet at this point, used to show the server routing
+after accounts have been created and proper login credentials are entered. 
+====================================================================================================== */
+
+.welcome-message-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.welcome-message {
+    font-size: 2rem
+}
