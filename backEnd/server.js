@@ -36,12 +36,14 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use("/", express.static(path.join(__dirname, "..", "frontEnd")));
 
 // GET route for dashboard routing - sends proper path for dashboard.html
+// Server serves the destination page in GET route (Fifth Action)
 app.get("/dashboard", (req, res) => {
     res.sendFile(path.join(__dirname, "..", "frontEnd" ,"dashboard.html"));
 });
 
 
 // POST route for account form submission
+// Browser submits from data via POST (First Action)
 app.post("/createAccount", async (req, res) => {
 
     // Constants for Form Data
@@ -57,6 +59,7 @@ app.post("/createAccount", async (req, res) => {
     // Pass "Subscriber" in for the role because a user cannot select their own
     const role = "Subscriber";
 
+    // Server processes the form data (Second Action)
     // Validate password inputs first before hashing
     if (password !== confirmPassword) {
         console.log("Invalid Inputs. Please try again.");
@@ -95,7 +98,7 @@ app.post("/createAccount", async (req, res) => {
      */
     try {
         await db.addUser(user); // Invoke addUser() from Database.js
-        return res.redirect("/dashboard")
+        return res.redirect("/dashboard")  // Server sends a redirect response (Third Action), then browser redirects with an automatic GET request (Fourth Action)
     } catch (err) {
         console.error("User creation failed:", err)
         return res.send("User creation failed. Email or username may already exist.")
