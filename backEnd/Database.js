@@ -1,10 +1,15 @@
-/**
+/**================================================================================
  * Database.js
  * Author: Billy Conard
  * Date: 04/30/2026
- * Overview: This file defines a database class and holds query logic. Will be expanded
- * once tables are created
- */
+ * Overview: This file defines the Database class, which establishes a connection
+ * to the database using credentials stored in a .env file. It also includes methods for 
+ * interacting with the database, such as adding new users.
+ * 
+ * Parameterized queries are used to protect against SQL injection and 
+ * maintain data integrity. Passwords are securely stored as hashes, and 
+ * plain text passwords are never stored. 
+ =================================================================================*/
 // Store DB credentials in a .env file and require module
 require('dotenv').config();
 // Define a database class

@@ -1,3 +1,12 @@
+/**
+ * User.js
+ * Author: Billy Conard
+ * Date: 04/30/2026
+ * Overview: This file defines the User class, which represents a user account. 
+ * It receives validated form data from the createAccount POST route and 
+ * stores user credentials, including a hashed password.
+ */
+
 module.exports = class User {
     constructor(firstName, lastName, username, email, hashedPassword, role) { // Only pass hashed password
         this.firstName = firstName;
