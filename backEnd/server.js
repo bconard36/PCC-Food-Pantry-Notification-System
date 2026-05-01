@@ -1,11 +1,14 @@
 /**============================================
  * Author: Billy Conard
- * Date: 04/27/2026
- * Overview: This file contains the password hashing algorithms for PCC's Food Pantry
- * Notification System. Express, bcrypt, and bodyparser are external modules specified in package.json. 
- * node_modules folder is part of .gitignore, so no installation needed upon execution. 
- * NOTE: The password hashing route will be changed as more functionality is added.
- *    - The route to /createAccount is for demo purposes only 
+ * Date: 04/30/2026
+ * Overview: This file configures the server and defines the POSt route for handling
+ * createAccount form submissions for the PCC Food Pantry Notification System.
+ * 
+ * Database credentials are managed through a .env file, with a corresponding
+ * .env.example file provided as a setup reference.
+ * 
+ * The current implementation routes successful submissions to a static HTML
+ * page, with plans to transition to a dynamic dashboard in future development. 
  ============================================*/
 
 // Require & Store Global Modules and Constants
@@ -21,6 +24,7 @@ const errorMsg = "Invalid Inputs. Please try again."
 // Store express 
 const app = express();
 
+// Store Database
 const db = new Database();
 
 
@@ -35,21 +39,31 @@ app.use("/", express.static(__dirname + "/../frontEnd"));
 // POST route for account form submission
 app.post("/createAccount", async (req, res) => {
 
-    // Validate password inputs first before hashing 
+    // Constants for Form Data
+    // Bracket notation used when necessary (i.e. hyphenated form names)
     const firstName = req.body["first-name"];
     const lastName = req.body["last-name"];
     const username = req.body.username;
     const email = req.body.email;
     const password = req.body.password;
     const confirmPassword = req.body["confirm-password"];
+    // Default role is Subscriber in Users table 
+    // CHECK CONSTRAINTS added to Role column in users table 
+    // Pass "Subscriber" in for the role because a user cannot select their own
     const role = "Subscriber";
+
+    // Validate password inputs first before hashing
     if (password !== confirmPassword) {
         console.log(errorMsg);
         return res.send("Passwords do not match.");
     }
-
+    /**
+     * Hash the password and return the hash
+     * Try/catch blocks for async bcrypt.hash method
+     * Await needed to ensure proper error handling and hashing 
+     * Store hashedPassword OUTSIDE of try/catch
+     */
     let hashedPassword;
-    // Try/catch blocks for async bcrypt.hash method
     try {
         hashedPassword = await bcrypt.hash(confirmPassword, saltRounds);
     } catch (err) {
@@ -58,6 +72,11 @@ app.post("/createAccount", async (req, res) => {
         return;
     }
 
+    /**
+     * Create a new User using the User constructor
+     * Only store the hashed password
+     * Remember to pass in role
+     */
     const user = new User(
         firstName, 
         lastName, 
@@ -65,9 +84,13 @@ app.post("/createAccount", async (req, res) => {
         email, 
         hashedPassword, 
         role);
-
+    /**
+     * Need to use AWAIT here! db cannot add user until email and 
+     * username strings are validated as unique, so try to add the user
+     * but await the results before executing.
+     */
     try {
-        await db.addUser(user);
+        await db.addUser(user); // Invoke addUser() from Database.js
         return res.send("Success! New User Created!")
     } catch (err) {
         console.error("User creation failed:", err)
