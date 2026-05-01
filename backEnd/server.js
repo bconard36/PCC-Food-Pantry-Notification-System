@@ -35,6 +35,11 @@ app.use(bodyParser.urlencoded({ extended: false }));
 // Static middleware
 app.use("/", express.static(__dirname + "/../frontEnd"));
 
+// GET route for dashboard routing 
+app.get("/dashboard", async (req, res) => {
+    res.redirect("/dashboard");
+})
+
 
 // POST route for account form submission
 app.post("/createAccount", async (req, res) => {
@@ -90,7 +95,7 @@ app.post("/createAccount", async (req, res) => {
      */
     try {
         await db.addUser(user); // Invoke addUser() from Database.js
-        return res.send("Success! New User Created!")
+        return res.redirect("/dashboard")
     } catch (err) {
         console.error("User creation failed:", err)
         return res.send("User creation failed. Email or username may already exist.")
