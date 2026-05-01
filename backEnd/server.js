@@ -19,7 +19,6 @@ const dotenv = require("dotenv");
 const Database = require("./Database.js");
 const User = require("./User.js")
 const saltRounds = 10;
-const errorMsg = "Invalid Inputs. Please try again."
 const path = require("path");
 
 // Store express 
@@ -34,11 +33,11 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 
 // Static middleware
-app.use("/static", express.static(path.join(__dirname + "/../frontEnd")));
+app.use("/", express.static(path.join(__dirname, "..", "frontEnd")));
 
 // GET route for dashboard routing 
 app.get("/dashboard", (req, res) => {
-    res.sendFile(path.join(__dirname ,"/../frontEnd/dashboard.html"));
+    res.sendFile(path.join(__dirname, "..", "frontEnd" ,"dashboard.html"));
 });
 
 
@@ -60,7 +59,7 @@ app.post("/createAccount", async (req, res) => {
 
     // Validate password inputs first before hashing
     if (password !== confirmPassword) {
-        console.log(errorMsg);
+        console.log("Invalid Inputs. Please try again.");
         return res.send("Passwords do not match.");
     }
     /**
