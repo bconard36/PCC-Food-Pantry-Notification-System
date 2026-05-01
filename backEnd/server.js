@@ -42,6 +42,44 @@ app.get("/dashboard", (req, res) => {
 });
 
 
+// POST route for account login 
+app.post("/accountLogin", async (req, res) => {
+    const username = req.body.username;
+    // Compare username before password
+    try {
+        let userCheck = await db.checkUser(username);
+
+        if (userCheck.length === 0) {
+            console.error("Invalid Username.")
+            res.send('Error Logging In. Please try again.');
+            return;
+        }
+
+        const hashedPassword = userCheck[0].PasswordHash;
+        const password = req.body.password;
+
+        // Compare password hashes 
+        const passwordMatch = await bcrypt.compare(password, hashedPassword);
+        if (!passwordMatch) {
+            console.error("Invalid Password. Please try again.");
+            res.send('Error Logging In. Please Try Again')
+            return;
+        } else {
+            try {
+                const user = await db.fetchUser(username);
+                res.redirect("/dashboard");
+            } catch (err) {
+                console.error(err);
+                res.send('Error Logging In. Please try again.');
+                return;
+            }
+        }
+    } catch (err) {
+        console.error(err);
+        throw err;
+    }
+});
+
 // POST route for account form submission
 // Browser submits from data via POST (First Action)
 app.post("/createAccount", async (req, res) => {
@@ -98,7 +136,7 @@ app.post("/createAccount", async (req, res) => {
      */
     try {
         await db.addUser(user); // Invoke addUser() from Database.js
-        return res.redirect("/dashboard")  // Server sends a redirect response (Third Action), then browser redirects with an automatic GET request (Fourth Action)
+        return res.redirect("/index.html")  // Server sends a redirect response (Third Action), then browser redirects with an automatic GET request (Fourth Action)
     } catch (err) {
         console.error("User creation failed:", err)
         return res.send("User creation failed. Email or username may already exist.")
