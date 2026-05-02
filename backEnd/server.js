@@ -66,15 +66,15 @@ app.post("/accountLogin", async (req, res) => {
 
         if (!passwordMatch) {
             console.error("Invalid Password. Please try again.");
-            res.send('Error Logging In. Please Try Again'); // Should display an error alert vs a redirect
+            res.sendStatus(401); 
             return;
         } else {
             try {
                 // const user = await db.fetchUser(username); // Potential for session management - commented out for now. 
-                res.redirect("/dashboard");
+                res.sendStatus(200); // Send success message instead of route - client-side JS handles routes
             } catch (err) {
                 console.error(err);
-                res.send('Error Logging In. Please try again.'); 
+                res.sendStatus(401); 
                 return;
             }
         }
