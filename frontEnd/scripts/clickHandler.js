@@ -17,21 +17,26 @@ if (signUpButton) {
 const loginForm = document.getElementById("login-form");
 loginForm.addEventListener("submit", async (event) => {
     try {
-        let result;
-        let response;
         event.preventDefault();
 
         const formData = new FormData(loginForm);
+        const formValues = Object.fromEntries(formData.entries());
 
-        fetch("/accountLogin", {
+        let response = await fetch("/accountLogin", {
             method: "POST",
-            body: formData
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(formValues)
         })
-        .then(response => response.text())
-        .then(result => {
+        let result = await response.text();
+        
+        if (!response.ok) {
             alert(result);
-            this.reset();
-        });
+            loginForm.reset();
+        } else {
+            window.location.href = "/dashboard";
+        }
     } catch (err) {
         console.error(err);
     }
