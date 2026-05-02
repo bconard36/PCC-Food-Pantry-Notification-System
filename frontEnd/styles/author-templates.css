@@ -1,59 +1,54 @@
 /* ======================================================================================================
 Specific styles for the Template Authoring Tool.
-Features a 2-column Grid for 1080p fit, semantic coloring, and creative UI elevation.
+Precisely styled to match the unified flat container structure of the review.css log page,
+now heavily utilizing the "blue table header" aesthetic for its structural panels.
 ====================================================================================================== */
-
 main {
     flex-grow: 1;
-    padding-top: 100px;
+    padding-top: 65px; /* Matches fixed header height */
     padding-bottom: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
-
 /* ==============================================
-   MAIN CONTAINER (Strict Height for 1080p fit)
+   MAIN CONTAINER (Matches log-container)
 ============================================== */
 .authoring-container {
-    background-color: transparent;
+    background-color: #ffffff;
     width: 95%;
-    max-width: 1400px;
-    height: calc(100vh - 150px);
-    min-height: 600px;
+    max-width: 1175px; /* Exact match to log-container width */
+    padding: 20px 35px; /* Exact match to log-container padding */
+    margin: auto; /* Vertically and horizontally centers precisely */
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
     display: flex;
     flex-direction: column;
 }
 
-/* Header Area */
-.authoring-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #fff;
-    padding: 15px 25px;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-    margin-bottom: 20px;
-    flex-shrink: 0;
-}
-
 .page-title {
-    font-size: 1.8rem;
+    font-size: 1.5rem; 
     font-weight: 700;
+    margin-bottom: 15px; 
+    text-align: center;
     color: #0080AA;
-    margin: 0;
 }
 
-.saved-templates-group {
+/* Header Area specifically for template controls */
+.controls-section {
+    display: flex;
+    justify-content: flex-end; /* Pushes the dropdown to the right like a typical tool action */
+    align-items: center;
+    margin-bottom: 20px;
+}
+.authoring-controls {
     display: flex;
     align-items: center;
     gap: 15px;
 }
-
-.saved-templates-group label {
+.authoring-controls label {
     font-weight: bold;
-    color: #444;
+    color: #000;
     font-size: 0.95rem;
     white-space: nowrap;
 }
@@ -63,43 +58,40 @@ main {
 ============================================== */
 .custom-select {
     position: relative;
-    width: 300px; /* Default width for header dropdown */
+    width: 300px;
 }
-
 .tags-section .custom-select {
-    width: 100%; /* Tags dropdown fills space */
+    width: 100%;
 }
-
 .select-selected {
-    background-color: #fff;
-    padding: 10px 15px;
+    background-color: #F4F9FB;
+    padding: 8px 12px;
     border: 1px solid #D1D5DB;
-    border-radius: 5px;
-    font-size: 0.95rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
     cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
     user-select: none;
     transition: all 0.2s;
+    color: #0080AA;
+    font-weight: bold;
 }
-
 .select-selected:hover {
-    border-color: #0080AA;
+    border-color: #9CA3AF;
 }
-
 .select-selected:after {
     content: "▼";
-    font-size: 0.7rem;
-    color: #666;
+    font-size: 0.6rem;
+    color: #0080AA;
 }
-
 .select-items {
     position: absolute;
     background-color: #fff;
     border: 1px solid #0080AA;
-    border-radius: 5px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     top: 100%;
     left: 0;
     right: 0;
@@ -108,31 +100,27 @@ main {
     overflow-y: auto;
     margin-top: 4px;
 }
-
 .select-hide {
     display: none;
 }
-
 .select-item {
-    padding: 10px 15px;
+    padding: 8px 12px;
     cursor: pointer;
     border-bottom: 1px solid #F3F4F6;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     transition: background-color 0.2s;
+    color: #333;
 }
-
 .select-item:last-child {
     border-bottom: none;
 }
-
 .select-item:hover {
     background-color: #EBF4F7;
     color: #0080AA;
 }
-
 .delete-icon {
     background: none;
     border: none;
@@ -145,57 +133,46 @@ main {
     border-radius: 4px;
     transition: all 0.2s;
 }
-
 .delete-icon:hover {
     color: #DC2626;
     background-color: #FEF2F2;
 }
 
 /* ==============================================
-   GRID LAYOUT (2 Columns)
+   PANEL ARCHITECTURE (Mimics Review Table Header)
 ============================================== */
 .form-body-grid {
     display: grid;
-    grid-template-columns: 1fr 1.6fr;
-    gap: 25px;
+    grid-template-columns: 320px 1fr;
+    gap: 30px;
     flex-grow: 1;
     min-height: 0;
 }
-
-.left-col, 
-.right-col {
+.content-panel {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+}
+.panel-header {
+    background-color: #0080AA;
+    color: white;
+    padding: 10px 15px;
+    font-size: 0.9rem; /* Matches review table th font-size */
+    font-weight: bold;
+    margin: 0;
+    text-align: center;
+}
+.panel-body {
+    padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    min-height: 0;
+    flex-grow: 1;
 }
-
-/* Semantic Cards */
-.semantic-card {
-    background: #fff;
-    padding: 25px;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    border-top: 4px solid #EBF4F7;
-}
-
-.primary-card {
-    border-top-color: #0080AA;
-}
-
-.tools-card {
-    border-top-color: #6B7280;
-    flex-grow: .77;
-    height: 75px!important;
-}
-
-.editor-card { 
-    border-top-color: #0080AA;
-    flex-grow: .97;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-} 
 
 /* ==============================================
    FORM ELEMENTS
@@ -205,48 +182,60 @@ main {
     flex-direction: column;
     gap: 8px;
 }
-
 .form-group label {
-    font-weight: 700;
+    font-weight: bold;
     color: #374151;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
 }
-
 .form-control {
     width: 100%;
-    padding: 10px 15px;
+    padding: 10px 12px;
     border: 1px solid #D1D5DB;
-    border-radius: 5px;
-    font-size: 0.95rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
     font-family: inherit;
     transition: all 0.2s;
 }
-
 .form-control:focus {
     outline: none;
     border-color: #0080AA;
     box-shadow: 0 0 0 3px rgba(0, 128, 170, 0.15);
 }
-
 .input-with-button {
     display: flex;
     gap: 10px;
+    align-items: stretch;
 }
-
 .btn-insert {
-    background-color: #EBF4F7;
-    color: #0080AA;
-    border: 1px solid #0080AA;
-    padding: 0 20px;
-    border-radius: 5px;
+    background-color: #0080AA;
+    color: #fff;
+    border: none;
+    padding: 0 15px;
+    border-radius: 4px;
+    font-size: 0.85rem;
     font-weight: bold;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
-
 .btn-insert:hover {
-    background-color: #0080AA;
-    color: #FFF;
+    background-color: #005F80;
+}
+.btn-library {
+    background-color: #F4F9FB;
+    color: #0080AA;
+    border: 1px solid #0080AA;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.btn-library:hover {
+    background-color: #EBF4F7;
 }
 
 /* Drag and Drop Zone */
@@ -254,7 +243,7 @@ main {
     border: 2px dashed #9CA3AF;
     background-color: #F9FAFB;
     border-radius: 6px;
-    padding: 25px 20px;
+    padding: 30px 20px;
     text-align: center;
     color: #4B5563;
     cursor: pointer;
@@ -265,17 +254,15 @@ main {
     justify-content: center;
     flex-grow: 1;
 }
-
-.dnd-zone:hover {
+.dnd-zone:hover, .dnd-zone.drag-over {
     background-color: #EBF4F7;
     border-color: #0080AA;
 }
-
 .dnd-zone p {
-    margin: 0;
-    font-weight: 600;
+    margin: 10px 0 5px 0;
+    font-weight: 700;
+    color: #0080AA;
 }
-
 .dnd-zone span {
     font-size: 0.8rem;
     color: #6B7280;
@@ -285,25 +272,30 @@ main {
 /* ==============================================
    EDITOR (Quill Vertically Stretches)
 ============================================== */
+.editor-group { 
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 400px;
+} 
 #toolbar-container {
     border: 1px solid #D1D5DB;
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
-    background-color: #F3F4F6;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    background-color: #F9FAFB;
+    border-bottom: none;
 }
-
 #editor {
     flex-grow: 1;
     min-height: 0;
     overflow-y: auto;
     border: 1px solid #D1D5DB;
-    border-bottom-left-radius: 5px;
-    border-bottom-right-radius: 5px;
-    border-top: none;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+    border-top: 1px solid #D1D5DB;
     font-family: inherit;
-    font-size: 1rem;
+    font-size: 0.95rem;
 }
-
 /* Override base.css to ensure default editor text is black */
 .ql-editor p, 
 .ql-editor li {
@@ -311,59 +303,54 @@ main {
 }
 
 /* ==============================================
-   ACTION BUTTONS
+   ACTION BUTTONS (PILL STYLING)
 ============================================== */
 .form-actions {
     display: flex;
     justify-content: flex-end;
     gap: 15px;
     flex-shrink: 0;
+    margin-top: auto; /* Pushes buttons to the bottom of the panel-body */
+    padding-top: 15px;
 }
-
-.btn-semantic-danger {
-    background-color: #FEF2F2;
-    color: #DC2626;
-    border: 1px solid #FCA5A5;
-    padding: 10px 30px;
-    border-radius: 5px;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.btn-semantic-danger:hover {
-    background-color: #FEE2E2;
-    border-color: #EF4444;
-}
-
-/* Brand Blue Save Button */
-.btn-semantic-brand {
-    background-color: #0080AA;
-    color: #fff;
-    border: none;
-    box-shadow: 0 4px 6px rgba(0, 128, 170, 0.2);
-    padding: 10px 40px;
-    border-radius: 5px;
-    font-size: 1rem;
-    font-weight: bold;
+.btn-clear {
+    background-color: #fff;
+    color: #0080AA;
+    border: 2px solid #0080AA;
+    padding: 8px 30px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
     cursor: pointer;
     transition: background-color 0.2s;
 }
-
-.btn-semantic-brand:hover {
+.btn-clear:hover {
+    background-color: #F4F9FB;
+}
+.btn-save {
+    background-color: #0080AA;
+    color: #fff;
+    border: 2px solid #0080AA;
+    padding: 8px 30px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.btn-save:hover {
     background-color: #005F80;
+    border-color: #005F80;
 }
 
 /* ==============================================
-   DELETE MODAL (Fixed Styling)
+   MODALS
 ============================================== */
 .modal-overlay {
     position: fixed; top: 0; left: 0; right: 0; bottom: 0;
     background: rgba(0,0,0,0.6); display: none; 
     justify-content: center; align-items: center; z-index: 1000;
 }
-
 .delete-modal {
     width: 420px;
     text-align: center;
@@ -374,7 +361,6 @@ main {
     display: flex;
     flex-direction: column;
 }
-
 .delete-header {
     background: #DC2626;
     color: white;
@@ -385,32 +371,36 @@ main {
     font-size: 1.4rem;
     font-weight: bold;
 }
-
+.modal-header {
+    background: #0080AA;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
 .modal-close {
     cursor: pointer;
     font-size: 1.6rem;
     line-height: 1;
     color: #fff;
 }
-
 .delete-body {
     padding: 30px 20px;
     background: #fff;
 }
-
-/* Overrides base.css so modal text isn't blue */
 .delete-body p {
     font-size: 1.1rem;
     color: #333 !important;
     margin: 0;
     line-height: 1.5;
 }
-
 .delete-body strong {
     color: #000;
     font-weight: 800;
 }
-
 .delete-footer {
     background: #F9FAFB;
     padding: 15px 20px;
@@ -419,83 +409,124 @@ main {
     gap: 15px;
     border-top: 1px solid #E5E7EB;
 }
-
-/* Specific solid buttons for this modal */
 .btn-solid-danger {
     background-color: #DC2626;
     color: #fff;
     border: none;
     padding: 10px 25px;
-    border-radius: 5px;
+    border-radius: 4px;
     font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
     transition: background-color 0.2s;
 }
-
 .btn-solid-danger:hover {
     background-color: #B91C1C;
 }
-
 .btn-cancel-modal {
     background-color: #fff;
     color: #4B5563;
     border: 1px solid #D1D5DB;
     padding: 10px 25px;
-    border-radius: 5px;
+    border-radius: 4px;
     font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
     transition: all 0.2s;
 }
-
 .btn-cancel-modal:hover {
     background-color: #F3F4F6;
     color: #111;
     border-color: #9CA3AF;
 }
 
+/* Image Library Modal Specifics */
+.library-modal {
+    width: 600px;
+    max-height: 80vh;
+    background: #fff;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.library-body {
+    padding: 20px;
+    overflow-y: auto;
+    background: #F9FAFB;
+}
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 15px;
+}
+.library-item {
+    border: 2px solid transparent;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 120px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: border-color 0.2s;
+}
+.library-item img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+.library-item:hover {
+    border-color: #0080AA;
+}
+.library-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #6B7280;
+    padding: 40px 0;
+    font-size: 0.95rem;
+}
+
 /* ==============================================
    MOBILE RESPONSIVE
 ============================================== */
-@media (max-width: 950px) {
+@media (max-width: 1000px) {
     .authoring-container {
-        height: auto;
-        min-height: unset;
-        padding: 15px 10px;
         width: 100%;
+        margin-top: 0;
+        border-radius: 0;
+        padding: 20px 15px;
     }
-
-    .authoring-header {
+    .controls-section {
+        justify-content: flex-start;
+    }
+    .authoring-controls {
         flex-direction: column;
         align-items: flex-start;
-        gap: 15px;
-    }
-
-    .saved-templates-group, .custom-select {
+        gap: 10px;
         width: 100%;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 5px;
     }
-
+    .authoring-controls .custom-select {
+        width: 100%;
+    }
     .form-body-grid {
         grid-template-columns: 1fr;
         display: flex;
         flex-direction: column;
     }
-
     #editor {
         flex-grow: unset;
         height: 350px;
     }
-
     .form-actions {
         flex-direction: column;
     }
-
-    .btn-semantic-danger, 
-    .btn-semantic-brand {
+    .btn-clear, .btn-save {
         width: 100%;
+    }
+    .library-modal {
+        width: 95%;
     }
 }

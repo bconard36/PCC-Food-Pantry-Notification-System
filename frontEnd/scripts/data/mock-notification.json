@@ -1,37 +1,31 @@
-[{ 
-        "datetime": "2026-4-20<br>08:00 AM", 
-        "subject": "Apples<br>Arrived", 
-        "staff": "Jane<br>(Manager)", 
-        "sentTo": "150 subs" 
-    },
-    { 
-        "datetime": "2026-4-15<br>02:30 PM", 
-        "subject": "Bread Drop", 
-        "staff": "John (Temp)", 
-        "sentTo": "145 subs" 
-    },
-    { 
-        "datetime": "2026-4-13<br>09:00 AM", 
-        "subject": "Thanksgiving<br>Hours", 
-        "staff": "Jane<br>(Manager)", 
-        "sentTo": "160 subs" 
-    },
-    { 
-        "datetime": "2026-4-6<br>09:00 AM", 
-        "subject": "Canned Goods", 
-        "staff": "Alex (Staff)", 
-        "sentTo": "155 subs" 
-    },
-    { 
-        "datetime": "2026-4-5<br>10:15 AM", 
-        "subject": "Temporary<br>Closure", 
-        "staff": "Alex (Staff)", 
-        "sentTo": "160 subs" 
-    },
-    { 
-        "datetime": "2026-3-31<br>02:30 PM", 
-        "subject": "Popular<br>Product", 
-        "staff": "Violet (Staff)", 
-        "sentTo": "142 subs" 
-    }
+[
+    { "id": "log-A", "datetime": "2026-4-20<br>08:00 AM", "subject": "Apples<br>Arrived", "template": "T1", "staff": "Jane<br>(Manager)", "sentTo": "150 subs", "message": "<h3 class=\"ql-align-center\">Fresh Apples Arrival!</h3><p><br></p><p>Hey <strong>[(FirstName)]</strong>,</p><p><br></p><p>We just got a shipment of beautiful, fresh local apples in! Drop by anytime between 9 AM and 4 PM to grab a bag.</p><p><br></p><p class=\"ql-align-right\">Best,</p><p class=\"ql-align-right\"><em>PCC Food Pantry</em></p>" },
+    { "id": "log-B", "datetime": "2026-4-15<br>02:30 PM", "subject": "Apples<br>Arrived", "template": "T1", "staff": "John (Temp)", "sentTo": "145 subs", "message": "<h3 class=\"ql-align-center\">Fresh Apples Arrival (Duplicate)</h3><p>We sent this message 5 days ago! Notice the same subject and template.</p>" },
+    { "id": "log-C", "datetime": "2026-4-13<br>09:00 AM", "subject": "Thanksgiving<br>Hours", "template": "T2", "staff": "Jane<br>(Manager)", "sentTo": "160 subs", "message": "<p class=\"ql-align-center\"><strong><u>Holiday Hours Notice</u></strong></p><p><br></p><p>Hello [(FullName)],</p><p>Please note that our schedule is altered for the upcoming holiday break.</p><p><br></p><p>Happy holidays to you and your loved ones!</p>" },
+    { "id": "log-D", "datetime": "2026-4-6<br>09:00 AM", "subject": "Canned Goods", "template": "T3", "staff": "Alex (Staff)", "sentTo": "155 subs", "message": "<p>Hey [(FirstName)],</p><p><br></p><p>Massive restock on canned goods today. Come check it out.</p><p><br></p><p class=\"ql-align-right\">- Alex</p>" },
+    { "id": "log-E", "datetime": "2026-4-5<br>10:15 AM", "subject": "Emergency Closure", "template": "T4", "staff": "Alex (Staff)", "sentTo": "160 subs", "message": "<h2 class=\"ql-align-center\">⚠️ PANTY CLOSED TODAY ⚠️</h2><p><br></p><p class=\"ql-align-center\">We are experiencing a maintenance issue and cannot open the pantry today.</p><p class=\"ql-align-center\">We will update you tomorrow morning.</p>" },
+    { "id": "log-F", "datetime": "2026-3-31<br>02:30 PM", "subject": "Popular<br>Product", "template": "T5", "staff": "Violet (Staff)", "sentTo": "142 subs", "message": "<p>Your requested item [(preferenceListItem)] has just arrived!</p><p><br></p><p>Please come pick it up by EOD tomorrow.</p>" },
+    { "id": "log-G", "datetime": "2026-4-19<br>11:00 AM", "subject": "Eggs Restocked", "template": "T6", "staff": "Alex (Staff)", "sentTo": "120 subs", "message": "<p>We have received a farm-fresh delivery of eggs. We are limiting to 1 carton per family right now.</p>" },
+    { "id": "log-H", "datetime": "2026-4-18<br>01:15 PM", "subject": "Milk Delivery", "template": "T7", "staff": "Jane<br>(Manager)", "sentTo": "135 subs", "message": "<p>Gallons of 2% and Whole Milk available in the coolers now.</p>" },
+    { "id": "log-I", "datetime": "2026-4-17<br>09:30 AM", "subject": "Fresh Veggies", "template": "T8", "staff": "Violet (Staff)", "sentTo": "140 subs", "message": "<p>Salad mix, carrots, cucumbers, and tomatoes are out on display.</p>" },
+    { "id": "log-J", "datetime": "2026-4-16<br>04:00 PM", "subject": "Pantry Open Late", "template": "T9", "staff": "John (Temp)", "sentTo": "155 subs", "message": "<p class=\"ql-align-center\"><strong>Extended Hours Today!</strong></p><p class=\"ql-align-center\">We will be open until 7:00 PM for late classes!</p>" },
+    { "id": "log-K", "datetime": "2026-4-14<br>08:45 AM", "subject": "Cereal Box Drop", "template": "T10", "staff": "Alex (Staff)", "sentTo": "110 subs", "message": "<p>Assorted cereals available.</p>" },
+    { "id": "log-L", "datetime": "2026-4-12<br>10:00 AM", "subject": "New Snacks", "template": "T11", "staff": "Violet (Staff)", "sentTo": "165 subs", "message": "<p>Chips, crackers, and fruit snacks are fully restocked for the kids.</p>" },
+    { "id": "log-M", "datetime": "2026-4-11<br>03:20 PM", "subject": "Weekend Hours", "template": "T12", "staff": "Jane<br>(Manager)", "sentTo": "170 subs", "message": "<p>We are testing weekend hours this term! Come see us Saturday from 9am to 1pm.</p>" },
+    { "id": "log-N", "datetime": "2026-4-10<br>11:30 AM", "subject": "Rice and Beans", "template": "T13", "staff": "John (Temp)", "sentTo": "145 subs", "message": "<p>Bulk staples are filled.</p>" },
+    { "id": "log-O", "datetime": "2026-4-9<br>02:00 PM", "subject": "Frozen Meals", "template": "T14", "staff": "Alex (Staff)", "sentTo": "130 subs", "message": "<p>Check the back freezers for new microwavable frozen dinner options.</p>" },
+    { "id": "log-P", "datetime": "2026-4-8<br>09:15 AM", "subject": "Fruit Cups", "template": "T15", "staff": "Violet (Staff)", "sentTo": "125 subs", "message": "<p>Fruit cups available at the front desk today.</p>" },
+    { "id": "log-Q", "datetime": "2026-4-7<br>01:45 PM", "subject": "Pasta Restock", "template": "T16", "staff": "Jane<br>(Manager)", "sentTo": "160 subs", "message": "<p>We received 500 lbs of assorted dry pasta. Come get some for your family!</p>" },
+    { "id": "log-R", "datetime": "2026-4-4<br>08:30 AM", "subject": "Emergency Closure", "template": "T4", "staff": "Jane<br>(Manager)", "sentTo": "180 subs", "message": "<p class=\"ql-align-center\">The power is currently out on campus. Pantry is closed.</p>" },
+    { "id": "log-S", "datetime": "2026-3-20<br>10:45 AM", "subject": "Emergency Closure", "template": "T4", "staff": "Jane<br>(Manager)", "sentTo": "180 subs", "message": "<p>This is a Standard Duplicate (Same Subject/Template, > 7 Days Apart).</p>" },
+    { "id": "log-T", "datetime": "2026-4-2<br>03:00 PM", "subject": "Peanut Butter", "template": "T17", "staff": "Alex (Staff)", "sentTo": "150 subs", "message": "<p>Peanut butter and jelly jars are fully restocked in aisle 2.</p>" },
+    { "id": "log-U", "datetime": "2026-4-1<br>12:00 PM", "subject": "Bread Donation", "template": "T18", "staff": "John (Temp)", "sentTo": "140 subs", "message": "<p>Huge donation from Dave's Killer Bread just arrived!</p>" },
+    { "id": "log-V", "datetime": "2026-3-30<br>09:00 AM", "subject": "Morning Coffee", "template": "T19", "staff": "Violet (Staff)", "sentTo": "115 subs", "message": "<p>We have a fresh batch of ground coffee bags available.</p>" },
+    { "id": "log-W", "datetime": "2026-3-29<br>02:30 PM", "subject": "Granola Bars", "template": "T20", "staff": "Alex (Staff)", "sentTo": "135 subs", "message": "<p>Granola and protein bars are loaded up!</p>" },
+    { "id": "log-X", "datetime": "2026-3-28<br>11:15 AM", "subject": "Canned Soup", "template": "T21", "staff": "John (Temp)", "sentTo": "145 subs", "message": "<p>Assorted canned soups ready for pickup. Perfect for this rainy weather.</p>" },
+    { "id": "log-Y", "datetime": "2026-3-27<br>04:20 PM", "subject": "Early Closing", "template": "T22", "staff": "Jane<br>(Manager)", "sentTo": "160 subs", "message": "<p>We are closing 30 minutes early today for a staff meeting.</p>" },
+    { "id": "log-Z", "datetime": "2026-3-26<br>10:00 AM", "subject": "Hygiene Products", "template": "T23", "staff": "Violet (Staff)", "sentTo": "175 subs", "message": "<p>Toothpaste, soap, and shampoo are now available in the personal care section.</p>" },
+    { "id": "log-AA", "datetime": "2026-4-26<br>08:30 AM", "subject": "Campus Event", "template": "T98", "staff": "John (Temp)", "sentTo": "120 subs", "message": "<p>This is a standard warning, simply logging recent volume (sent on April 26).</p>" },
+    { "id": "log-BB", "datetime": "2026-4-25<br>09:00 AM", "subject": "New Produce", "template": "T99", "staff": "Alex (Staff)", "sentTo": "130 subs", "message": "<p>This is a standard warning, simply logging recent volume (sent on April 25).</p>" },
+    { "id": "log-CC", "datetime": "2026-4-24<br>10:00 AM", "subject": "Milk Delivery", "template": "T7", "staff": "Jane<br>(Manager)", "sentTo": "135 subs", "message": "<p>Second Milk Delivery this week! This forms a Serious Duplicate Group with the April 18th log.</p>" }
 ]

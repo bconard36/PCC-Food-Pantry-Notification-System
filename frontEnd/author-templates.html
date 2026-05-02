@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +8,6 @@
     <link rel="stylesheet" href="styles/author-templates.css">
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
 </head>
-
 <body>
     <div class="bg-fixed"></div>
     <header>
@@ -33,7 +31,6 @@
                 </svg>
             </div>
         </div>
-
         <nav class="nav-menu student-nav" hidden>
             <ul>
                 <li><a href="">My Notifications</a></li>
@@ -41,7 +38,6 @@
                 <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li>
             </ul>
         </nav>
-
         <div class="user-menu" id="user-menu" hidden>
             <ul>
                 <li><a href="">Account Settings</a></li> 
@@ -50,78 +46,73 @@
             </ul>
         </div>
     </header>
-
     <main>
         <div class="authoring-container">
-            <div class="authoring-header">
-                <h2 class="page-title">Template Authoring Tool</h2>
-                <div class="saved-templates-group">
+            <h2 class="page-title">Template Authoring Tool</h2>
+            
+            <div class="controls-section">
+                <div class="authoring-controls">
                     <label>Load Template Database:</label>
-                    
-                    <!-- CUSTOM SAVED TEMPLATES DROPDOWN -->
-                    <div class="custom-select" id="template-dropdown">
+                    <div class="custom-select" id="template-dropdown" style="width: 260px;">
                         <div class="select-selected" id="template-selected-text">-- Select a Saved Template --</div>
                         <div class="select-items select-hide" id="template-list">
-                            <!-- Items populated dynamically from mock-templates.json -->
+                            <!-- Items populated dynamically -->
                         </div>
                     </div>
-                    
                 </div>
             </div>
-
+            
             <div class="form-body-grid">
-                <!-- Left Column -->
-                <div class="left-col">
-                    <div class="semantic-card primary-card">
+                <!-- Left Column (Settings Panel) -->
+                <div class="content-panel left-panel">
+                    <div class="panel-header">Template Details</div>
+                    <div class="panel-body">
                         <div class="form-group">
                             <label for="template-id">Template Identifier</label>
                             <input type="text" id="template-id" class="form-control" placeholder="e.g., Produce Drop Template">
                         </div>
-                        <div class="form-group" style="margin-top: 15px;">
+                        
+                        <div class="form-group" style="margin-top: 5px;">
                             <label for="subject-line">Subject Line</label>
                             <input type="text" id="subject-line" class="form-control" placeholder="e.g., Fresh Produce Arriving Tomorrow!">
                         </div>
-                    </div>
-
-                    <div class="semantic-card tools-card">
-                        <div class="form-group tags-section">
+                        
+                        <div class="form-group tags-section" style="margin-top: 10px;">
                             <label>Available Tags</label>
                             <div class="input-with-button">
-                                
-                                <!-- CUSTOM AVAILABLE TAGS DROPDOWN -->
                                 <div class="custom-select" id="tags-dropdown" style="flex-grow: 1;">
-                                    <div class="select-selected" id="tags-selected-text">[(FullName)] - Full Name</div>
+                                    <div class="select-selected" id="tags-selected-text">Loading Tags...</div>
                                     <div class="select-items select-hide" id="tags-list">
-                                        <div class="select-item tag-item" data-value="[(FullName)]">[(FullName)] - Full Name</div>
-                                        <div class="select-item tag-item" data-value="[(FirstName)]">[(FirstName)] - First Name</div>
-                                        <div class="select-item tag-item" data-value="[(Count)]">[(Count)] - Count</div>
-                                        <div class="select-item tag-item" data-value="[(Date)]">[(Date)] - Date</div>
-                                        <div class="select-item tag-item" data-value="[(FlyerLink)]">[(FlyerLink)] - Flyer Link</div>
+                                        <!-- Injected Dynamically From tags.json -->
                                     </div>
                                 </div>
-
                                 <button type="button" class="btn-insert" id="insert-tag-btn">Insert</button>
                             </div>
                         </div>
-
-                        <div class="form-group dnd-section" style="margin-top: 25px;">
-                            <label>Image Assets</label>
-                            <div class="dnd-zone" id="dnd-zone">
-                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0080AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 8px;">
+                        
+                        <div class="form-group dnd-section" style="margin-top: 15px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                                <label style="margin: 0;">Image Assets</label>
+                                <button type="button" id="open-library-btn" class="btn-library">Library</button>
+                            </div>
+                            <input type="file" id="image-upload-input" accept="image/*" hidden>
+                            <div class="dnd-zone" id="dnd-zone" style="cursor: pointer;">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0080AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
                                     <circle cx="8.5" cy="8.5" r="1.5"></circle>
                                     <polyline points="21 15 16 10 5 21"></polyline>
                                 </svg>
-                                <p>Drag & Drop Image Here<br><span>(Will insert to editor)</span></p>
+                                <p>Click or Drag Image Here</p>
+                                <span>(Will add to library)</span>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Right Column (Editor & Buttons) -->
-                <div class="right-col">
-                    <div class="semantic-card editor-card">
-                        <label>Message Content</label>
+                
+                <!-- Right Column (Editor Panel) -->
+                <div class="content-panel right-panel">
+                    <div class="panel-header">Message Content</div>
+                    <div class="panel-body editor-group">
                         <div id="toolbar-container">
                             <span class="ql-formats"><select class="ql-header"></select></span>
                             <span class="ql-formats">
@@ -131,23 +122,25 @@
                             </span>
                             <span class="ql-formats"><select class="ql-color"></select></span>
                             <span class="ql-formats">
+                                <select class="ql-align"></select>
+                            </span>
+                            <span class="ql-formats">
                                 <button class="ql-list" value="ordered"></button>
                                 <button class="ql-list" value="bullet"></button>
                             </span>
                             <span class="ql-formats"><button class="ql-link"></button></span>
                         </div>
                         <div id="editor"></div>
-                    </div>
-
-                    <div class="form-actions">
-                        <button type="button" class="btn-semantic-danger" id="clear-btn">Clear</button>
-                        <button type="button" class="btn-semantic-brand" id="save-btn">Save Template</button>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn-clear" id="clear-btn">Clear</button>
+                            <button type="button" class="btn-save" id="save-btn">Save Template</button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </main>
-
     <footer>
         <p>&copy; 2026 PCC. All rights reserved.</p>
     </footer>
@@ -163,9 +156,23 @@
                 <p>Are you sure you want to permanently delete the <strong id="delete-template-name"></strong> template?</p>
             </div>
             <div class="modal-footer delete-footer">
-                <!-- Updated semantic classes just for this modal -->
                 <button class="btn-solid-danger" id="confirm-delete-btn">Yes, Delete</button>
                 <button class="btn-cancel-modal" id="cancel-delete-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMAGE LIBRARY MODAL -->
+    <div id="libraryModalOverlay" class="modal-overlay">
+        <div class="modal-content library-modal">
+            <div class="modal-header">
+                <span>Image Library</span>
+                <span class="modal-close" id="close-library-modal">&times;</span>
+            </div>
+            <div class="modal-body library-body">
+                <div id="library-grid" class="library-grid">
+                    <!-- Images dynamically injected here -->
+                </div>
             </div>
         </div>
     </div>
@@ -173,6 +180,6 @@
     <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
     <script src="scripts/author-template.js"></script>
     <script src="scripts/toggle.js"></script>
-
+    <script src="scripts/imageEditor.js"></script>
 </body>
 </html>

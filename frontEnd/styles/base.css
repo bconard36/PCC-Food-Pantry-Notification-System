@@ -1,5 +1,4 @@
 /* ======================================================================================================
-
 Base CSS File for PCC Food Pantry Project - CIS234A
 Author: Billy Conard
 Date: 04/23/26
@@ -7,16 +6,13 @@ Description: This CSS file contains the base styles for the PCC Food Pantry web 
 including a CSS reset, general styles, and specific styles for navigation, buttons, and footer. 
 The design is mobile-first and includes responsive adjustments for tablet and desktop viewports. 
 The background image is fixed across different operating systems to ensure a consistent user experience.
-
 ====================================================================================================== */
-
 /* CSS Reset */
 *, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-
 /* General Style Rules */
 /* Mobile First Design */
 /* Fixed Background across different OS's */
@@ -35,13 +31,12 @@ The background image is fixed across different operating systems to ensure a con
     opacity: 0.5;
     z-index: -1;
 }
-
 /* General Page Rules */
 html, body {
     min-height: 100vh;
     min-height: 100dvh; /* For mobile viewport height issues, specifically iOS */
+    overflow-x: hidden; /* Fix layout shift: prevent horizontal overflow from absolute overlays */
 }
-
 body {
     font-family: "Open Sans", sans-serif; /* Look for an adobe/google font? */
     font-weight: 300;
@@ -49,12 +44,10 @@ body {
     flex-direction: column;
     justify-content: space-between;
 }
-
 /* Header Formatting */
 h1, h2, h3, h4, p {
     color: #0080AA;
 }
-
 /* Style Rules for Navigation */
 /* Top Nav Container */
 .top-nav {
@@ -63,31 +56,28 @@ h1, h2, h3, h4, p {
     left: 0;
     right: 0;
     width: 100%;
+    height: 65px;
     z-index: 10;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: clamp(0.75rem, 2vw, 1rem);
-    padding: clamp(0.75rem, 1.5vw, 1.25rem) 1rem;
+    padding: 0 1rem;
     background: #0080AA;
 }
-
 .top-nav .nav-container {
     display: flex;
     align-items: center;
 }
-
 .top-nav .pcc-logo {
     flex: 1;
     justify-content: center;
 }
-
 .top-nav .pcc-logo a {
     display: flex;
     align-items: center;
     justify-content: center;
 }
-
 /* Hamburger Icon */
 .top-nav .nav-toggle {
     background: none;
@@ -103,7 +93,6 @@ h1, h2, h3, h4, p {
     align-items: center;
     justify-content: center;
 }
-
 /* Style Rules for Navigation and User Menus */
 .nav-menu {
   position: fixed;
@@ -112,42 +101,14 @@ h1, h2, h3, h4, p {
   max-width: 250px;
   min-width: 220px;
   background-color: #0080AA;
-  border-radius: 0 0 8px 8px;
-  padding: 1rem;
+  border-radius: 0 0 8px 0; /* Flush to the left wall */
+  padding: 0; /* Removed internal padding for edge-to-edge hovers */
   display: flex;
-  justify-content: space-between;
   flex-direction: column;
   z-index: 9;
+  box-shadow: 2px 4px 12px rgba(0,0,0,0.15); /* Clean drop shadow */
+  overflow: hidden; /* Clips the hover background color on link elements */
 }
-
-.nav-menu[hidden],
-.user-menu[hidden] {
-  display: none;
-}
-
-.nav-menu ul, .user-menu ul {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-}
-
-.nav-menu li, .user-menu li {
-    list-style-type: none;
-}
-
-.nav-menu li a, .user-menu li a {
-    display: inline-block;
-    width: 100%;
-    padding: 0.75rem 0.5rem;
-    color: #fff;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.nav-menu li:visited, .user-menu li:visited {
-    color: #800080;
-}
-
 .user-menu {
     position: fixed;
     top: 65px;
@@ -155,13 +116,46 @@ h1, h2, h3, h4, p {
     max-width: 250px;
     min-width: 220px;
     background-color: #0080AA;
-    border-radius: 0 0 8px 8px;
-    padding: 1rem;
+    border-radius: 0 0 0 8px; /* Flush to the right wall */
+    padding: 0; 
     display: flex;
-    justify-content: space-between;
     flex-direction: column;
     z-index: 9;
+    box-shadow: -2px 4px 12px rgba(0,0,0,0.15);
+    overflow: hidden; /* Clips the hover background color on link elements */
 }
+.nav-menu[hidden],
+.user-menu[hidden] {
+  display: none;
+}
+.nav-menu ul, .user-menu ul {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+}
+.nav-menu li, .user-menu li {
+    list-style-type: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.nav-menu li:last-child, .user-menu li:last-child {
+    border-bottom: none;
+}
+.nav-menu li a, .user-menu li a {
+    display: block; /* Takes full width of container */
+    padding: 15px 20px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease;
+}
+.nav-menu li a:visited, .user-menu li a:visited {
+    color: #fff;
+}
+.nav-menu li a:hover, .user-menu li a:hover {
+    background-color: #006B8F; /* Visually distinct hover state */
+}
+
 /* User Icon */
 .top-nav .user-icon {
     height: 50px;
@@ -175,11 +169,9 @@ h1, h2, h3, h4, p {
     min-width: 44px;
     min-height: 44px;
 }
-
 .user-icon {
     position: relative;
 }
-
 .top-nav .nav-toggle svg,
 .top-nav .user-icon svg {
     fill: #fff;
@@ -189,7 +181,6 @@ h1, h2, h3, h4, p {
     height: 30px;
     cursor: pointer;
 }
-
 .top-nav .pcc-logo svg {
     fill: #fff;
     display: inline-block;
@@ -198,7 +189,6 @@ h1, h2, h3, h4, p {
     height: 35px;
     cursor: pointer;
 }
-
 /* Style Rules for Buttons */
 /* Clear / Cancel Buttons (Secondary) */
 .btn-secondary {
@@ -213,7 +203,6 @@ h1, h2, h3, h4, p {
     border-radius: 10px;
     margin-top: 0;
 }
-
 /* Sign In / Create Account / Send Buttons (Primary) */
 .btn-primary {
     background: #0080AA;
@@ -229,21 +218,18 @@ h1, h2, h3, h4, p {
     margin-top: 10px;
     margin-bottom: 10px;
 }
-
 /* Style Rules for Footer */
 footer {
     background: #0080AA;
-    width: 100vw;
+    width: 100%;
     /* For mobile viewport width issues */
-    min-width: 100dvw;
+    min-width: 100%;
 }
-
 footer p {
     color: #fff;
     text-align: center;
     padding: 1rem;
 }
-
 /* Media Queries for Responsive Design */
 /* Tablet Viewport */
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -251,37 +237,88 @@ footer p {
         flex: 0;
     }
 }
-
 /* Desktop Viewport */
 @media (min-width: 1024px) {
     /* Adjust spacing of icons in nav bar */
     .top-nav .pcc-logo {
         flex: 0;
     }
-
     .top-nav .pcc-logo svg {
-        height: 65px;
-        width: 65px;
+        height: 55px;
+        width: 55px;
         max-height: none;
         padding: 3px;
     }
-
     .top-nav .nav-toggle svg,
     .top-nav .user-icon svg {
-        width: 45px;
-        height: 45px;
+        width: 35px;
+        height: 35px;
     }
-
     .top-nav .nav-toggle {
         margin-left: 10px;
     }
-
     .top-nav .user-icon {
         margin-right: 10px;
     }
+}
 
-    /* Style Rules for Header Sizing */
-    .top-nav {
-        padding: 0.675rem;
-    }
+/* ==============================================
+   IMAGE EDITOR OVERLAY (Quill Enhancements)
+============================================== */
+.image-editor-overlay {
+    position: absolute;
+    border: 2px dashed #0080AA;
+    pointer-events: none; /* Let mouse go through the box to click/drag the image */
+    z-index: 2000;
+    box-sizing: border-box;
+}
+
+/* 8-Point Resize Dots */
+.image-resize-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #0080AA;
+    border: 1px solid white;
+    border-radius: 50%;
+    pointer-events: auto; /* Enable dragging/clicking the dots */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.dot-nw { top: -5px; left: -5px; cursor: nwse-resize; }
+.dot-n  { top: -5px; left: calc(50% - 5px); cursor: ns-resize; }
+.dot-ne { top: -5px; right: -5px; cursor: nesw-resize; }
+.dot-e  { top: calc(50% - 5px); right: -5px; cursor: ew-resize; }
+.dot-se { bottom: -5px; right: -5px; cursor: nwse-resize; }
+.dot-s  { bottom: -5px; left: calc(50% - 5px); cursor: ns-resize; }
+.dot-sw { bottom: -5px; left: -5px; cursor: nesw-resize; }
+.dot-w  { top: calc(50% - 5px); left: -5px; cursor: ew-resize; }
+
+/* Settings Button inside overlay */
+.image-settings-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: rgba(0, 128, 170, 0.85); /* Semi-transparent to let image show through */
+    color: white;
+    border-radius: 4px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    backdrop-filter: blur(2px);
+    transition: background-color 0.2s;
+}
+
+.image-settings-btn:hover {
+    background-color: rgba(0, 95, 128, 1);
+}
+
+/* Ensure images inside Quill indicate they can be moved */
+.ql-editor img {
+    cursor: move !important;
 }
