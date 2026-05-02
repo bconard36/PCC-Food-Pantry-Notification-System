@@ -1,0 +1,60 @@
+/*
+Author: Nelson Jeffers
+Date: 5/1/2026
+Overview: This Javascript file implements a server for webpage access.
+*/
+
+import express from 'express';
+import NotificationController from './public/scripts/NotificationController.js'
+import SqlServer from './public/scripts/database/database.js';
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+//Initializes Server
+class Server {
+    constructor(port = 3000) {
+        this.app = express();
+        this.port = process.env.PORT || port;
+        this.database = new SqlServer();
+        this.controller = new NotificationController(this.database);
+    }
+
+    async initialize() {
+        await this.database.connect();
+        this.configureMiddleware();
+        this.configureViews();
+        this.configureRoutes();
+    }
+
+    configureMiddleware() {
+        this.app.use(express.static('public'));
+        this.app.use(express.json());
+        this.app.use(express.urlencoded({ extended: true}));
+    }
+
+    configureViews() {
+        this.app.set('views', './views');
+        this.app.set('view engine', 'ejs');
+    }
+
+    configureRoutes() {
+        this.app.get('/', (req,res) =>
+            this.controller.showForm(req, res)
+        );
+
+        this.app.post('/confirmation', (req, res) =>
+            this.controller.showConfirmation(req, res)
+        );
+    }
+
+    start() {
+        this.app.listen(this.port, () => {
+            console.log(`Server is up, running on ${this.port}`);
+        });
+    }
+}
+
+const server = new Server();
+await server.initialize();
+server.start();

@@ -1,9 +1,9 @@
 <!-- ---------------------------------------------------------------------------------------------------------------------
     Send Notification Page 
     Author: Nelson Jeffers
-    Date: 04/25/26
-    Description: This HTML file is the page used to send a notification to all subscribers. The notification can either be
-    selected from a template or a new one can be created on the page.
+    Date: 05/1/26
+    Description: This EJS file is the page used to send a notification to all subscribers. It is capable of sending
+    the subject and message from the form with the Rich Text Edits in place.
 ------------------------------------------------------------------------------------------------------------------------->
 
 <!DOCTYPE html>
@@ -13,12 +13,12 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>PCC Send Notification</title> <!-- Change title with new page title-->
-        <link rel="stylesheet" href="styles/notification.css">
+        <link rel="stylesheet" href="/css/notification.css">
         <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
         <!-- <script></script> --> 
         <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
-        <script src="scripts/quill.js"></script>
-        <script src="scripts/toggle.js" defer></script>
+        <script src="/scripts/quill.js"></script>
+        <script src="/scripts/toggle.js" defer></script>
     </head>
 
     <body>
@@ -94,18 +94,20 @@
         <main>
             <h1 class="send-title" id="send-title">Send Notification</h1>
             <div class="container">
-            <form action="confirmation.html" method="POST">
+            <form action="confirmation" method="POST" id="notifForm">
                 <!--Dropdown for Template select-->
+                <!--
                 <div class="form-group">
                     <label for="resend">Resend Notification:</label>
                     <select id="resend" name="resend">
                         <option value="select">Select Template</option>
                     </select>
                 </div>
+                -->
                 <!--Subject Bar-->
                 <div class="form-group">
-                    <label for="new-notif">Create New:</label>
-                    <input id="new-notif" name="new-notif" type="text">
+                    <label for="subject">Subject:</label>
+                    <input id="subject" name="subject" type="text">
                 </div>
                 <!--Main Textbox-->
                 <div class="form-group">
@@ -113,10 +115,14 @@
                         <label for="editor-container">Message:</label>
                         <div id="editor-container"></div>
                     </div>
-                <!--Cancel Button-->
-                <button type="button" class="cancel" id="resetForm">Cancel</button>
-                <!--Send Notification Button-->
-                <button type="submit" class="send" id="sendForm" onclick="return confirm('Confirm Send')">Send</button>
+                    <input type="hidden" name="message" id="hiddenMessage">
+                </div>
+                <div class="buttons">
+                    <!--Cancel Button-->
+                    <button type="button" class="btn-secondary-notif" id="resetForm">Clear</button>
+                    <!--Send Notification Button-->
+                    <button type="submit" class="btn-primary-notif" id="sendForm" onclick="return confirm('Confirm Send')">Send</button>
+                </div>
             </form>
             </div>
         </main>

@@ -1,0 +1,63 @@
+/**============================================
+ * Author: Billy Conard
+ * Date: 04/27/2026
+ * Overview: This file contains the toggle logic for the client side of the 
+ * PCC food notification system. 
+ ============================================*/
+
+// Constants for Menus and Toggles 
+const navToggle = document.getElementById("nav-toggle");
+const studentMenu = document.getElementById("student-nav");
+// const adminMenu = document.getElementById("admin-nav");
+const userToggle = document.querySelector(".user-icon");
+const userMenu = document.getElementById("user-menu");
+
+// Shared method to close all menus on click event
+// Prevents both menus from being open at the same time 
+const closeAllMenus = () => {
+    studentMenu.setAttribute("hidden", "true");
+    userMenu.setAttribute("hidden", "true");
+    navToggle.setAttribute("aria-expanded", "false")
+    userToggle.setAttribute("aria-expanded", "false");
+    // adminMenu.setAttribute("hidden");
+}
+
+/**
+ * Navigation Toggle Logic
+ * Start with Student Nav only 
+ * Admin nav will be added as conditional logic here once user role is established
+ * If student then student-nav - If admin then admin-nav
+ */
+navToggle.addEventListener('click', () => {
+    const isHidden = studentMenu.hasAttribute("hidden"); // Set menu to hidden first
+    closeAllMenus(); // Close all menus 
+    if (isHidden) { // If menu is hidden, show 
+        studentMenu.toggleAttribute("hidden");
+        navToggle.setAttribute("aria-expanded", !isHidden);
+    }
+});
+
+// User Menu Toggle Logic 
+userToggle.addEventListener('click', () => {
+    const isHidden = userMenu.hasAttribute("hidden"); // Set menu to hidden first
+    closeAllMenus(); // Close all menus
+    if (isHidden) { // If menu is hidden, show
+        userMenu.toggleAttribute("hidden");
+        userToggle.setAttribute("aria-expanded", !isHidden);
+    }
+});
+
+// Toggle Password Visibility on Create Account Page
+document.querySelectorAll(".password-toggle").forEach(eyeIcon => {
+    eyeIcon.addEventListener("click", function() {
+        // Get the password input before this SVG
+        const passwordInput = this.previousElementSibling;
+
+        // Toggle between password and text input type
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+        } else {
+            passwordInput.type = "password";
+        }
+    });
+})

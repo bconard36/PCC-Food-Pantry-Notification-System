@@ -7,13 +7,13 @@ Description: Adds the Quilljs Rich Text Editor to the Send Notification Page.
 document.addEventListener('DOMContentLoaded', () => {
   //Creates initial information in Subject bar and message textbox
   const initialData = {
-    subject: 'Subject',
+    subject: '',
     // `about` is a Delta object
     // Learn more at: https://quilljs.com/docs/delta
     about: [
       {
         insert:
-          'Lorem ipsum...',
+          '',
       },
     ],
   };  
