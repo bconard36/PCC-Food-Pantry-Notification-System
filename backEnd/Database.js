@@ -71,7 +71,7 @@ module.exports = class Database {
             let pool = await this.pool;
             let records = await pool.request()
                 .input('Username', sql.NVARCHAR(50), username)
-                .query('SELECT Username, PasswordHash FROM Users WHERE Username = @username')
+                .query('SELECT Username, PasswordHash FROM Users WHERE Username = @Username')
             return records.recordset;
         } catch (err) {
             console.error(err);
