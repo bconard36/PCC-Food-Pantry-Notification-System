@@ -42,33 +42,35 @@ app.get("/dashboard", (req, res) => {
 
 // POST route for account login 
 app.post("/accountLogin", async (req, res) => {
-    const username = req.body.username;
-    // Compare username before password
     try {
+        const username = req.body.username;
+        const password = req.body.password;
+
         // Store result of username query 
         let userCheck = await db.checkUser(username);
+        const userConfirm = userCheck[0];
 
-        // Result will be an array
-        // If length is 0, invalid username
-        if (userCheck.length === 0) {
-            console.error("Invalid Username.")
-            res.send('Error Logging In. Please try again.');
+        // Compare username before password
+        // Ensure a username is returned
+        if (!userConfirm) {
+            console.error("Invalid Username or Password.");
+            res.sendStatus(401);
             return;
         }
 
-        // Retrieve hashedPassword from userCheck 
-        // First item in array [0], accessing the PasswordHash property
-        const hashedPassword = userCheck[0].PasswordHash;
-        const password = req.body.password;
+        // Store PasswordHash propety of userCheck
+        const hashedPassword = userConfirm.PasswordHash;
 
         // Compare password hashes 
         const passwordMatch = await bcrypt.compare(password, hashedPassword);
 
         if (!passwordMatch) {
-            console.error("Invalid Password. Please try again.");
+            console.error("Invalid Username or Password.");
             res.sendStatus(401); 
             return;
-        } else {
+        } 
+        
+        if (passwordMatch) {
             try {
                 // const user = await db.fetchUser(username); // Potential for session management - commented out for now. 
                 res.sendStatus(200); // Send success message instead of route - client-side JS handles routes
@@ -99,8 +101,8 @@ app.post("/createAccount", async (req, res) => {
 
     // Validate password inputs first before hashing
     if (password !== confirmPassword) {
-        console.log("Invalid Inputs. Please try again.");
-        return res.send("Passwords do not match.");
+        console.log("Invalid Username or Password.");
+        return res.send("Invalid Username or Password.");
     }
 
     /**
@@ -135,7 +137,7 @@ app.post("/createAccount", async (req, res) => {
         return res.redirect("/index.html")  
     } catch (err) {
         console.error("User creation failed:", err)
-        return res.send("User creation failed. Email or username may already exist.")
+        return res.send("Email or username may already exist. Please try again.")
     }
 });
 
