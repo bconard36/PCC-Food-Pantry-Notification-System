@@ -10,10 +10,10 @@
  * Login Form Validation
  * Ensures both fields are not empty before submit event
  */ 
- const loginForm = document.getElementById('login-form'); 
+ const signInForm = document.getElementById('login-form'); 
 
- if (loginForm) {
-     loginForm.addEventListener('submit', (event) => {
+ if (signInForm) {
+     signInForm.addEventListener('submit', (event) => {
         const usernameInput = document.getElementById("username");
         const passwordInput = document.getElementById("password");
         const loginError = document.getElementById("error-message");
@@ -36,7 +36,7 @@
  * Implements accepted character and length validations
  * Includes real time password validation 
  */
-const accountForm = document.querySelector('.account-form');
+const accountForm = document.querySelector(".account-form");
 
 // Real time Password Validation
 // Check for special characters, numbers, uppercase letters, and include length bounds

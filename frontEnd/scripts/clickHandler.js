@@ -15,29 +15,32 @@ if (signUpButton) {
 
 // Event Listener for Login Form Submission
 const loginForm = document.getElementById("login-form");
-loginForm.addEventListener("submit", async (event) => {
-    try {
-        event.preventDefault();
+if (loginForm) {
+    loginForm.addEventListener("submit", async (event) => {
+        try {
+            event.preventDefault();
 
-        const formData = new FormData(loginForm);
-        const formValues = Object.fromEntries(formData.entries());
+            const formData = new FormData(loginForm);
+            const formValues = Object.fromEntries(formData.entries());
 
-        let response = await fetch("/accountLogin", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(formValues)
-        })
-        let result = await response.text();
-        
-        if (!response.ok) {
-            alert(result);
-            loginForm.reset();
-        } else {
-            window.location.href = "/dashboard";
+            let response = await fetch("/accountLogin", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(formValues)
+            })
+            let result = await response.text();
+            
+            if (!response.ok) {
+                alert(result);
+                loginForm.reset();
+            } else {
+                window.location.href = "/dashboard";
+            }
+        } catch (err) {
+            console.error(err);
         }
-    } catch (err) {
-        console.error(err);
-    }
-});
+    });
+}
+
