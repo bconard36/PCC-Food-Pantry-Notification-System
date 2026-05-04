@@ -1,4 +1,4 @@
-/**======================================================================================
+/**================================================================================
  * Input Validation Script for PCC Food Pantry Account Creation and Login
  * Author: Billy Conard
  * Date: 04/26/2026
@@ -6,7 +6,7 @@
  * login forms on the PCC Food Pantry website. It ensures that user inputs meet specified 
  * criteria before allowing form submission, providing real-time password validation and 
  * graceful error handling to enhance user experience. 
- ========================================================================================*/
+ ==================================================================================*/
 /**
  * Login Form Validation
  * Ensures both fields are not empty before submit event

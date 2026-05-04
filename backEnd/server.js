@@ -1,4 +1,4 @@
-/**==================================================================================
+/**================================================================================
  * Author: Billy Conard
  * Date: 04/30/2026
  * Overview: This file configures the server and defines the POST route for handling
@@ -9,7 +9,7 @@
  * 
  * The current implementation routes successful submissions to a static HTML
  * page, with plans to transition to a dynamic dashboard in future development. 
-  =================================================================================*/
+  ===============================================================================*/
 
 // Require & Store Global Modules and Constants
 const express = require("express");

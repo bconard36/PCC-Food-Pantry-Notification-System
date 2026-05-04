@@ -1,9 +1,9 @@
-/**======================================================================================
+/**================================================================================
  * Author: Billy Conard
  * Date: 04/26/2026
  * Overview: This file contains click-handler logic for the client side of the 
  * PCC food notification system, specifically the account creation and login interfaces. 
- =======================================================================================*/
+ =================================================================================*/
 
 // Global Constants
 const signUpButton = document.getElementById("new-sign-up-btn");
