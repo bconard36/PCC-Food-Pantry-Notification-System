@@ -5,11 +5,21 @@
  * PCC food notification system. 
  ============================================*/
 
-// Add event listener for Sign Up Button on Log In Page
-const signUpButton = document.getElementById('new-sign-up-btn');
+// Global Constants
+const signUpButton = document.getElementById("new-sign-up-btn");
+const backToLogin = document.getElementById("sign-in-return");
+
+// Event listener for Sign Up Button on Log In Page
 if (signUpButton) {
     signUpButton.addEventListener("click", () => {
         window.location.href = "create-account.html"
+    });
+};
+
+// Event listener for Return to Sign In Button on Create Account Page
+if (backToLogin) {
+    backToLogin.addEventListener("click", () => {
+        window.location.href = "index.html";
     });
 };
 
