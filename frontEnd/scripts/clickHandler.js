@@ -33,7 +33,10 @@ if (loginForm) {
             let result = await response.text();
             
             if (!response.ok) {
-                alert(result);
+                const errorMsg = document.getElementById("error-message");
+                errorMsg.textContent = "Invalid Username or Password. Please Try Again";
+                errorMsg.style.color = "#FF0000";
+                errorMsg.style.fontWeight = "400";
                 loginForm.reset();
             } else {
                 window.location.href = "/dashboard";
