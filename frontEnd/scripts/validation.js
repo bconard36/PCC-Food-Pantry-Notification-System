@@ -1,11 +1,12 @@
-/**============================================
+/**======================================================================================
  * Input Validation Script for PCC Food Pantry Account Creation and Login
  * Author: Billy Conard
  * Date: 04/26/2026
  * Overview: This script provides client-side validation for the account creation and 
  * login forms on the PCC Food Pantry website. It ensures that user inputs meet specified 
- * criteria before allowing form submission, enhancing user experience.
- ============================================*/
+ * criteria before allowing form submission, providing real-time password validation and 
+ * graceful error handling to enhance user experience. 
+ ========================================================================================*/
 /**
  * Login Form Validation
  * Ensures both fields are not empty before submit event
@@ -21,7 +22,7 @@
         // Prevent form submission if either field is empty and alert the user
         if (usernameInput.value.trim() === "" || passwordInput.value.trim() === "") {
                 event.preventDefault(); // Prevent form submission for validation
-                loginError.textContent = "Username and password fields may not be empty."
+                loginError.textContent = "Invalid Username or Password.";
                 loginError.style.color = "#FF0000";
                 loginError.style.fontWeight = "400";
                 usernameInput.focus();
