@@ -47,23 +47,25 @@ app.post("/accountLogin", async (req, res) => {
         const password = req.body.password;
 
         // Store result of username query 
-        let userCheck = await db.checkUser(username);
-        const userConfirm = userCheck[0];
+        // Result will be an array (recordset)
+        // Checking first array element (zero index) with properties of username and password hash
+        let userCheck = await db.checkUser(username); // Await username check in DB
+        const userConfirm = userCheck[0]; // Store first record in resultset 
 
-        // Compare username before password
-        // Ensure a username is returned
+        // Ensure a username object is returned (handles undefined from an empty query result)
         if (!userConfirm) {
             console.error("Invalid Username or Password.");
             res.sendStatus(401);
             return;
         }
 
-        // Store PasswordHash propety of userCheck
+        // Store PasswordHash propety of userConfirm object
         const hashedPassword = userConfirm.PasswordHash;
 
         // Compare password hashes 
         const passwordMatch = await bcrypt.compare(password, hashedPassword);
 
+        // Handle mismatched passwords
         if (!passwordMatch) {
             console.error("Invalid Username or Password.");
             res.sendStatus(401); 
@@ -102,7 +104,7 @@ app.post("/createAccount", async (req, res) => {
     // Validate password inputs first before hashing
     if (password !== confirmPassword) {
         console.log("Invalid Username or Password.");
-        return res.send("Invalid Username or Password.");
+        return res.send("Invalid Username or Password."); // Change to sendStatus?
     }
 
     /**
@@ -115,7 +117,7 @@ app.post("/createAccount", async (req, res) => {
         hashedPassword = await bcrypt.hash(confirmPassword, saltRounds);
     } catch (err) {
         console.error("Error hashing password.", err);
-        res.send("Error Occurred. Please Try Again.")
+        res.send("Error Occurred. Please Try Again."); // Change to sendStatus?
         return;
     }
     /**
@@ -134,13 +136,13 @@ app.post("/createAccount", async (req, res) => {
     // AWAIT the results from db.addUser() to ensure proper data handling
     try {
         await db.addUser(user); // Invoke addUser() from Database.js
-        return res.redirect("/index.html")  
+        return res.redirect("/index.html"); 
     } catch (err) {
-        console.error("User creation failed:", err)
-        return res.send("Email or username may already exist. Please try again.")
+        console.error("User creation failed:", err);
+        return res.send("Email or username may already exist. Please try again."); // Change to sendStatus?
     }
 });
 
 app.listen(3000, () => {
-  console.log('Server is running on http://localhost:3000')
+  console.log('Server is running on http://localhost:3000');
 });
