@@ -103,7 +103,7 @@ app.post("/createAccount", async (req, res) => {
     // Validate password inputs first before hashing
     if (password !== confirmPassword) {
         console.log("Invalid Username or Password.");
-        return res.send("Invalid Username or Password."); // Change to sendStatus?
+        return res.sendStatus(401); 
     }
 
     /**
@@ -116,7 +116,7 @@ app.post("/createAccount", async (req, res) => {
         hashedPassword = await bcrypt.hash(confirmPassword, saltRounds);
     } catch (err) {
         console.error("Error hashing password.", err);
-        res.send("Error Occurred. Please Try Again."); // Change to sendStatus?
+        res.sendStatus(401); 
         return;
     }
     /**
@@ -135,11 +135,10 @@ app.post("/createAccount", async (req, res) => {
     // AWAIT the results from db.addUser() to ensure proper data handling
     try {
         await db.addUser(user); // Invoke addUser() from Database.js
-        return res.redirect("/index.html"); 
+        return res.sendStatus(200); 
     } catch (err) {
         console.error("User creation failed:", err);
-        return res.send("Email or username may already exist. Please try again."); // Current redirect is a static HTML page
-        // Change so that whole page does not reload - a simple error message instead
+        return res.sendStatus(401); 
     }
 });
 
