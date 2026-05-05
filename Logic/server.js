@@ -15,7 +15,6 @@
 const express = require("express");
 const bodyParser = require("body-parser");
 const bcrypt = require("bcrypt");
-const dotenv = require("dotenv"); // Configured in Database.js
 const Database = require("../Data/Database.js");
 const User = require("../Data/User.js")
 const saltRounds = 10;
