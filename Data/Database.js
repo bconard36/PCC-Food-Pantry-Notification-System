@@ -11,7 +11,8 @@
  * plain text passwords are never stored. 
  =================================================================================*/
 // Store DB credentials in a .env file and require module
-require('dotenv').config();
+const path = require("path");
+require('dotenv').config({ path: path.join(__dirname, "..", ".env")});
 // Define a database class
 module.exports = class Database {
     constructor() {
