@@ -4,7 +4,7 @@
  * Overview: This file contains click-handler logic for the client side of the 
  * PCC food notification system, specifically the account creation and login interfaces. 
  * 
- * To streamline the login experience, form submission is handled here using the 
+ * To streamline the login experience, form submissions are handled here using the 
  * fetch() method. Rather than triggering a full page reload, fetch() sends the form 
  * data to the "/accountLogin" route and returns a promise - allowing the app to 
  * respond dynamically based on whether authentication succeeds or fails.
@@ -28,7 +28,12 @@ if (backToLogin) {
     });
 };
 
-// Event Listener for Login Form Submission
+/**
+ * Event listeners for loginForm and createAccount form submissions 
+ * Uses the fetch() method to respond dynamically to user input data 
+ * Constants for forms and error message declared first 
+ */
+const errorMsg = document.getElementById("error-message");
 const loginForm = document.getElementById("login-form");
 if (loginForm) {
     loginForm.addEventListener("submit", async (event) => {
@@ -50,7 +55,6 @@ if (loginForm) {
             
             // Check if the response is not OK (error)
             if (!response.ok) {
-                const errorMsg = document.getElementById("error-message");
                 // If an error, handle using error message div 
                 if (errorMsg) {
                     errorMsg.textContent = "Invalid Username or Password. Please Try Again";
@@ -60,6 +64,44 @@ if (loginForm) {
                 } 
             } else {
                 window.location.href = "/dashboard";
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    });
+}
+
+// Event Listener for Account Creation 
+const createForm = document.querySelector(".account-form");
+
+if (createForm) {
+    createForm.addEventListener("submit", async (event) => {
+        try {
+            event.preventDefault(); // Stop default behavior first 
+
+            const userData = new FormData(createForm);
+            const userValues = Object.fromEntries(userData.entries());
+
+            // Fetch a resource, just as above
+            let response = await fetch("/createAccount", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(userValues)
+            });
+
+            if (!response.ok) {
+                const errorMsg = document.getElementById("error-message");
+
+                if (errorMsg) {
+                    errorMsg.textContent = "Invalid Username or Email. Unique inputs only - Please Try Again.";
+                    errorMsg.style.color = "#FF0000";
+                    errorMsg.style.fontWeight = "400";
+                }
+                
+            } else {
+                window.location.href = "/index";
             }
         } catch (err) {
             console.error(err);
