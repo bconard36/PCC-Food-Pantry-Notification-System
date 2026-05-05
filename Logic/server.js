@@ -138,7 +138,8 @@ app.post("/createAccount", async (req, res) => {
         return res.redirect("/index.html"); 
     } catch (err) {
         console.error("User creation failed:", err);
-        return res.send("Email or username may already exist. Please try again."); // Change to sendStatus?
+        return res.send("Email or username may already exist. Please try again."); // Current redirect is a static HTML page
+        // Change so that whole page does not reload - a simple error message instead
     }
 });
 
