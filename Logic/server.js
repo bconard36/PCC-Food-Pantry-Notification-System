@@ -16,8 +16,8 @@ const express = require("express");
 const bodyParser = require("body-parser");
 const bcrypt = require("bcrypt");
 const dotenv = require("dotenv"); // Configured in Database.js
-const Database = require("./Database.js");
-const User = require("./User.js")
+const Database = require("../Data/Database.js");
+const User = require("../Data/User.js")
 const saltRounds = 10;
 const path = require("path"); // Built-in node module for handling file paths
 
@@ -32,11 +32,11 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 
 // Static middleware to serve static HTML files from frontEnd 
-app.use("/", express.static(path.join(__dirname, "..", "frontEnd")));
+app.use("/", express.static(path.join(__dirname, "..", "UI")));
 
 // GET route for dashboard routing - sends path for dashboard.html
 app.get("/dashboard", (req, res) => {
-    res.sendFile(path.join(__dirname, "..", "frontEnd" ,"dashboard.html"));
+    res.sendFile(path.join(__dirname, "..", "UI" ,"dashboard.html"));
 });
 
 
