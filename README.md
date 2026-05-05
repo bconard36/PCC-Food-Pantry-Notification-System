@@ -36,18 +36,18 @@ This is a collection of folders and files for Story 1 of our Food Pantry Notific
 - package-lock.json: Locks project dependency versions for consistent installations 
 
 # How To Run 
-- Open the 'billy-c-account-creation-login' folder in VS Code (or preferred code editor). 
+- Open the 'billy-c-account-creation-login' root folder in VS Code (or preferred code editor) 
 - Open your terminal and ensure Node.js is installed 
     - run this command: node --version
     - If result shows a version number, then Node.js is installed
     - If Node.js is NOT installed, please follow this link: https://nodejs.org/en/download 
 - Once verified/installed, ensure the ending folder path is correct in your terminal: 
     - billy-c-account-creation-login
+- Ensure your .env file contains the required database credentials and is stored in the root folder
 - Install the necessary dependencies by running the following command in your terminal: 
     - npm install 
-- Ensure your .env file contains the required database credentials and is stored in the backEnd folder
-- Navigate to the backEnd folder with this command:
-    - cd backEnd
+- Navigate to the Logic folder with this command:
+    - cd Logic
 - Enter either of the following terminal commands to run the program: 
     - node server.js (or nodemon server.js)
 - Open a browser of your choice and navigate to: 
@@ -55,9 +55,9 @@ This is a collection of folders and files for Story 1 of our Food Pantry Notific
 
 # When Running
 - Once a browser window is opened with the above URL, the PCC Food Pantry Login Page will appear. 
-- This application features client-side input validation, menu toggles, real-time password matching, and a static page served through an Express server to the browser on the create account form submission.
+- This application features client-side input validation, menu toggles, real-time password matching, and a static page served through an Express server to the browser successful login.
 - Select the "Sign Up" button to create an account. User data may be input and inserted into the specified Database by filling out the required fields and clicking "Create Account". If successful, the browser will redirect to the login screen (index.html). If not, an error will appear in the browser. 
-- Once redirected to index.html, enter the username and password for the newly created account. If the login is successful, dashboard.html will load in the browser with a stock welcome message. If not, an error message will appear. 
+- Once redirected to index.html, enter the username and password for the newly created account. If the login is successful, dashboard.html will load in the browser with a welcome message. If not, an error message will appear. 
 
 # Tools Used 
 - VS Code 
