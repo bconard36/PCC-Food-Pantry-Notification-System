@@ -13,6 +13,7 @@
 // Store DB credentials in a .env file and require module
 const path = require("path");
 require('dotenv').config({ path: path.join(__dirname, "..", ".env")});
+
 // Define a database class
 module.exports = class Database {
     constructor() {
