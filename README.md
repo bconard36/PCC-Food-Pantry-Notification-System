@@ -58,7 +58,7 @@ This is a collection of folders and files for Story 1 of our Food Pantry Notific
 # When Running
 - Once a browser window is opened with the above URL, the PCC Food Pantry Login Page will appear. 
 - This application features client-side input validation, menu toggles, real-time password matching, and a static page served through an Express server to the browser successful login.
-- Select the "Sign Up" button to create an account. User data may be input and inserted into the specified Database by filling out the required fields and clicking "Create Account". If successful, the browser will redirect to the login screen (index.html). If not, an error will appear in the browser. 
+- Select the "Sign Up" button to create an account. User data may be input and inserted into the specified Database by filling out the required fields and clicking "Create Account". If successful, a mobile browser will display a success message and redirect to the login screen (index.html) after a short delay. A desktop browser will display a success message. If unsuccessful, an error will appear in the browser. 
 - Once redirected to index.html, enter the username and password for the newly created account. If the login is successful, dashboard.html will load in the browser with a welcome message. If not, an error message will appear. 
 
 # Tools Used 
