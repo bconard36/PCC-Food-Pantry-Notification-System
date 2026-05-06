@@ -61,6 +61,13 @@ main {
     padding-top: 10px;
 }
 
+#error-message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 3px;
+}
+
 /* Style Rules for Login Form */
 .login-page {
     width: 100%;
