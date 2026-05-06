@@ -105,7 +105,9 @@ if (createForm) {
                 const successMsg = document.getElementById("success-message");
                 successMsg.textContent = "Success! Account Created!";
                 successMsg.style.color = "#0080AA";
-                successMsg.style.fontWeight = "400";
+                successMsg.style.fontWeight = "500";
+                successMsg.style.fontStyle = "italic";
+                successMsg.style.fontSize = "2rem"
                 successMsg.style.paddingTop = "10px";
                 accountForm.reset();
             }
