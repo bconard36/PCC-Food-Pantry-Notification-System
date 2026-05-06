@@ -116,7 +116,7 @@ app.post("/createAccount", async (req, res) => {
         hashedPassword = await bcrypt.hash(confirmPassword, saltRounds);
     } catch (err) {
         console.error("Error hashing password.", err);
-        res.sendStatus(401); 
+        res.sendStatus(500); 
         return;
     }
     /**
@@ -138,7 +138,7 @@ app.post("/createAccount", async (req, res) => {
         return res.sendStatus(200); 
     } catch (err) {
         console.error("User creation failed:", err);
-        return res.sendStatus(401); 
+        return res.sendStatus(500); 
     }
 });
 
