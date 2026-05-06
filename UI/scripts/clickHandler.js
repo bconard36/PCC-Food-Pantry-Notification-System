@@ -17,7 +17,7 @@ const backToLogin = document.getElementById("sign-in-return");
 // Event listener for Sign Up Button on Log In Page
 if (signUpButton) {
     signUpButton.addEventListener("click", () => {
-        window.location.href = "create-account.html"
+        window.location.href = "create-account.html";
     });
 };
 
@@ -73,6 +73,7 @@ if (loginForm) {
 
 // Event Listener for Account Creation 
 const createForm = document.querySelector(".account-form");
+const createButton = document.getElementById("create-btn"); // Mobile Create Button 
 
 if (createForm) {
     createForm.addEventListener("submit", async (event) => {
@@ -98,18 +99,24 @@ if (createForm) {
                     errorMsg.textContent = "Invalid Username or Email. Unique inputs only - Please Try Again.";
                     errorMsg.style.color = "#FF0000";
                     errorMsg.style.fontWeight = "400";
-                    errorMsg.style.passingTop = "10px";
+                    errorMsg.style.paddingTop = "10px";
                 }
                 
             } else {
+                // Display and style success message 
                 const successMsg = document.getElementById("success-message");
-                successMsg.textContent = "Success! Account Created!";
-                successMsg.style.color = "#0080AA";
-                successMsg.style.fontWeight = "500";
-                successMsg.style.fontStyle = "italic";
-                successMsg.style.fontSize = "2rem"
-                successMsg.style.paddingTop = "10px";
-                accountForm.reset();
+                if (successMsg) {
+                    successMsg.textContent = "Success! Account Created!";
+                    successMsg.style.color = "#0080AA";
+                    successMsg.style.fontWeight = "500";
+                    successMsg.style.fontStyle = "italic";
+                    successMsg.style.fontSize = "2rem"
+                    successMsg.style.paddingTop = "10px";
+                    createForm.reset();
+                }
+                setTimeout(() => {
+                        window.location.href = "index.html"
+                }, 1500); // Redirect to login after short delay
             }
         } catch (err) {
             console.error(err);
