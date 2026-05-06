@@ -105,16 +105,20 @@ if (createForm) {
                 // Determine the button used to submit (mobile or desktop)
                 const buttonUsed = event.submitter;
                 const successMsg = document.getElementById("success-message");
+                // Success Message Styling Method
+                const styleMsg = (msg) => {
+                    msg.textContent = "Success! Account Created!";
+                    msg.style.color = "#0080AA";
+                    msg.style.fontWeight = "500";
+                    msg.style.fontStyle = "italic";
+                    msg.style.fontSize = "2rem"
+                    msg.style.paddingTop = "10px";
+                }   
 
                 // Mobile Create Button Event
                 if (buttonUsed.id === "mobile-create-btn") {
                     if (successMsg) {
-                        successMsg.textContent = "Success! Account Created!";
-                        successMsg.style.color = "#0080AA";
-                        successMsg.style.fontWeight = "500";
-                        successMsg.style.fontStyle = "italic";
-                        successMsg.style.fontSize = "2rem"
-                        successMsg.style.paddingTop = "10px";
+                        styleMsg(successMsg);
                         createForm.reset();
                         setTimeout(() => {
                             window.location.href = "index.html"
@@ -123,12 +127,7 @@ if (createForm) {
                 // Desktop Create Button Event
                 } else if (buttonUsed.id === "desktop-create-btn") {
                     if (successMsg) {
-                        successMsg.textContent = "Success! Account Created!";
-                        successMsg.style.color = "#0080AA";
-                        successMsg.style.fontWeight = "500";
-                        successMsg.style.fontStyle = "italic";
-                        successMsg.style.fontSize = "2rem"
-                        successMsg.style.paddingTop = "10px";
+                        styleMsg(successMsg);
                         createForm.reset();
                     }
                 } 
