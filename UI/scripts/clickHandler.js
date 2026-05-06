@@ -57,7 +57,7 @@ if (loginForm) {
             if (!response.ok) {
                 // If an error, handle using error message div 
                 if (errorMsg) {
-                    errorMsg.textContent = "Invalid Username or Password. Please Try Again";
+                    errorMsg.textContent = "Invalid Inputs. Please Try Again";
                     errorMsg.style.color = "#FF0000";
                     errorMsg.style.fontWeight = "400";
                     loginForm.reset();
@@ -96,7 +96,7 @@ if (createForm) {
                 const errorMsg = document.getElementById("error-message");
 
                 if (errorMsg) {
-                    errorMsg.textContent = "Invalid Username or Email. Unique inputs only - Please Try Again.";
+                    errorMsg.textContent = "Invalid inputs. Please Try Again.";
                     errorMsg.style.color = "#FF0000";
                     errorMsg.style.fontWeight = "400";
                     errorMsg.style.paddingTop = "10px";
