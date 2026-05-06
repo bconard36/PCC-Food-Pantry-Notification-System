@@ -73,7 +73,8 @@ if (loginForm) {
 
 // Event Listener for Account Creation 
 const createForm = document.querySelector(".account-form");
-const createButton = document.getElementById("create-btn"); // Mobile Create Button 
+const mobileCreate = document.getElementById("mobile-create-btn"); // Mobile Create Button 
+const desktopCreate = document.getElementById("desktop-create-btn"); // Desktop create button
 
 if (createForm) {
     createForm.addEventListener("submit", async (event) => {
@@ -103,20 +104,39 @@ if (createForm) {
                 }
                 
             } else {
-                // Display and style success message 
                 const successMsg = document.getElementById("success-message");
-                if (successMsg) {
-                    successMsg.textContent = "Success! Account Created!";
-                    successMsg.style.color = "#0080AA";
-                    successMsg.style.fontWeight = "500";
-                    successMsg.style.fontStyle = "italic";
-                    successMsg.style.fontSize = "2rem"
-                    successMsg.style.paddingTop = "10px";
-                    createForm.reset();
-                }
-                setTimeout(() => {
+                if (mobileCreate) {
+                    // Display success message and redirect mobile page
+                    if (successMsg) {
+                        successMsg.textContent = "Success! Account Created!";
+                        successMsg.style.color = "#0080AA";
+                        successMsg.style.fontWeight = "500";
+                        successMsg.style.fontStyle = "italic";
+                        successMsg.style.fontSize = "2rem"
+                        successMsg.style.paddingTop = "10px";
+                        createForm.reset();
+                    }
+                    setTimeout(() => {
                         window.location.href = "index.html"
-                }, 1500); // Redirect to login after short delay
+                    }, 1500); // Redirect to login after short delay
+                }
+
+                if (desktopCreate) {
+                    // Display success message and stay on page 
+                    if (successMsg) {
+                        successMsg.textContent = "Success! Account Created!";
+                        successMsg.style.color = "#0080AA";
+                        successMsg.style.fontWeight = "500";
+                        successMsg.style.fontStyle = "italic";
+                        successMsg.style.fontSize = "2rem"
+                        successMsg.style.paddingTop = "10px";
+                        createForm.reset();
+                    }
+                }
+                
+
+                
+                
             }
         } catch (err) {
             console.error(err);
