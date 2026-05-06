@@ -1,20 +1,20 @@
 document.addEventListener("DOMContentLoaded", async () => {
     const tbody = document.getElementById("notifications-tbody");
     
-    // State Object to prevent global window pollution & scope errors
+    // State Object
     const State = {
         startDate: null,
         endDate: null,
         startContext: new Date(2026, 3, 1),
         endContext: new Date(2026, 3, 1),
-        logs:[],
+        logs: [],
         filteredLogs:[],
         sortBy: 'datetime',
         sortDir: 'desc',
         staffFilter: 'all',
         currentPage: 1,
         itemsPerPage: 6,
-        dismissedSeriousWarnings:[] // Session-based dismissal tracking
+        dismissedSeriousWarnings:[]
     };
 
     // UI References
@@ -32,19 +32,25 @@ document.addEventListener("DOMContentLoaded", async () => {
     const pageNum = document.getElementById('page-num');
     
     try {
-        const response = await fetch('scripts/data/mock-notification.json');
-        if (!response.ok) throw new Error('Network response was not ok');
+        // FETCH FROM SQL DATABASE API
+        const response = await fetch('http://localhost:3000/api/notifications');
+        if (!response.ok) throw new Error('API unavailable');
         State.logs = await response.json();
     } catch (error) {
-        console.warn("Could not load scripts/data/mock-notification.json. Using empty array.");
-        State.logs =[];
+        console.warn("Could not connect to SQL Server API. Falling back to mock data.", error);
+        try {
+            const fallbackResponse = await fetch('scripts/data/mock-notification.json');
+            State.logs = await fallbackResponse.json();
+        } catch(fallbackError) {
+            State.logs =[];
+        }
     }
     
     // Initialize Components
     initDuplicateWarnings(State.logs);
     initFilterMenu();
     updateCalendars(); 
-    executeSearch(); // Initial render
+    executeSearch();
 
     /* =========================================================
        Date Parsing Utility
@@ -53,7 +59,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const cleanStr = datetimeStr.replace(/<br\s*\/?>/gi, ' ');
         const[datePart, timePart, ampm] = cleanStr.split(' ');
         const[y, m, d] = datePart.split('-');
-        let[hh, mm] = timePart.split(':');
+        let [hh, mm] = timePart.split(':');
         
         hh = parseInt(hh, 10);
         if (ampm === 'PM' && hh !== 12) hh += 12;
@@ -72,7 +78,6 @@ document.addEventListener("DOMContentLoaded", async () => {
        Filter & Sort Logic Configuration
     ========================================================= */
     function initFilterMenu() {
-        // 1. Populate Staff Dropdown Options
         const uniqueStaff =[...new Set(State.logs.map(log => log.staff.replace(/<br\s*\/?>/gi, ' ')))];
         
         uniqueStaff.forEach(staff => {
@@ -83,7 +88,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             staffListDropdown.appendChild(div);
         });
         
-        // 2. Open/Close Overall Filter Dropdown
         filterIcon.parentElement.addEventListener('click', (e) => {
             e.stopPropagation();
             filterDropdown.classList.toggle('select-hide');
@@ -100,7 +104,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
         });
         
-        // 3. Sort Options Selection (Event Delegation)
         filterDropdown.addEventListener('click', (e) => {
             const opt = e.target.closest('.sort-option');
             if (!opt) return;
@@ -111,7 +114,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             State.sortBy = opt.dataset.sort;
         });
         
-        // 4. Nested Staff Filter Selection (Event Delegation)
         staffSelectText.addEventListener('click', (e) => {
             e.stopPropagation();
             staffListDropdown.classList.toggle('select-hide');
@@ -127,19 +129,16 @@ document.addEventListener("DOMContentLoaded", async () => {
             staffListDropdown.classList.add('select-hide');
         });
         
-        // 5. Ascending / Descending Toggle
         sortDirBtn.addEventListener('click', () => {
             sortDirIcon.classList.toggle('asc');
             State.sortDir = sortDirIcon.classList.contains('asc') ? 'asc' : 'desc';
         });
         
-        // 6. Connect Search Button
         searchBtn.addEventListener('click', () => {
             filterDropdown.classList.add('select-hide');
             executeSearch();
         });
 
-        // 7. Clear Button
         clearBtn.addEventListener('click', () => {
             State.startDate = null;
             State.endDate = null;
@@ -159,7 +158,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             executeSearch();
         });
 
-        // 8. Pagination Events
         pagePrev.addEventListener('click', () => {
             if (State.currentPage > 1) {
                 State.currentPage--;
@@ -176,12 +174,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
-    /* =========================================================
-       Execute Filtering, Sorting, and Rendering
-    ========================================================= */
     function executeSearch() {
-        let filtered =[...State.logs];
-        // 1. Date Range Boundaries
+        let filtered = [...State.logs];
         if (State.startDate) {
             const start = new Date(State.startDate);
             start.setHours(0, 0, 0, 0); 
@@ -192,11 +186,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             end.setHours(23, 59, 59, 999); 
             filtered = filtered.filter(log => parseLogDate(log.datetime) <= end);
         }
-        // 2. Staff Filter Match
         if (State.staffFilter !== 'all') {
             filtered = filtered.filter(log => log.staff.replace(/<br\s*\/?>/gi, ' ') === State.staffFilter);
         }
-        // 3. Sorting Execution
         filtered.sort((a, b) => {
             let valA, valB;
             if (State.sortBy === 'datetime') {
@@ -215,7 +207,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
         
         State.filteredLogs = filtered;
-        State.currentPage = 1; // Reset to page 1 on new search
+        State.currentPage = 1; 
         renderTableRows();
     }
     
@@ -243,7 +235,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                 tbody.appendChild(tr);
             });
 
-            // Maintain table height for partial pages
             const emptyCount = State.itemsPerPage - pageData.length;
             for(let i = 0; i < emptyCount; i++) {
                 const tr = document.createElement("tr");
@@ -258,9 +249,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         pageNext.style.visibility = State.currentPage < totalPages ? 'visible' : 'hidden';
     }
 
-    /* =========================================================
-       Calendar Range Pickers Logic 
-    ========================================================= */
     function updateCalendars() {
         renderCal('calendar-start', State.startContext, true);
         renderCal('calendar-end', State.endContext, false);
@@ -383,16 +371,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
-    /* =========================================================
-       Comparative Duplicate Warnings Logic (Serious vs Standard)
-    ========================================================= */
     function initDuplicateWarnings(data) {
         const container = document.querySelector('.warning-banner-container');
         const btn = document.getElementById('duplicate-warning-btn');
         const dropdown = document.getElementById('duplicate-dropdown');
         const arrow = document.getElementById('duplicate-arrow');
         
-        // Remove old listeners to prevent stacking if re-initialized
         const newBtn = btn.cloneNode(true);
         btn.parentNode.replaceChild(newBtn, btn);
         newBtn.addEventListener('click', () => {
@@ -400,21 +384,25 @@ document.addEventListener("DOMContentLoaded", async () => {
             arrow.textContent = dropdown.classList.contains('open') ? '▲' : '▼';
         });
 
-        const today = new Date(2026, 3, 27); 
+        let today = new Date();
+        if (data && data.length > 0) {
+            const allDates = data.map(log => parseLogDate(log.datetime));
+            today = new Date(Math.max(...allDates));
+        }
+        
         const oneWeekAgo = new Date(today);
         oneWeekAgo.setDate(today.getDate() - 7);
         
-        // Retrieves dismissed groups from session state instead of local storage
         let dismissedGroups = State.dismissedSeriousWarnings;
-
-        // 1. Map Adjacencies: Find ALL pairs in the entire log history that were sent within 7 days of each other
         let adjList = {};
+        
         for(let i=0; i<data.length; i++) {
             for(let j=i+1; j<data.length; j++) {
                 let logA = data[i];
                 let logB = data[j];
+                
                 let sameSubj = logA.subject === logB.subject;
-                let sameTemp = logA.template && logB.template && logA.template === logB.template;
+                let sameTemp = logA.template && logB.template && logA.template !== 'None' && logA.template === logB.template;
                 
                 if (sameSubj || sameTemp) {
                     let d1 = parseLogDate(logA.datetime);
@@ -431,7 +419,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
         }
 
-        // 2. Identify Serious Groups (At least one log must be in the last 7 days)
         let visited = new Set();
         let seriousGroups =[];
         let seriousLogIds = new Set();
@@ -441,7 +428,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             let isRecent = d >= oneWeekAgo && d <= today;
 
             if (isRecent && adjList[log.id] && !visited.has(log.id)) {
-                let group =[];
+                let group = [];
                 let q = [log.id];
                 visited.add(log.id);
                 
@@ -461,27 +448,22 @@ document.addEventListener("DOMContentLoaded", async () => {
                     }
                 }
 
-                // Generates a unique string ID for this specific group combination
                 let groupId = group.map(l => l.id).sort().join('_');
                 
-                // Only keep it if it hasn't been dismissed in this session
                 if (!dismissedGroups.includes(groupId)) {
                     seriousGroups.push({ groupId, logs: group });
                 } else {
-                    // Even if dismissed, we track these IDs so they don't leak into the standard warning list
                     group.forEach(l => seriousLogIds.add(l.id));
                 }
             }
         });
 
-        // 3. Identify Standard Logs (Recent logs that are completely isolated / no duplicates)
         let standardLogs = data.filter(log => {
             let d = parseLogDate(log.datetime);
             let isRecent = d >= oneWeekAgo && d <= today;
             return isRecent && !seriousLogIds.has(log.id);
         });
 
-        // 4. Render the UI Banner/Dropdown
         dropdown.innerHTML = '';
         
         if (seriousGroups.length > 0) {
@@ -532,22 +514,17 @@ document.addEventListener("DOMContentLoaded", async () => {
             dropdown.innerHTML = `<div class="duplicate-empty">No recent messages or warnings.</div>`;
         }
 
-        // Global Event delegation for Dismiss/Review Buttons bridging to editModal.js
         if (!window.dupListenerAdded) {
             document.addEventListener('click', (e) => {
-                
-                // Dismiss Action
                 const dismissBtn = e.target.closest('.btn-dismiss-dup');
                 if (dismissBtn) {
                     const groupId = dismissBtn.getAttribute('data-groupid');
                     if (!State.dismissedSeriousWarnings.includes(groupId)) {
                         State.dismissedSeriousWarnings.push(groupId);
                     }
-                    // Re-render warnings without reloading page
                     initDuplicateWarnings(State.logs);
                 }
                 
-                // Review Action
                 const reviewBtn = e.target.closest('.btn-review-dup');
                 if (reviewBtn) {
                     const group = JSON.parse(decodeURIComponent(reviewBtn.getAttribute('data-group')));

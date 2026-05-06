@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", async function () {
-    // 1. Initialize Quill editor with the custom modal toolbar
+    // 1. Initialize Quill editor
     const quill = new Quill('#editor', {
         theme: 'snow',
         modules: {
@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     let compareGroup =[];
     let compareIndex = 0;
 
-    // 2. Load and Populate Tags (using external tags.json)
+    // 2. Load Tags
     try {
         const res = await fetch('scripts/data/tags.json');
         const tags = await res.json();
@@ -45,9 +45,10 @@ document.addEventListener("DOMContentLoaded", async function () {
         console.warn("Failed to load tags.json");
     }
 
-    // 3. Load and Populate Templates 
+    // 3. Load Templates from Live SQL API
     try {
-        const res = await fetch('scripts/data/mock-templates.json');
+        const res = await fetch('http://localhost:3000/api/templates');
+        if (!res.ok) throw new Error('API down');
         const templates = await res.json();
         const tplList = document.getElementById('modal-template-list');
         const tplSelected = document.getElementById('modal-template-selected-text');
@@ -65,10 +66,10 @@ document.addEventListener("DOMContentLoaded", async function () {
             tplList.appendChild(item);
         });
     } catch(e) {
-        console.warn("Failed to load mock-templates.json");
+        console.warn("Failed to load templates from database API", e);
     }
 
-    // 4. Custom Dropdown Toggle Logic inside Modal
+    // 4. Custom Dropdown Toggle Logic
     document.getElementById('modal-tags-selected-text').addEventListener('click', (e) => {
         e.stopPropagation();
         document.getElementById('modal-template-list').classList.add('select-hide');
@@ -81,7 +82,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         document.getElementById('modal-template-list').classList.toggle('select-hide');
     });
 
-    // Close dropdowns if clicking elsewhere in document
     document.addEventListener('click', () => {
         document.getElementById('modal-tags-list').classList.add('select-hide');
         document.getElementById('modal-template-list').classList.add('select-hide');
@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     });
 
-    // 6. Clear Message Button Logic
+    // 6. Clear Message Button
     clearBtn.addEventListener("click", () => {
         if(confirm("Are you sure you want to completely clear the message content?")) {
             quill.setText('');
@@ -104,7 +104,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     });
 
-    // 7. Event Delegation: Opens Standard Table Row Items
+    // 7. Event Delegation: Opens Standard View
     document.body.addEventListener("click", function(e) {
         const viewBtn = e.target.closest(".btn-view-edit");
         if (viewBtn) {
@@ -112,13 +112,12 @@ document.addEventListener("DOMContentLoaded", async function () {
             quill.clipboard.dangerouslyPasteHTML(msg);
             
             document.getElementById('modal-template-selected-text').innerText = '-- Load Template --';
-            compareNav.style.display = "none"; // Hide comparative arrows on normal table open
-            
+            compareNav.style.display = "none"; 
             modalOverlay.style.display = "flex";
         }
     });
 
-    // 8. Event Delegation: Opens Duplicate Items with Compare Mode Active
+    // 8. Event Delegation: Opens Compare Mode
     window.addEventListener('openModalCompare', (e) => {
         compareGroup = e.detail.group;
         const currentId = e.detail.currentId;
@@ -144,7 +143,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         document.getElementById('modal-template-selected-text').innerText = '-- Load Template --';
     }
 
-    // Modal Arrow Listeners
     document.getElementById('compare-prev').addEventListener('click', () => {
         if(compareIndex > 0) { 
             compareIndex--; 
@@ -159,18 +157,13 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     });
 
-    closeBtn.addEventListener("click", () => {
-        modalOverlay.style.display = "none";
-    });
-
+    closeBtn.addEventListener("click", () => modalOverlay.style.display = "none");
     modalOverlay.addEventListener("click", (e) => {
-        if (e.target === modalOverlay) {
-            modalOverlay.style.display = "none";
-        }
+        if (e.target === modalOverlay) modalOverlay.style.display = "none";
     });
 
     // ==========================================
-    // 9. Split Image Modal Logic (Library + Direct Upload)
+    // 9. Split Image Modal Logic
     // ==========================================
     const splitModal = document.getElementById('splitImageModalOverlay');
     const openSplitBtn = document.getElementById('modal-image-btn');
@@ -196,11 +189,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             renderSplitLibrary();
             splitModal.style.display = 'flex';
         });
-
-        closeSplitBtn.addEventListener('click', () => {
-            splitModal.style.display = 'none';
-        });
-
+        closeSplitBtn.addEventListener('click', () => splitModal.style.display = 'none');
         splitModal.addEventListener('click', (e) => {
             if (e.target === splitModal) splitModal.style.display = 'none';
         });
@@ -227,19 +216,16 @@ document.addEventListener("DOMContentLoaded", async function () {
         });
     }
 
-    // Connect Drag & Drop + Click logic for split uploader (Inserts straight to editor)
     if (splitDndZone && splitUploadInput) {
         splitDndZone.addEventListener('click', () => splitUploadInput.click());
         splitUploadInput.addEventListener('change', (e) => handleSplitFiles(e.target.files));['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
             splitDndZone.addEventListener(eventName, (e) => { e.preventDefault(); e.stopPropagation(); }, false);
-        });['dragenter', 'dragover'].forEach(eventName => {
-            splitDndZone.addEventListener(eventName, () => splitDndZone.classList.add('drag-over'), false);
         });
-
-        ['dragleave', 'drop'].forEach(eventName => {
+        ['dragenter', 'dragover'].forEach(eventName => {
+            splitDndZone.addEventListener(eventName, () => splitDndZone.classList.add('drag-over'), false);
+        });['dragleave', 'drop'].forEach(eventName => {
             splitDndZone.addEventListener(eventName, () => splitDndZone.classList.remove('drag-over'), false);
         });
-
         splitDndZone.addEventListener('drop', (e) => handleSplitFiles(e.dataTransfer.files), false);
 
         function handleSplitFiles(files) {
@@ -253,14 +239,12 @@ document.addEventListener("DOMContentLoaded", async function () {
             reader.onload = (e) => {
                 const src = e.target.result;
                 addToLibrary(src);
-                renderSplitLibrary(); // Re-render local library view
+                renderSplitLibrary(); 
                 
-                // Immediately insert into the Quill editor
                 const range = quill.getSelection(true) || { index: quill.getLength() };
                 quill.insertEmbed(range.index, 'image', src);
                 quill.setSelection(range.index + 1);
-                
-                splitModal.style.display = 'none'; // Close modal seamlessly
+                splitModal.style.display = 'none'; 
             };
             reader.readAsDataURL(file);
             splitUploadInput.value = "";

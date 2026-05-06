@@ -47,16 +47,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     let currentSelectedTag = "";
     
     // ==========================================
-    // 3. Fetch Data (Templates & Tags)
+    // 3. Fetch Data (Templates API & Tags)
     // ==========================================
-    try {
-        const response = await fetch('scripts/data/mock-templates.json');
-        if (!response.ok) throw new Error('Network response was not ok');
-        savedTemplates = await response.json();
-    } catch (error) {
-        console.warn("Could not load scripts/data/mock-templates.json. Using empty array.", error);
-        savedTemplates =[];
+    async function loadTemplates() {
+        try {
+            const response = await fetch('http://localhost:3000/api/templates');
+            if (!response.ok) throw new Error('API down');
+            savedTemplates = await response.json();
+        } catch (error) {
+            console.warn("Could not load templates from SQL Server. Check backend.", error);
+            savedTemplates =[];
+        }
+        renderTemplateDropdown();
     }
+    
+    // Initial Load
+    await loadTemplates();
     
     try {
         const tagsResponse = await fetch('scripts/data/tags.json');
@@ -82,8 +88,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     } catch(error) {
         console.warn("Failed to load tags.json");
     }
-
-    renderTemplateDropdown();
     
     // ==========================================
     // 4. Custom Dropdown Logic
@@ -95,7 +99,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     });
     
-    // TEMPLATES DROPDOWN logic
     tplSelected.addEventListener("click", (e) => {
         e.stopPropagation();
         tagsList.classList.add('select-hide');
@@ -103,7 +106,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
     
     function renderTemplateDropdown() {
-        tplList.innerHTML = ''; // Clear list
+        tplList.innerHTML = ''; 
         if (savedTemplates.length === 0) {
             tplList.innerHTML = `<div style="padding:10px; color:#666; font-style:italic;">No templates saved.</div>`;
             return;
@@ -142,7 +145,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         quill.clipboard.dangerouslyPasteHTML(tpl.content);
     }
     
-    // TAGS DROPDOWN logic
     tagsSelected.addEventListener("click", (e) => {
         e.stopPropagation();
         tplList.classList.add('select-hide');
@@ -169,29 +171,41 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     });
     
-    saveBtn.addEventListener('click', () => {
+    saveBtn.addEventListener('click', async () => {
         const nameVal = templateIdInput.value.trim();
         if (!nameVal) {
             alert("Please provide a Template Identifier before saving.");
             return;
         }
-        const newTemplate = {
-            id: 'tpl-' + Date.now(),
+
+        // Check if updating or creating
+        const existingTemplate = savedTemplates.find(t => t.name.toLowerCase() === nameVal.toLowerCase());
+        
+        const payload = {
+            id: existingTemplate ? existingTemplate.id : null,
             name: nameVal,
             subject: subjectLineInput.value.trim(),
             content: quill.root.innerHTML
         };
-        const existingIndex = savedTemplates.findIndex(t => t.name.toLowerCase() === nameVal.toLowerCase());
-        
-        if (existingIndex >= 0) {
-            savedTemplates[existingIndex] = { ...savedTemplates[existingIndex], ...newTemplate, id: savedTemplates[existingIndex].id };
-        } else {
-            savedTemplates.push(newTemplate);
+
+        try {
+            const response = await fetch('http://localhost:3000/api/templates', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) throw new Error("Save Failed");
+
+            // Refresh templates from DB
+            await loadTemplates();
+            tplSelected.innerText = nameVal;
+            
+            alert(`Template "${nameVal}" successfully saved to database!`);
+        } catch (error) {
+            console.error(error);
+            alert("Failed to save template. Check database connection.");
         }
-        renderTemplateDropdown();
-        tplSelected.innerText = nameVal;
-        
-        alert(`Template "${nameVal}" successfully saved to database!`);
     });
 
     // ==========================================
@@ -209,26 +223,37 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     closeDeleteBtn.addEventListener('click', closeDeleteModal);
     cancelDeleteBtn.addEventListener('click', closeDeleteModal);
-    confirmDeleteBtn.addEventListener('click', () => {
+    
+    confirmDeleteBtn.addEventListener('click', async () => {
         if (templateToDeleteId) {
-            savedTemplates = savedTemplates.filter(t => t.id !== templateToDeleteId);
-            renderTemplateDropdown();
-            if (tplSelected.innerText === deleteNameTarget.innerText) {
-                templateIdInput.value = '';
-                subjectLineInput.value = '';
-                quill.setText('');
-                tplSelected.innerText = '-- Select a Saved Template --';
+            try {
+                await fetch(`http://localhost:3000/api/templates/${templateToDeleteId}`, {
+                    method: 'DELETE'
+                });
+
+                await loadTemplates();
+                
+                if (tplSelected.innerText === deleteNameTarget.innerText) {
+                    templateIdInput.value = '';
+                    subjectLineInput.value = '';
+                    quill.setText('');
+                    tplSelected.innerText = '-- Select a Saved Template --';
+                }
+                closeDeleteModal();
+                alert("Template deleted successfully.");
+            } catch (error) {
+                console.error(error);
+                alert("Failed to delete template from database.");
             }
-            closeDeleteModal();
-            alert("Template deleted successfully.");
         }
     });
+    
     deleteModal.addEventListener('click', (e) => {
         if (e.target === deleteModal) closeDeleteModal();
     });
 
     // ==========================================
-    // 7. Image Library & Drag/Drop Upload (Modified to insert into editor immediately)
+    // 7. Image Library & Drag/Drop Upload
     // ==========================================
     function getLibrary() {
         try { return JSON.parse(localStorage.getItem('pcc_image_library')) || []; }
@@ -246,7 +271,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     if (dndZone && fileInput) {
-        // Open finder dialog on click
         dndZone.addEventListener('click', () => fileInput.click());
         fileInput.addEventListener('change', (e) => handleFiles(e.target.files));['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
             dndZone.addEventListener(eventName, (e) => { e.preventDefault(); e.stopPropagation(); }, false);
@@ -270,15 +294,14 @@ document.addEventListener("DOMContentLoaded", async () => {
             const reader = new FileReader();
             reader.onload = (e) => {
                 const src = e.target.result;
-                addToLibrary(src); // Add to local library
+                addToLibrary(src); 
                 
-                // Immediately insert into the Quill editor 
                 const range = quill.getSelection(true) || { index: quill.getLength() };
                 quill.insertEmbed(range.index, 'image', src);
                 quill.setSelection(range.index + 1);
             };
             reader.readAsDataURL(file);
-            fileInput.value = ""; // Reset to allow same file uploading if needed
+            fileInput.value = ""; 
         }
     }
 

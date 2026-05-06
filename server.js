@@ -6,47 +6,47 @@ const cors = require('cors');
 const app = express();
 const port = process.env.PORT || 3000;
 
-// Enable CORS so the frontend (running on a different port/LiveServer) can fetch data
 app.use(cors());
 app.use(express.json());
 
-// SQL Server Configuration using environment variables
 const dbConfig = {
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     server: process.env.DB_SERVER,
     database: process.env.DB_NAME,
     options: {
-        encrypt: true, // Use encryption
-        trustServerCertificate: true // Trust the PCC server certificate
+        encrypt: true, 
+        trustServerCertificate: true 
     }
 };
 
-// API Endpoint to fetch and format notifications
+// GET: Fetch and format notifications
 app.get('/api/notifications', async (req, res) => {
     try {
-        await sql.connect(dbConfig);
+        const pool = await sql.connect(dbConfig);
         
-        // Pull from dbo.Notifications
-        const result = await sql.query(`
+        // JOIN Users for names, JOIN Templates for template names
+        const result = await pool.request().query(`
             SELECT 
-                NotificationID, 
-                SendUserID, 
-                Subject, 
-                DateSent, 
-                Message, 
-                SubscriberCount
-            FROM dbo.Notifications
-            ORDER BY DateSent DESC
+                n.NotificationID, 
+                n.SendUserID, 
+                n.Subject, 
+                n.DateSent, 
+                n.Message, 
+                n.SubscriberCount,
+                u.FirstName,
+                u.LastName,
+                t.Name as TemplateName
+            FROM dbo.Notifications n
+            LEFT JOIN dbo.Users u ON n.SendUserID = u.UserID
+            LEFT JOIN dbo.Templates t ON n.TemplateID = t.TemplateID
+            ORDER BY n.DateSent DESC
         `);
 
-        // Map SQL data to match the Frontend UI's expected format
         const formattedData = result.recordset.map(row => {
-            
-            // Format the SQL DateTime into "YYYY-M-D<br>hh:mm AM/PM"
             const d = new Date(row.DateSent);
             const yyyy = d.getFullYear();
-            const m = d.getMonth() + 1; // Months are zero-indexed
+            const m = d.getMonth() + 1;
             const day = d.getDate();
             
             let hh = d.getHours();
@@ -54,18 +54,21 @@ app.get('/api/notifications', async (req, res) => {
             const ampm = hh >= 12 ? 'PM' : 'AM';
             
             hh = hh % 12;
-            hh = hh ? hh : 12; // '0' hours becomes '12'
+            hh = hh ? hh : 12; 
             const paddedHour = hh.toString().padStart(2, '0');
-            
             const formattedDate = `${yyyy}-${m}-${day}<br>${paddedHour}:${mm} ${ampm}`;
+
+            // Handle potential nulls safely
+            const staffName = (row.FirstName && row.LastName) 
+                ? `${row.FirstName} ${row.LastName}` 
+                : `User ${row.SendUserID}`;
 
             return {
                 id: `log-${row.NotificationID}`,
                 datetime: formattedDate,
                 subject: row.Subject || 'No Subject',
-                // Fallbacks applied for template/staff since they don't explicitly exist in this table schema
-                template: 'T1', 
-                staff: `User ${row.SendUserID}`, 
+                template: row.TemplateName || null, 
+                staff: staffName, 
                 sentTo: `${row.SubscriberCount || 0} subs`,
                 message: row.Message || '<p>No message body.</p>'
             };
@@ -75,6 +78,86 @@ app.get('/api/notifications', async (req, res) => {
     } catch (err) {
         console.error("Database query error:", err);
         res.status(500).json({ error: "Error fetching notifications from database" });
+    }
+});
+
+// GET: Fetch templates
+app.get('/api/templates', async (req, res) => {
+    try {
+        const pool = await sql.connect(dbConfig);
+        const result = await pool.request().query(`
+            SELECT TemplateID, Name, Subject, Body 
+            FROM dbo.Templates 
+            ORDER BY Name ASC
+        `);
+        
+        const templates = result.recordset.map(row => ({
+            id: row.TemplateID,
+            name: row.Name,
+            subject: row.Subject,
+            content: row.Body
+        }));
+
+        res.json(templates);
+    } catch (err) {
+        console.error("Database query error:", err);
+        res.status(500).json({ error: "Error fetching templates" });
+    }
+});
+
+// POST: Create or Update a Template
+app.post('/api/templates', async (req, res) => {
+    const { id, name, subject, content } = req.body;
+    try {
+        const pool = await sql.connect(dbConfig);
+        if (id) {
+            // Update existing template
+            await pool.request()
+                .input('id', sql.Int, id)
+                .input('name', sql.NVarChar, name)
+                .input('subject', sql.NVarChar, subject)
+                .input('content', sql.NVarChar, content)
+                .query(`
+                    UPDATE dbo.Templates 
+                    SET Name = @name, Subject = @subject, Body = @content 
+                    WHERE TemplateID = @id
+                `);
+        } else {
+            // Insert new template
+            await pool.request()
+                .input('name', sql.NVarChar, name)
+                .input('subject', sql.NVarChar, subject)
+                .input('content', sql.NVarChar, content)
+                .query(`
+                    INSERT INTO dbo.Templates (Name, Subject, Body) 
+                    VALUES (@name, @subject, @content)
+                `);
+        }
+        res.json({ success: true });
+    } catch (err) {
+        console.error("Error saving template:", err);
+        res.status(500).json({ error: "Error saving template" });
+    }
+});
+
+// DELETE: Remove a Template
+app.delete('/api/templates/:id', async (req, res) => {
+    const templateId = req.params.id;
+    try {
+        const pool = await sql.connect(dbConfig);
+        
+        // Remove Foreign Key bindings in Notifications before deleting the template
+        await pool.request()
+            .input('id', sql.Int, templateId)
+            .query(`
+                UPDATE dbo.Notifications SET TemplateID = NULL WHERE TemplateID = @id;
+                DELETE FROM dbo.Templates WHERE TemplateID = @id;
+            `);
+            
+        res.json({ success: true });
+    } catch (err) {
+        console.error("Error deleting template:", err);
+        res.status(500).json({ error: "Error deleting template" });
     }
 });
 
