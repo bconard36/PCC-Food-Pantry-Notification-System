@@ -83,7 +83,7 @@ app.post("/accountLogin", async (req, res) => {
         }
     } catch (err) {
         console.error(err);
-        res.sendStatus(500); // Internal server error
+        res.sendStatus(401); 
     }
 });
 
