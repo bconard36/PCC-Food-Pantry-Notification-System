@@ -101,7 +101,7 @@ if (createForm) {
                 }
                 
             } else {
-                window.location.href = "/index";
+                window.location.href = "index.html";
             }
         } catch (err) {
             console.error(err);
