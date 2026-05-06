@@ -22,7 +22,6 @@
         // Prevent form submission if either field is empty and alert the user
         if (usernameInput.value.trim() === "" || passwordInput.value.trim() === "") {
                 event.preventDefault(); // Prevent form submission for validation
-                loginError.textContent = "Invalid Username or Password.";
                 loginError.style.color = "#FF0000";
                 loginError.style.fontWeight = "400";
                 usernameInput.focus();
