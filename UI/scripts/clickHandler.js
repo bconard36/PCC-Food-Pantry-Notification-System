@@ -98,10 +98,16 @@ if (createForm) {
                     errorMsg.textContent = "Invalid Username or Email. Unique inputs only - Please Try Again.";
                     errorMsg.style.color = "#FF0000";
                     errorMsg.style.fontWeight = "400";
+                    errorMsg.style.passingTop = "10px";
                 }
                 
             } else {
-                window.location.href = "index.html";
+                const successMsg = document.getElementById("success-message");
+                successMsg.textContent = "Success! Account Created!";
+                successMsg.style.color = "#0080AA";
+                successMsg.style.fontWeight = "400";
+                successMsg.style.paddingTop = "10px";
+                accountForm.reset();
             }
         } catch (err) {
             console.error(err);
