@@ -35,12 +35,18 @@ if (backToLogin) {
  */
 const errorMsg = document.getElementById("error-message");
 const loginForm = document.getElementById("login-form");
+const createForm = document.querySelector(".account-form");
+const successMsg = document.getElementById("success-message");
+
+// Login Form Event Listener
 if (loginForm) {
     loginForm.addEventListener("submit", async (event) => {
         try {
             event.preventDefault(); // Stop default behavior first 
 
+            // Store form data in a new object
             const formData = new FormData(loginForm);
+            // Extract values
             const formValues = Object.fromEntries(formData.entries());
 
             // Fetch a resource from the server 
@@ -71,15 +77,15 @@ if (loginForm) {
     });
 }
 
-// Event Listener for Account Creation 
-const createForm = document.querySelector(".account-form");
-
+// Create Account Event Listener 
 if (createForm) {
     createForm.addEventListener("submit", async (event) => {
         try {
             event.preventDefault(); // Stop default behavior first 
 
+            // Store form data in a new object
             const userData = new FormData(createForm);
+            // Extract values
             const userValues = Object.fromEntries(userData.entries());
 
             // Fetch a resource, just as above
@@ -91,20 +97,17 @@ if (createForm) {
                 body: JSON.stringify(userValues)
             });
 
+            // Handle error responses
             if (!response.ok) {
-                const errorMsg = document.getElementById("error-message");
-
                 if (errorMsg) {
                     errorMsg.textContent = "Invalid inputs. Please Try Again.";
                     errorMsg.style.color = "#FF0000";
                     errorMsg.style.fontWeight = "400";
                     errorMsg.style.paddingTop = "10px";
                 }
-                
             } else {
                 // Determine the button used to submit (mobile or desktop)
                 const buttonUsed = event.submitter;
-                const successMsg = document.getElementById("success-message");
                 // Success Message Styling Method
                 const styleMsg = (msg) => {
                     msg.textContent = "Success! Account Created!";
