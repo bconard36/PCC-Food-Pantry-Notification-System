@@ -73,8 +73,6 @@ if (loginForm) {
 
 // Event Listener for Account Creation 
 const createForm = document.querySelector(".account-form");
-const mobileCreate = document.getElementById("mobile-create-btn"); // Mobile Create Button 
-const desktopCreate = document.getElementById("desktop-create-btn"); // Desktop create button
 
 if (createForm) {
     createForm.addEventListener("submit", async (event) => {
@@ -104,9 +102,26 @@ if (createForm) {
                 }
                 
             } else {
+                // Determine the button used to submit (mobile or desktop)
+                const buttonUsed = event.submitter;
                 const successMsg = document.getElementById("success-message");
-                if (mobileCreate) {
-                    // Display success message and redirect mobile page
+
+                // Mobile Create Button Event
+                if (buttonUsed.id === "mobile-create-btn") {
+                    if (successMsg) {
+                        successMsg.textContent = "Success! Account Created!";
+                        successMsg.style.color = "#0080AA";
+                        successMsg.style.fontWeight = "500";
+                        successMsg.style.fontStyle = "italic";
+                        successMsg.style.fontSize = "2rem"
+                        successMsg.style.paddingTop = "10px";
+                        createForm.reset();
+                        setTimeout(() => {
+                            window.location.href = "index.html"
+                        }, 1500); // Redirect to login after short delay
+                    }
+                // Desktop Create Button Event
+                } else if (buttonUsed.id === "desktop-create-btn") {
                     if (successMsg) {
                         successMsg.textContent = "Success! Account Created!";
                         successMsg.style.color = "#0080AA";
@@ -116,27 +131,7 @@ if (createForm) {
                         successMsg.style.paddingTop = "10px";
                         createForm.reset();
                     }
-                    setTimeout(() => {
-                        window.location.href = "index.html"
-                    }, 1500); // Redirect to login after short delay
-                }
-
-                if (desktopCreate) {
-                    // Display success message and stay on page 
-                    if (successMsg) {
-                        successMsg.textContent = "Success! Account Created!";
-                        successMsg.style.color = "#0080AA";
-                        successMsg.style.fontWeight = "500";
-                        successMsg.style.fontStyle = "italic";
-                        successMsg.style.fontSize = "2rem"
-                        successMsg.style.paddingTop = "10px";
-                        createForm.reset();
-                    }
-                }
-                
-
-                
-                
+                } 
             }
         } catch (err) {
             console.error(err);
