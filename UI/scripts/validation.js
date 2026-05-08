@@ -54,6 +54,7 @@ const passwordMin = 12;
 const passwordMax = 20;
 
 if (passwordInput && confirmPasswordInput) {
+    console.log(passwordInput, confirmPasswordInput);
     // Apply input listener to passwordInput first 
     passwordInput.addEventListener('input', () => {
         if (passwordInput.value == "") {
