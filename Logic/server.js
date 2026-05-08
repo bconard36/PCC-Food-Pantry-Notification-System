@@ -51,6 +51,32 @@ app.post("/accountLogin", async (req, res) => {
         const isEmail = emailRegex.test(req.body.username);
         const isUsername = usernameRegex.test(req.body.username);
 
+        // Method to confirm existence of record in resultset
+        const confirmObj = (check) => {
+            if (!check) {
+                console.error("Invalid Username or Password.");
+                res.sendStatus(401);
+                return false;
+            } else {
+                return true;
+            }
+        }
+
+        // Method to compare password input with stored hash value
+        const passwordCheck = async (password, hashedPassword) => {
+
+            const passwordMatch = await bcrypt.compare(password, hashedPassword);
+
+            if (!passwordMatch) {
+                console.error("Invalid Username or Password.");
+                res.sendStatus(401); 
+                return false;
+            } else {
+                // const user = await db.fetchUser(username); // Potential for session management - commented out for now. 
+                res.sendStatus(200);
+            }
+        }
+
         // If user input is a username
         if (isUsername) {
         
@@ -66,72 +92,49 @@ app.post("/accountLogin", async (req, res) => {
             const userConfirm = userCheck[0]; // Store first record in resultset 
 
             // Ensure a username object is returned (handles undefined from an empty query result)
-            if (!userConfirm) {
+            if (!confirmObj(userConfirm)) {
                 console.error("Invalid Username or Password.");
-                res.sendStatus(401);
-                return;
-            }
+                return false;
+            };
 
             // Store PasswordHash propety of userConfirm object
             const hashedPassword = userConfirm.PasswordHash;
 
             // Compare password hashes 
-            const passwordMatch = await bcrypt.compare(password, hashedPassword);
+            const valid = await passwordCheck(password, hashedPassword);
 
-            // Handle mismatched passwords
-            if (!passwordMatch) {
+            if (!valid) {
                 console.error("Invalid Username or Password.");
-                res.sendStatus(401); 
-                return;
-            } 
-            
-            if (passwordMatch) {
-                try {
-                    // const user = await db.fetchUser(username); // Potential for session management - commented out for now. 
-                    res.sendStatus(200); // Send success message instead of route - client-side JS handles routes
-                } catch (err) {
-                    console.error(err);
-                    res.sendStatus(401); 
-                    return;
-                }
+                return false;
             }
-        }
 
-        // If user input is an email address 
-        if (isEmail) {
+            
+
+        } else if (isEmail) {  // If user input is an email address
             const email = req.body.username; // Username confirmed as first property name 
             const password = req.body.password;
+            
 
             // Same concepts as above, store array result and check property values 
             let emailCheck = await db.checkEmail(email);
             const emailConfirm = emailCheck[0];
 
-            if (!emailConfirm) {
+            if (!confirmObj(emailConfirm)) {
                 console.error("Invalid Username or Password.");
-                res.sendStatus(401);
                 return;
-            }
+            };
 
             const hashedPassword = emailConfirm.PasswordHash;
-            const passwordMatch = await bcrypt.compare(password, hashedPassword);
 
-            if (!passwordMatch) {
+            const valid = await passwordCheck(password, hashedPassword);
+ 
+            if (!valid) {
                 console.error("Invalid Username or Password.");
-                res.sendStatus(401); 
-                return;
+                return false;
+            } else {
+                return true;
             }
-
-            if (passwordMatch) {
-                try {
-                    // const user = await db.fetchUser(username); // Potential for session management - commented out for now. 
-                    res.sendStatus(200); // Send success message instead of route - client-side JS handles routes
-                } catch (err) {
-                    console.error(err);
-                    res.sendStatus(401); 
-                    return;
-                }
-            }
-        }
+        } 
     } catch (err) {
         console.error(err);
         res.sendStatus(401); 
