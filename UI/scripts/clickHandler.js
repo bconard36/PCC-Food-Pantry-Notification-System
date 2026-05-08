@@ -104,6 +104,9 @@ if (createForm) {
                     errorMsg.style.color = "#FF0000";
                     errorMsg.style.fontWeight = "400";
                     errorMsg.style.paddingTop = "10px";
+                    createForm.addEventListener("input", () => {
+                        errorMsg.textContent = "";
+                    });
                 }
             } else {
                 // Determine the button used to submit (mobile or desktop)
