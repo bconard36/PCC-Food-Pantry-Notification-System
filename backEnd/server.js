@@ -5,8 +5,9 @@ Overview: This Javascript file implements a server for webpage access.
 */
 
 import express from 'express';
-import NotificationController from './public/scripts/NotificationController.js'
-import SqlServer from './public/scripts/database/database.js';
+import NotificationController from './NotificationController.js'
+import SqlServer from './database/database.js';
+import SendEmail from './mailer.js';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -17,7 +18,8 @@ class Server {
         this.app = express();
         this.port = process.env.PORT || port;
         this.database = new SqlServer();
-        this.controller = new NotificationController(this.database);
+        this.sendEmail = new SendEmail();
+        this.controller = new NotificationController(this.database, this.sendEmail);
     }
 
     async initialize() {
@@ -28,13 +30,13 @@ class Server {
     }
 
     configureMiddleware() {
-        this.app.use(express.static('public'));
+        this.app.use(express.static('../frontEnd/public'));
         this.app.use(express.json());
         this.app.use(express.urlencoded({ extended: true}));
     }
 
     configureViews() {
-        this.app.set('views', './views');
+        this.app.set('views', '../frontEnd/views');
         this.app.set('view engine', 'ejs');
     }
 
@@ -44,7 +46,7 @@ class Server {
         );
 
         this.app.post('/confirmation', (req, res) =>
-            this.controller.showConfirmation(req, res)
+            this.controller.submitNotification(req, res)
         );
     }
 

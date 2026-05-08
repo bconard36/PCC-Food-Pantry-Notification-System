@@ -1,0 +1,43 @@
+/*
+Author: Nelson Jeffers
+Date: 5/8/2026
+Overview: This Javascript file builds the functionality to send the notifications via email.
+*/
+
+import nodemailer from 'nodemailer';
+import sanitizeHtml from 'sanitize-html';
+
+class SendEmail {
+    constructor() {
+        this.transporter = nodemailer.createTransport({
+            service: 'gmail',
+            auth: {
+                user: process.env.EMAIL_USER,
+                pass: process.env.EMAIL_PASS
+            }
+        });
+    }
+
+    async sendBulkNotification(recipients, subject, message) {
+
+        const cleanHtml = sanitizeHtml(message);
+
+        const htmlTemplate = `
+        <div style="max-width:600px;margin:auto;padding:20px;">
+            <h2 style="color:#0080AA;">PCC Food Pantry</h2>
+            <div>${cleanHtml}</div>
+        </div>
+        `;
+
+        const mailInfo = {
+            from: process.env.EMAIL_USER,
+            bcc: recipients,
+            subject: subject,
+            html: htmlTemplate
+        };
+
+        return await this.transporter.sendMail(mailInfo);
+    }
+}
+
+export default SendEmail;
