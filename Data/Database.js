@@ -80,4 +80,19 @@ module.exports = class Database {
             throw err;
         }
     }
+
+    // Validate Email 
+    async checkEmail(email) {
+        try {
+            let sql = this.sql;
+            let pool = await this.pool;
+            let records = await pool.request()
+                .input('Email', sql.NVARCHAR(255), email)
+                .query('SELECT Email, PasswordHash FROM Users WHERE Email = @Email')
+            return records.recordset;
+        } catch (err) {
+            console.err(err);
+            throw (err);
+        }
+    }
 }
