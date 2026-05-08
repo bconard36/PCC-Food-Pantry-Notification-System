@@ -95,6 +95,7 @@ main {
     width: 100%;
     padding: 1rem 0;
     gap: 1rem;
+    transform: translateX(12px);
 }
 
 .login-form-group {
@@ -105,7 +106,7 @@ main {
 }
 
 #username, #password {
-    width: min(90%, 320px);
+    width: min(80%, 200px);
     min-width: 180px;
     padding: 12px;
     border: 1px solid #ccc;
@@ -114,6 +115,10 @@ main {
     position: relative;
     z-index: 3;  /* Ensure inputs are on top */
     margin: 0;
+}
+
+.login-form-group:first-of-type {
+    transform: translateX(37.5px);
 }
 
 /* Style Rules for PCC Seal Graphic */
@@ -187,4 +192,7 @@ main {
     h3 {
         font-size: 1.75rem;
     }
+
+    /* Style Rules for Login Form */
+    
 }
