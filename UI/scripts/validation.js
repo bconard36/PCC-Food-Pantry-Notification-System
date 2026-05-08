@@ -29,9 +29,7 @@
                 userInput.addEventListener("input", () => {
                     loginError.textContent = "";
                 });
-        }
-
-        
+        }     
     });
 }
 

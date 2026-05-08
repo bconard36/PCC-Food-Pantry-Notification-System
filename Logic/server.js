@@ -42,21 +42,26 @@ app.get("/dashboard", (req, res) => {
 // POST route for account login 
 app.post("/accountLogin", async (req, res) => {
     try {
-
+        // Store Regex test values for login input check
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Basic email format validation
         const usernameRegex = /^[a-zA-Z0-9_-]+$/; // Letters, numbers, underscores, and hyphens allowed
 
+        // Confirmed req.body.username is the first value stored 
+        // Test the input against each of the Regex strings - Boolean value returned 
         const isEmail = emailRegex.test(req.body.username);
         const isUsername = usernameRegex.test(req.body.username);
 
+        // If user input is a username
         if (isUsername) {
         
             const username = req.body.username;
             const password = req.body.password;
 
-            // Store result of username query 
-            // Result will be an array (recordset)
-            // Checking first array element (zero index) with properties of username and password hash
+            /* 
+               Store result of username query 
+               Result will be an array (recordset)
+               Checking first array element (zero index) with properties of username and password hash 
+            **/
             let userCheck = await db.checkUser(username); // Await username check in DB
             const userConfirm = userCheck[0]; // Store first record in resultset 
 
@@ -92,10 +97,12 @@ app.post("/accountLogin", async (req, res) => {
             }
         }
 
+        // If user input is an email address 
         if (isEmail) {
-            const email = req.body.username;
+            const email = req.body.username; // Username confirmed as first property name 
             const password = req.body.password;
 
+            // Same concepts as above, store array result and check property values 
             let emailCheck = await db.checkEmail(email);
             const emailConfirm = emailCheck[0];
 
@@ -116,7 +123,6 @@ app.post("/accountLogin", async (req, res) => {
 
             if (passwordMatch) {
                 try {
-                    // const user = await db.fetchUser(username); // Potential for session management - commented out for now. 
                     res.sendStatus(200); // Send success message instead of route - client-side JS handles routes
                 } catch (err) {
                     console.error(err);
