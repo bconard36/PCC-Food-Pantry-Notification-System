@@ -113,7 +113,7 @@ app.post("/accountLogin", async (req, res) => {
             }
 
             const hashedPassword = emailConfirm.PasswordHash;
-            const passwordMatch = bcrypt.compare(password, hashedPassword);
+            const passwordMatch = await bcrypt.compare(password, hashedPassword);
 
             if (!passwordMatch) {
                 console.error("Invalid Username or Password.");
@@ -123,6 +123,7 @@ app.post("/accountLogin", async (req, res) => {
 
             if (passwordMatch) {
                 try {
+                    // const user = await db.fetchUser(username); // Potential for session management - commented out for now. 
                     res.sendStatus(200); // Send success message instead of route - client-side JS handles routes
                 } catch (err) {
                     console.error(err);
