@@ -15,17 +15,23 @@
 
  if (signInForm) {
      signInForm.addEventListener('submit', (event) => {
-        const usernameInput = document.getElementById("username");
+        const userInput = document.getElementById("username");
         const passwordInput = document.getElementById("password");
         const loginError = document.getElementById("error-message");
 
         // Prevent form submission if either field is empty and alert the user
-        if (usernameInput.value.trim() === "" || passwordInput.value.trim() === "") {
+        if (userInput.value.trim() === "" || passwordInput.value.trim() === "") {
                 event.preventDefault(); // Prevent form submission for validation
+                loginError.textContent = "Invalid Inputs. Please Try Again.";
                 loginError.style.color = "#FF0000";
                 loginError.style.fontWeight = "400";
-                usernameInput.focus();
+                userInput.focus();
+                userInput.addEventListener("input", () => {
+                    loginError.textContent = "";
+                });
         }
+
+        
     });
 }
 
