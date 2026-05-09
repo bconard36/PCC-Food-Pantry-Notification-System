@@ -9,6 +9,7 @@ import NotificationController from './NotificationController.js'
 import SqlServer from './database/database.js';
 import SendEmail from './mailer.js';
 import dotenv from 'dotenv';
+import session from 'express-session';
 
 dotenv.config();
 
@@ -33,6 +34,19 @@ class Server {
         this.app.use(express.static('../frontEnd/public'));
         this.app.use(express.json());
         this.app.use(express.urlencoded({ extended: true}));
+        this.app.use(session({
+            secret: process.env.SESSION_SECRET,
+            resave: false,
+            saveUninitialized: false,
+            cookie: { secure: false }
+        }));
+        //Temporary Login Feature
+        this.app.use((req, res, next) => {
+            req.session.user = {
+                userId: 20
+            };
+            next();
+        });
     }
 
     configureViews() {

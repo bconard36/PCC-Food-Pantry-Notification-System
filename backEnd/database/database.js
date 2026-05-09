@@ -42,6 +42,16 @@ class SqlServer {
                 `)
     }
 
+    async getRecipients() {
+        const result = await this.pool.request().query(`
+            SELECT Email
+            FROM Users
+            WHERE Email IS NOT NULL
+        `);
+        return result.recordset.map(user => user.Email);
+
+    }
+
 //For Potential Template Implementation
 /*
     async getNotifications() {

@@ -20,7 +20,19 @@ class SendEmail {
 
     async sendBulkNotification(recipients, subject, message) {
 
-        const cleanHtml = sanitizeHtml(message);
+        const cleanHtml = sanitizeHtml(message, {
+            allowedTags: sanitizeHtml.defaults.allowedTags.concat([ 'span' ]),
+            allowedAttributes: {
+                '*': ['style'],
+                a: ['href', 'name', 'target']
+            },
+            allowedStyles: {
+                '*': {
+                    color: [/^#(0-9a-fA-F){3,6}$/, /^rgb/],
+                    'text-align': [/^.*$/]
+                }
+            }
+        });
 
         const htmlTemplate = `
         <div style="max-width:600px;margin:auto;padding:20px;">

@@ -25,12 +25,19 @@ class NotificationController {
     async submitNotification(req, res) {
 
         try {
-            const sendUserId = 20; //placeholder for req.session.user.userId;
+
+            if (!req.session.user) {
+                return res.status(401).send("No logged in user");
+            }
+
+            const sendUserId = req.session.user.userId;
             const subject = req.body.subject;
             const message = req.body.message;
-            const recipients = [
-                "nelson.jeffers@pcc.edu"
-            ];
+            const recipients = await this.database.getRecipients();
+
+            if (!recipients.length) {
+                throw new Error("No subscribers founds.");
+            }
 
             await this.sendEmail.sendBulkNotification(
                 recipients,
