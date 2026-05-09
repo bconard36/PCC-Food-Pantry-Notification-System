@@ -141,7 +141,7 @@ if (createForm) {
     });
     
     createForm.addEventListener("input", () => {
-        if (event.target.id !== "password" || event.target.id !== "confirm-password") {
+        if (event.target.id !== "password" && event.target.id !== "confirm-password") {
             errorMsg.textContent = "";
         }
     });
