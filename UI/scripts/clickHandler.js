@@ -141,9 +141,9 @@ if (createForm) {
     });
     
     createForm.addEventListener("input", () => {
-        if (event.target.id !== "password" && event.target.id !== "confirm-password") {
+        // All inputs EXCEPT password and confirm password - need real time validation err messages
+        if (event.target.id !== "password" && event.target.id !== "confirm-password") { 
             errorMsg.textContent = "";
         }
     });
 }
-

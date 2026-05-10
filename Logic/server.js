@@ -40,6 +40,7 @@ app.get("/dashboard", (req, res) => {
 
 
 // POST route for account login 
+// Modified on 05/08/2026 to allow for email OR username to login, pending authentication
 app.post("/accountLogin", async (req, res) => {
     try {
         // Store Regex test values for login input check
@@ -51,7 +52,15 @@ app.post("/accountLogin", async (req, res) => {
         const isEmail = emailRegex.test(req.body.username);
         const isUsername = usernameRegex.test(req.body.username);
 
-        // Method to confirm existence of record in resultset
+        /**
+         * Shared validation methods for Login
+         
+         * confirmObj handles the existence of a returned record 
+         * If false, no record is returned, and error is handled
+         
+         * passwordCheck is an asynchronous comparison of the password input and the hashed password
+         * If no match, error is handled
+         */
         const confirmObj = (check) => {
             if (!check) {
                 console.error("Invalid Username or Password.");
@@ -62,9 +71,7 @@ app.post("/accountLogin", async (req, res) => {
             }
         }
 
-        // Method to compare password input with stored hash value
         const passwordCheck = async (password, hashedPassword) => {
-
             const passwordMatch = await bcrypt.compare(password, hashedPassword);
 
             if (!passwordMatch) {
@@ -79,14 +86,13 @@ app.post("/accountLogin", async (req, res) => {
 
         // If user input is a username
         if (isUsername) {
-        
             const username = req.body.username;
             const password = req.body.password;
 
             /* 
-               Store result of username query 
-               Result will be an array (recordset)
-               Checking first array element (zero index) with properties of username and password hash 
+             * Store result of username query 
+             * Result will be an array (recordset)
+             * Checking first array element (zero index) with properties of username and password hash 
             **/
             let userCheck = await db.checkUser(username); // Await username check in DB
             const userConfirm = userCheck[0]; // Store first record in resultset 
@@ -107,14 +113,11 @@ app.post("/accountLogin", async (req, res) => {
                 console.error("Invalid Username or Password.");
                 return false;
             }
-
-            
-
-        } else if (isEmail) {  // If user input is an email address
+        // If user input is an email address
+        } else if (isEmail) {
             const email = req.body.username; // Username confirmed as first property name 
             const password = req.body.password;
             
-
             // Same concepts as above, store array result and check property values 
             let emailCheck = await db.checkEmail(email);
             const emailConfirm = emailCheck[0];
@@ -125,7 +128,6 @@ app.post("/accountLogin", async (req, res) => {
             };
 
             const hashedPassword = emailConfirm.PasswordHash;
-
             const valid = await passwordCheck(password, hashedPassword);
  
             if (!valid) {
