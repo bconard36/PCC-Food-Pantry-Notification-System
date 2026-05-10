@@ -4,10 +4,10 @@
  * Overview: This file contains click-handler logic for the client side of the 
  * PCC food notification system, specifically the account creation and login interfaces. 
  * 
- * To streamline the login experience, form submissions are handled here using the 
- * fetch() method. Rather than triggering a full page reload, fetch() sends the form 
- * data to the "/accountLogin" route and returns a promise - allowing the app to 
- * respond dynamically based on whether authentication succeeds or fails.
+ * To streamline the login experience, login and account creation form submissions 
+ * are handled here using the fetch() method. Rather than triggering a full page reload, 
+ * fetch() sends the form data to the specified route and returns a promise - allowing 
+ * the app to respond dynamically based on whether authentication succeeds or fails.
  =================================================================================*/
 
 // Global Constants
