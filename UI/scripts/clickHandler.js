@@ -37,6 +37,7 @@ const errorMsg = document.getElementById("error-message");
 const loginForm = document.getElementById("login-form");
 const createForm = document.querySelector(".account-form");
 const successMsg = document.getElementById("success-message");
+const userWelcome = document.querySelector(".user-welcome");
 
 // Login Form Event Listener
 if (loginForm) {
@@ -58,7 +59,7 @@ if (loginForm) {
                 },
                 body: JSON.stringify(formValues)
             });
-            
+            console.log(formValues.username);
             // Check if the response is not OK (error)
             if (!response.ok) {
                 // If an error, handle using error message div 
@@ -70,7 +71,10 @@ if (loginForm) {
                 } 
             } else {
                 window.location.href = "/dashboard";
-            }
+                userWelcome.textContent = `Welcome, ${formValues.username}!`;
+                userWelcome.style.color = "#0080AA";
+                userWelcome.style.fontWeight = "400";
+            }   
         } catch (err) {
             console.error(err);
         }
