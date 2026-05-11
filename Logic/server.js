@@ -130,7 +130,9 @@ app.post("/accountLogin", async (req, res) => {
 
             const hashedPassword = emailConfirm.PasswordHash;
             await passwordCheck(password, hashedPassword, emailConfirm.FirstName);
-        } 
+        } else {
+            res.sendStatus(401);
+        }
     } catch (err) {
         console.error(err);
         res.sendStatus(401); 
