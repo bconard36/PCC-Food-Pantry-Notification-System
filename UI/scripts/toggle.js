@@ -48,6 +48,14 @@ userToggle.addEventListener('click', () => {
     }
 });
 
+// Clear the navigation menus on click outside 
+window.addEventListener("click", (event) => {
+    if (!navToggle.contains(event.target) && !userToggle.contains(event.target) 
+        && !studentMenu.contains(event.target) && !userMenu.contains(event.target)) {
+            closeAllMenus();
+        }
+})
+
 // Toggle Password Visibility on Create Account Page
 // Use forEach to target both icons 
 document.querySelectorAll(".password-toggle").forEach(eyeIcon => {
