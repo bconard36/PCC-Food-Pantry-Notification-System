@@ -59,7 +59,7 @@ if (loginForm) {
                 },
                 body: JSON.stringify(formValues)
             });
-            console.log(formValues.username);
+
             // Check if the response is not OK (error)
             if (!response.ok) {
                 // If an error, handle using error message div 
@@ -70,10 +70,15 @@ if (loginForm) {
                     loginForm.reset();
                 } 
             } else {
+                const data = await response.json();
+                sessionStorage.setItem("FirstName", data.firstName);
+                const user = sessionStorage.getItem("FirstName");
+                console.log(user);
+                console.log(userWelcome);
+                // userWelcome.textContent = `Welcome, ${user}!`;
+                // userWelcome.style.color = "#0080AA";
+                // userWelcome.style.fontWeight = "400";
                 window.location.href = "/dashboard";
-                userWelcome.textContent = `Welcome, ${formValues.username}!`;
-                userWelcome.style.color = "#0080AA";
-                userWelcome.style.fontWeight = "400";
             }   
         } catch (err) {
             console.error(err);
