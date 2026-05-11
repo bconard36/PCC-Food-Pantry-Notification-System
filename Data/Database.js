@@ -91,7 +91,7 @@ module.exports = class Database {
                 .query('SELECT FirstName, Email, PasswordHash FROM Users WHERE Email = @Email')
             return records.recordset;
         } catch (err) {
-            console.err(err);
+            console.error(err);
             throw (err);
         }
     }
