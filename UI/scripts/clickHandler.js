@@ -69,8 +69,8 @@ if (loginForm) {
                     loginForm.reset();
                 } 
             } else {
-                const data = await response.json();
-                sessionStorage.setItem("FirstName", data.firstName);
+                const data = await response.json(); // AWAIT response and store response in JSON format
+                sessionStorage.setItem("FirstName", data.firstName); // Access firstName property of response
                 window.location.href = "/dashboard";
             }   
         } catch (err) {
