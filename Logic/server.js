@@ -81,6 +81,7 @@ app.post("/accountLogin", async (req, res) => {
             } else {
                 // const user = await db.fetchUser(username); // Potential for session management - commented out for now. 
                 res.sendStatus(200);
+                return true;
             }
         }
 
@@ -107,12 +108,9 @@ app.post("/accountLogin", async (req, res) => {
             const hashedPassword = userConfirm.PasswordHash;
 
             // Compare password hashes 
-            const valid = await passwordCheck(password, hashedPassword);
+            // Password check performed in method 
+            await passwordCheck(password, hashedPassword);
 
-            if (!valid) {
-                console.error("Invalid Username or Password.");
-                return false;
-            }
         // If user input is an email address
         } else if (isEmail) {
             const email = req.body.username; // Username confirmed as first property name 
@@ -128,14 +126,7 @@ app.post("/accountLogin", async (req, res) => {
             };
 
             const hashedPassword = emailConfirm.PasswordHash;
-            const valid = await passwordCheck(password, hashedPassword);
- 
-            if (!valid) {
-                console.error("Invalid Username or Password.");
-                return false;
-            } else {
-                return true;
-            }
+            await passwordCheck(password, hashedPassword);
         } 
     } catch (err) {
         console.error(err);
