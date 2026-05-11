@@ -11,6 +11,7 @@
  =================================================================================*/
 const user = sessionStorage.getItem("FirstName");
 const userWelcome = document.getElementById("user-welcome");
+const userNav = document.getElementById("user-menu");
 
 // Ensure user is valid before any other action
 if (user === null) {
@@ -26,6 +27,7 @@ if (user === null) {
     const logOut = () => {
         sessionStorage.clear(); // Clear session storage
         userWelcome.textContent = "Signing you out..."; // Change display message
+        userNav.setAttribute("hidden", "true");
         setTimeout(() => {
             window.location.href = "index.html";
         }, 1000); // Redirect after 1 second
