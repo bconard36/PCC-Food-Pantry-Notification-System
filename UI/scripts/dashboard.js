@@ -17,3 +17,17 @@ const user = sessionStorage.getItem("FirstName");
 userWelcome.textContent = `Welcome, ${user}!`;
 userWelcome.style.color = "#0080AA";
 userWelcome.style.fontWeight = "400";
+
+// Function to handle sign out 
+const logOut = () => {
+    sessionStorage.clear();
+    userWelcome.textContent = "Signing you out...";
+    setTimeout(() => {
+        window.location.href = "index.html";
+    }, 1000);
+}
+
+const logOutBtn = document.getElementById("sign-out");
+logOutBtn.addEventListener("click", () => {
+    logOut();
+});
