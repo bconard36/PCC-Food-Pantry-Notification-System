@@ -16,6 +16,6 @@ after accounts have been created and proper login credentials are entered.
     margin: 0 auto;
 }
 
-.welcome-message {
+#user-welcome {
     font-size: 2rem
 }
