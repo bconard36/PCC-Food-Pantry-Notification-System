@@ -37,7 +37,6 @@ const errorMsg = document.getElementById("error-message");
 const loginForm = document.getElementById("login-form");
 const createForm = document.querySelector(".account-form");
 const successMsg = document.getElementById("success-message");
-const userWelcome = document.querySelector(".user-welcome");
 
 // Login Form Event Listener
 if (loginForm) {
@@ -72,12 +71,6 @@ if (loginForm) {
             } else {
                 const data = await response.json();
                 sessionStorage.setItem("FirstName", data.firstName);
-                const user = sessionStorage.getItem("FirstName");
-                console.log(user);
-                console.log(userWelcome);
-                // userWelcome.textContent = `Welcome, ${user}!`;
-                // userWelcome.style.color = "#0080AA";
-                // userWelcome.style.fontWeight = "400";
                 window.location.href = "/dashboard";
             }   
         } catch (err) {
