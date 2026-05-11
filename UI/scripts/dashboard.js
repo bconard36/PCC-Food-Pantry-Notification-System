@@ -14,8 +14,8 @@ const userWelcome = document.getElementById("user-welcome");
 
 // Ensure user is valid before any other action
 if (user === null) {
-    window.location.href = "index.html";
     alert("Access Denied");
+    window.location.href = "index.html";
 } else {
     // Display and style user welcome message
     userWelcome.textContent = `Welcome, ${user}!`;
