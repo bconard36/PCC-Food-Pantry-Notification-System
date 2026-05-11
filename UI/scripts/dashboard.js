@@ -2,32 +2,37 @@
  * Author: Billy Conard
  * Date: 05/11/2026
  * Overview: This file contains logic to dynamically display user data upon successful
- * login. sessionStorage is ued used for storing user data, and will be 
+ * login. sessionStorage is used for storing user data, and will be 
  * expanded to connect other aspects of the program, like notification received or unread
  * notifications. 
  * 
  * This file simply demonstrates Session Management, allowing the user's name who 
- * successfully logged in to be displayed pon the dashboard.
+ * successfully logged in to be displayed in the dashboard.
  =================================================================================*/
-
+const user = sessionStorage.getItem("FirstName");
 const userWelcome = document.getElementById("user-welcome");
 
-const user = sessionStorage.getItem("FirstName");
+// Ensure user is valid before any other action
+if (user === null) {
+    window.location.href = "index.html";
+    alert("Access Denied");
+} else {
+    // Display and style user welcome message
+    userWelcome.textContent = `Welcome, ${user}!`;
+    userWelcome.style.color = "#0080AA";
+    userWelcome.style.fontWeight = "400";
 
-userWelcome.textContent = `Welcome, ${user}!`;
-userWelcome.style.color = "#0080AA";
-userWelcome.style.fontWeight = "400";
+    // Function to handle sign out 
+    const logOut = () => {
+        sessionStorage.clear(); // Clear session storage
+        userWelcome.textContent = "Signing you out..."; // Change display message
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 1000); // Redirect after 1 second
+    }
 
-// Function to handle sign out 
-const logOut = () => {
-    sessionStorage.clear();
-    userWelcome.textContent = "Signing you out...";
-    setTimeout(() => {
-        window.location.href = "index.html";
-    }, 1000);
+    const logOutBtn = document.getElementById("sign-out");
+    logOutBtn.addEventListener("click", () => {
+        logOut();
+    });
 }
-
-const logOutBtn = document.getElementById("sign-out");
-logOutBtn.addEventListener("click", () => {
-    logOut();
-});
