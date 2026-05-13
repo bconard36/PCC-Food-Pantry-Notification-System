@@ -11,17 +11,29 @@ import SendEmail from './mailer.js'
 
 dotenv.config();
 
-//Implements ability to send subject and message data.
+/**
+ * Manages the notification form and submission
+ */
 class NotificationController {
     constructor(database) {
         this.database = database;
         this.sendEmail = new SendEmail();
     }
 
+    /**
+     * Renders the notification form page
+     * @param {object} req Express request
+     * @param {object} res Express response
+     */
     showForm(req, res) {
         res.render('send-notification');
     }
 
+    /**
+     * Submits the form
+     * @param {object} req Express request
+     * @param {object} res Express response
+     */
     async submitNotification(req, res) {
 
         try {

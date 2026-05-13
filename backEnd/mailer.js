@@ -7,7 +7,13 @@ Overview: This Javascript file builds the functionality to send the notification
 import nodemailer from 'nodemailer';
 import sanitizeHtml from 'sanitize-html';
 
+/**
+ * Sends the notification out via email
+ */
 class SendEmail {
+    /**
+     * Connects to the temporary use email that sends the messages.
+     */
     constructor() {
         this.transporter = nodemailer.createTransport({
             service: 'gmail',
@@ -18,6 +24,13 @@ class SendEmail {
         });
     }
 
+    /**
+     * Writes and sends the email
+     * @param {string[]} recipients Email addresses
+     * @param {string} subject Email subject
+     * @param {string} message Email body
+     * @returns {Promies<object>}
+     */
     async sendBulkNotification(recipients, subject, message) {
 
         const cleanHtml = sanitizeHtml(message, {

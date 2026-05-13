@@ -96,8 +96,16 @@
             <div class="confirmation">
                 <p>Your notication has been sent!</p><br>
                 <p>See what it looks like below</p><br>
+                <br>
                 <p>Subject: <%= subject %></p><br>
                 <p>Message:</p><%- message %>
+                <br>
+                <p>Returning to Send Notification Page in 10 seconds...</p>
+                <script>
+                    setTimeout(() => {
+                        window.location.href = "/";
+                    }, 10000);
+                </script>
             </div>
         </main>
 

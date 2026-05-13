@@ -13,7 +13,10 @@ import session from 'express-session';
 
 dotenv.config();
 
-//Initializes Server
+/**
+ * Main server
+ * Configures middleware, routes, and startup
+ */
 class Server {
     constructor(port = 3000) {
         this.app = express();

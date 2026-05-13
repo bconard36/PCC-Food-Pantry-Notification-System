@@ -215,7 +215,6 @@ body {
 
 .buttons {
     width:100%;
-    max-width: 700px;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -297,7 +296,8 @@ body {
 }
 
 .container {
-    width: min(100% - 2rem, var(--max-width));
+    width: 100%;
+    max-width: 1100px;
     margin-inline: auto;
     padding-block: var(--space-md);
     margin: 0 auto;
@@ -343,9 +343,15 @@ input {
     border-top-right-radius: 10px;
 }
 
+#subject {
+    width: 50%;
+    box-sizing: border-box;
+    padding: 0.75rem 1rem;
+}
+
 /* Quill Rich Text Editor Styles */
 .editor {
-    max-width: 700px;
+    width: 100%;
 }
 
 #editor-container {
