@@ -29,7 +29,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     const pageNum = document.getElementById('page-num');
     
     try {
-        // FETCH FROM RELATIVE API PATH (Hosted by Express Server)
         const response = await fetch('/api/notifications');
         if (!response.ok) throw new Error('API unavailable');
         State.logs = await response.json();
@@ -259,7 +258,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         const yearRange = Array.from({length: 16}, (_, i) => 2015 + i);
         let yearListHTML = '';
         yearRange.forEach(y => {
-            yearListHTML += `<div class="select-item year-item" data-year="${y}" style="padding: 6px 8px; font-size: 11px; border-bottom: 1px solid #F3F4F6;">${y}</div>`;
+            const isActive = y === year ? ' active' : '';
+            yearListHTML += `<div class="select-item year-item${isActive}" data-year="${y}" style="padding: 6px 8px; font-size: 11px; border-bottom: 1px solid #F3F4F6;">${y}</div>`;
         });
 
         head.innerHTML = `
@@ -286,7 +286,15 @@ document.addEventListener("DOMContentLoaded", async () => {
             document.querySelectorAll('.year-list').forEach(list => {
                 if(list !== yearList) list.classList.add('select-hide');
             });
+            const isOpening = yearList.classList.contains('select-hide');
             yearList.classList.toggle('select-hide');
+
+            if (isOpening) {
+                const activeItem = Array.from(yearItems).find(item => item.getAttribute('data-year') === year.toString());
+                if (activeItem) {
+                    yearList.scrollTop = activeItem.offsetTop - (yearList.clientHeight / 2) + (activeItem.clientHeight / 2);
+                }
+            }
         });
 
         yearItems.forEach(item => {
@@ -326,11 +334,16 @@ document.addEventListener("DOMContentLoaded", async () => {
             const cellDate = new Date(year, month, i);
             cellDate.setHours(0,0,0,0);
             
-            const isSelected = isStartCalendar 
-                ? (State.startDate && cellDate.getTime() === State.startDate.getTime())
-                : (State.endDate && cellDate.getTime() === State.endDate.getTime());
-                
-            if (isSelected) span.classList.add('active');
+            const time = cellDate.getTime();
+            const startT = State.startDate ? State.startDate.getTime() : null;
+            const endT = State.endDate ? State.endDate.getTime() : null;
+
+            if (startT && endT && time >= startT && time <= endT) {
+                span.classList.add('in-range');
+            }
+            
+            if (isStartCalendar && startT && time === startT) span.classList.add('active');
+            if (!isStartCalendar && endT && time === endT) span.classList.add('active');
             
             span.addEventListener('click', () => {
                 const clickedDate = new Date(year, month, i);
