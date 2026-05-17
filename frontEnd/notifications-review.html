@@ -54,6 +54,7 @@
                     <li><a href="">My Notifications</a></li>
                     <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
                     <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li>
+                    <li><a href="./author-templates.html" rel="noopener noreferrer">Template Editor</a></li>
                 </ul>
         </nav>
         <div class="user-menu" hidden>
@@ -64,6 +65,7 @@
             </ul>
         </div>
     </header>
+    
     <main>
         <div class="warning-banner-container">
             <div class="warning-banner-wrapper">
@@ -80,7 +82,6 @@
             <h2 class="page-title">Review Notifications Log</h2>
             
             <div class="controls-section">
-                <!-- Calendars grouped together on the left -->
                 <div class="calendar-group">
                     <div class="calendar-wrapper">
                         <div class="calendar-label">Start Date</div>
@@ -103,7 +104,6 @@
                     </div>
                 </div>
                 
-                <!-- Search buttons grouped together into a single row structure -->
                 <div class="search-actions-group">
                     <div class="filter-menu-container" id="filter-menu-container">
                         <div class="icon-btn">
@@ -131,7 +131,6 @@
                         </div>
                     </div>
                     
-                    <!-- Ascending / Descending Toggle Icon -->
                     <div class="icon-btn" id="sort-dir-btn">
                         <svg id="sort-dir-icon" class="desc" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="5" y1="19" x2="5" y2="5"></line><polyline points="2 8 5 5 8 8"></polyline>
@@ -167,14 +166,9 @@
                 <span class="page-arrow" id="page-next">❯</span>
             </div>
         </div>
-    </main>
-    <footer>
-        <p>&copy; 2026 PCC. All rights reserved.</p>
-    </footer>
 
-    <!-- Editor Modal Structure -->
-    <div id="editModalOverlay" class="modal-overlay">
-        <div class="modal-content">
+        <!-- Inline Editor Structure -->
+        <div id="inline-editor-section" class="log-container inline-editor-container" style="display: none;">
             <div class="modal-header">
                 <span>PCC Message Viewer</span>
                 <div class="modal-compare-nav" id="modal-compare-nav" style="display:none;">
@@ -182,15 +176,15 @@
                     <span id="compare-info">1 of 2</span>
                     <span id="compare-next" class="compare-arrow">❯</span>
                 </div>
-                <span class="modal-close">&times;</span>
+                <span class="modal-close" id="close-inline-btn" title="Close Viewer">&times;</span>
             </div>
             <div class="modal-controls">
                 <!-- Templates Custom Select Group -->
                 <div class="modal-control-group">
                     <label class="modal-control-label">Load Template</label>
-                    <div class="custom-select" id="modal-template-dropdown" style="width: 220px;">
-                        <div class="select-selected" id="modal-template-selected-text">-- Load Template --</div>
-                        <div class="select-items select-hide" id="modal-template-list">
+                    <div class="custom-select" id="inline-template-dropdown" style="width: 220px;">
+                        <div class="select-selected" id="inline-template-selected-text">-- Load Template --</div>
+                        <div class="select-items select-hide" id="inline-template-list">
                             <!-- Injected dynamically -->
                         </div>
                     </div>
@@ -200,13 +194,13 @@
                 <div class="modal-control-group">
                     <label class="modal-control-label">Available Tags</label>
                     <div class="modal-tag-row">
-                        <div class="custom-select" id="modal-tags-dropdown" style="width: 220px;">
-                            <div class="select-selected" id="modal-tags-selected-text">Loading Tags...</div>
-                            <div class="select-items select-hide" id="modal-tags-list">
+                        <div class="custom-select" id="inline-tags-dropdown" style="width: 220px;">
+                            <div class="select-selected" id="inline-tags-selected-text">Loading Tags...</div>
+                            <div class="select-items select-hide" id="inline-tags-list">
                                 <!-- Injected dynamically -->
                             </div>
                         </div>
-                        <button type="button" class="btn-insert" id="modal-insert-tag-btn">Insert</button>
+                        <button type="button" class="btn-insert" id="inline-insert-tag-btn">Insert</button>
                     </div>
                 </div>
 
@@ -220,6 +214,7 @@
             </div>
             
             <div class="modal-body">
+                <div class="inline-subject-display" id="inline-subject-display">Subject</div>
                 <div id="modal-toolbar-container">
                     <span class="ql-formats"><select class="ql-header"></select></span>
                     <span class="ql-formats">
@@ -248,9 +243,13 @@
                 <button class="btn-modal-primary">Resend</button>
             </div>
         </div>
-    </div>
+    </main>
 
-    <!-- SPLIT IMAGE LIBRARY & UPLOAD MODAL -->
+    <footer>
+        <p>&copy; 2026 PCC. All rights reserved.</p>
+    </footer>
+
+    <!-- SPLIT IMAGE LIBRARY & UPLOAD MODAL (Remains a true modal popup) -->
     <div id="splitImageModalOverlay" class="modal-overlay" style="z-index: 1050;">
         <div class="modal-content split-modal">
             <div class="modal-header">

@@ -1,14 +1,21 @@
-/**==================================================================================
- * User.js
- * Author: Billy Conard
- * Date: 04/30/2026
- * Overview: This file defines the User class, which represents a user account. 
- * It receives validated form data from the createAccount POST route and 
- * stores user credentials, including a hashed password.
- ===================================================================================*/
+/**
+ * @file User.js
+ * @overview Defines the User class, representing an application user account.
+ */
 
+/**
+ * Class representing an internal System User.
+ */
 module.exports = class User {
-    constructor(firstName, lastName, username, email, hashedPassword, role) { // Only pass hashed password
+    /**
+     * @param {string} firstName - User's first name
+     * @param {string} lastName - User's last name
+     * @param {string} username - Unique login handle
+     * @param {string} email - Contact email address
+     * @param {string} hashedPassword - Secure bcrypt hash
+     * @param {string} role - Authorization level (e.g., 'Staff', 'Admin')
+     */
+    constructor(firstName, lastName, username, email, hashedPassword, role) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.username = username;

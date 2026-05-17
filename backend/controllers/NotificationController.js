@@ -1,75 +1,99 @@
-/**================================================================================
- * NotificationController.js
- * Overview: Handles the business logic for notification and template routes.
- * Formats data retrieved from the Database class before sending it to the client.
- =================================================================================*/
-const Template = require('../models/Template');
+/**
+ * @file NotificationController.js
+ * @overview Handles the business logic for notification and template routes, formatting 
+ * database records into strictly defined Data Transfer Objects (DTOs).
+ */
 
+const Template = require('../models/Template');
+const Notification = require('../models/Notification');
+
+/**
+ * Controller class for Notifications and Templates.
+ */
 module.exports = class NotificationController {
+    /**
+     * @param {Object} database - The database instance
+     */
     constructor(database) {
         this.database = database;
     }
 
+    /**
+     * Fetches and formats notifications for the frontend.
+     * @param {Object} req - Express request
+     * @param {Object} res - Express response
+     */
     async getNotifications(req, res) {
         try {
             const recordset = await this.database.fetchNotifications();
             
-            // Format dates and names before sending to the frontend
             const formattedData = recordset.map(row => {
-                const d = new Date(row.DateSent);
-                const yyyy = d.getFullYear();
-                const m = d.getMonth() + 1;
-                const day = d.getDate();
-                
-                let hh = d.getHours();
-                const mm = d.getMinutes().toString().padStart(2, '0');
-                const ampm = hh >= 12 ? 'PM' : 'AM';
-                
-                hh = hh % 12;
-                hh = hh ? hh : 12; 
-                const paddedHour = hh.toString().padStart(2, '0');
-                const formattedDate = `${yyyy}-${m}-${day}<br>${paddedHour}:${mm} ${ampm}`;
-
-                // Fallback if user doesn't have a valid first/last name
-                const staffName = (row.FirstName && row.LastName) 
-                    ? `${row.FirstName} ${row.LastName}` 
-                    : `User ${row.SendUserID}`;
-
-                return {
-                    id: `log-${row.NotificationID}`,
-                    datetime: formattedDate,
-                    subject: row.Subject || 'No Subject',
-                    template: row.TemplateName || null, 
-                    staff: staffName, 
-                    sentTo: `${row.SubscriberCount || 0} subs`,
-                    message: row.Message || '<p>No message body.</p>'
-                };
+                const notification = new Notification(
+                    row.NotificationID,
+                    row.SendUserID,
+                    row.Subject,
+                    row.DateSent,
+                    row.Message,
+                    row.SubscriberCount,
+                    row.FirstName,
+                    row.LastName,
+                    row.TemplateName
+                );
+                return notification.toFrontendDTO();
             });
 
             res.json(formattedData);
         } catch (err) {
+            console.error(err);
             res.status(500).json({ error: "Error fetching notifications" });
         }
     }
 
+    /**
+     * Creates a new notification in the database (Resend Action).
+     * @param {Object} req - Express request
+     * @param {Object} res - Express response
+     */
+    async resendNotification(req, res) {
+        try {
+            const { subject, message } = req.body;
+            await this.database.addNotification({
+                subject: subject,
+                message: message
+            });
+            res.status(201).json({ success: true, message: "Notification sent successfully." });
+        } catch (err) {
+            console.error(err);
+            res.status(500).json({ error: "Error sending notification" });
+        }
+    }
+
+    /**
+     * Fetches all templates from the database.
+     * @param {Object} req - Express request
+     * @param {Object} res - Express response
+     */
     async getTemplates(req, res) {
         try {
             const recordset = await this.database.fetchTemplates();
-            
-            // Cast database rows into Model objects
             const templates = recordset.map(row => new Template(
                 row.TemplateID,
                 row.Name,
                 row.Subject,
                 row.Body
             ));
-            
             res.json(templates);
         } catch (err) {
+            console.error(err);
             res.status(500).json({ error: "Error fetching templates" });
         }
     }
 
+    /**
+     * Saves a new or updated template to the database.
+     * @param {Object} req - Express request
+     * @param {Object} res - Express response
+     */
     async saveTemplate(req, res) {
         try {
             const { id, name, subject, content } = req.body;
@@ -77,16 +101,23 @@ module.exports = class NotificationController {
             await this.database.upsertTemplate(template);
             res.json({ success: true });
         } catch (err) {
+            console.error(err);
             res.status(500).json({ error: "Error saving template" });
         }
     }
 
+    /**
+     * Deletes a template from the database.
+     * @param {Object} req - Express request
+     * @param {Object} res - Express response
+     */
     async deleteTemplate(req, res) {
         try {
             const templateId = req.params.id;
             await this.database.deleteTemplate(templateId);
             res.json({ success: true });
         } catch (err) {
+            console.error(err);
             res.status(500).json({ error: "Error deleting template" });
         }
     }

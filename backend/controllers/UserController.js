@@ -1,30 +1,38 @@
-/**================================================================================
- * UserController.js
- * Overview: Handles business logic for user registration and login.
- * Utilizes bcrypt to hash passwords securely.
- =================================================================================*/
-const User = require('../models/User');
-const bcrypt = require('bcrypt'); // Requires: npm install bcrypt
+/**
+ * @file UserController.js
+ * @overview Handles business logic for user registration and login, including securely 
+ * hashing passwords using bcrypt.
+ */
 
+const User = require('../models/User');
+const bcrypt = require('bcrypt'); 
+
+/**
+ * Controller class for User Authentication.
+ */
 module.exports = class UserController {
+    /**
+     * @param {Object} database - The database instance
+     */
     constructor(database) {
         this.database = database;
     }
 
+    /**
+     * Registers a new user account.
+     * @param {Object} req - Express request containing user payload
+     * @param {Object} res - Express response
+     */
     async register(req, res) {
         try {
             const { firstName, lastName, username, email, password } = req.body;
             
-            // Validate user doesn't already exist
             const existingUser = await this.database.checkUser(username);
             if (existingUser.length > 0) {
                 return res.status(409).json({ error: "Username already exists" });
             }
 
-            // Hash the password with a salt round of 10
             const hashedPassword = await bcrypt.hash(password, 10);
-            
-            // Assign 'Admin' or 'Staff' role by default for now
             const newUser = new User(firstName, lastName, username, email, hashedPassword, 'Staff');
             
             await this.database.addUser(newUser);
@@ -36,23 +44,24 @@ module.exports = class UserController {
         }
     }
 
+    /**
+     * Authenticates an existing user account.
+     * @param {Object} req - Express request containing login credentials
+     * @param {Object} res - Express response
+     */
     async login(req, res) {
         try {
             const { username, password } = req.body;
             
-            // Fetch user from DB
             const records = await this.database.checkUser(username);
             if (records.length === 0) {
                 return res.status(401).json({ error: "Invalid username or password" });
             }
 
             const userRecord = records[0];
-            
-            // Compare the plaintext password to the stored hash
             const isMatch = await bcrypt.compare(password, userRecord.PasswordHash);
             
             if (isMatch) {
-                // Future expansion: Return a JWT token here
                 res.json({ 
                     success: true, 
                     message: "Login successful",

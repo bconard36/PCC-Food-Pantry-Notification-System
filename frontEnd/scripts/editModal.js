@@ -7,22 +7,25 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     });
 
-    const modalOverlay = document.getElementById("editModalOverlay");
-    const closeBtn = document.querySelector(".modal-close");
+    const inlineEditorSection = document.getElementById("inline-editor-section");
+    const closeBtn = document.getElementById("close-inline-btn");
     const clearBtn = document.getElementById("modal-clear-btn");
-    const insertTagBtn = document.getElementById("modal-insert-tag-btn");
+    const insertTagBtn = document.getElementById("inline-insert-tag-btn");
     const compareNav = document.getElementById("modal-compare-nav");
     
+    // Select the "Resend" button inside the inline editor footer
+    const resendBtn = document.querySelector("#inline-editor-section .btn-modal-primary");
+    
     let currentSelectedTag = "";
-    let compareGroup =[];
+    let compareGroup = [];
     let compareIndex = 0;
 
     // 2. Load Tags
     try {
-        const res = await fetch('scripts/data/tags.json');
+        const res = await fetch('/scripts/data/tags.json');
         const tags = await res.json();
-        const tagsList = document.getElementById('modal-tags-list');
-        const tagsSelected = document.getElementById('modal-tags-selected-text');
+        const tagsList = document.getElementById('inline-tags-list');
+        const tagsSelected = document.getElementById('inline-tags-selected-text');
         
         if (tags.length > 0) {
             currentSelectedTag = tags[0].value;
@@ -45,13 +48,13 @@ document.addEventListener("DOMContentLoaded", async function () {
         console.warn("Failed to load tags.json");
     }
 
-    // 3. Load Templates from Live SQL API
+    // 3. Load Templates from Live SQL API (Updated to relative path)
     try {
-        const res = await fetch('http://localhost:3000/api/templates');
+        const res = await fetch('/api/templates');
         if (!res.ok) throw new Error('API down');
         const templates = await res.json();
-        const tplList = document.getElementById('modal-template-list');
-        const tplSelected = document.getElementById('modal-template-selected-text');
+        const tplList = document.getElementById('inline-template-list');
+        const tplSelected = document.getElementById('inline-template-selected-text');
         
         templates.forEach(tpl => {
             const item = document.createElement('div');
@@ -70,21 +73,21 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // 4. Custom Dropdown Toggle Logic
-    document.getElementById('modal-tags-selected-text').addEventListener('click', (e) => {
+    document.getElementById('inline-tags-selected-text').addEventListener('click', (e) => {
         e.stopPropagation();
-        document.getElementById('modal-template-list').classList.add('select-hide');
-        document.getElementById('modal-tags-list').classList.toggle('select-hide');
+        document.getElementById('inline-template-list').classList.add('select-hide');
+        document.getElementById('inline-tags-list').classList.toggle('select-hide');
     });
 
-    document.getElementById('modal-template-selected-text').addEventListener('click', (e) => {
+    document.getElementById('inline-template-selected-text').addEventListener('click', (e) => {
         e.stopPropagation();
-        document.getElementById('modal-tags-list').classList.add('select-hide');
-        document.getElementById('modal-template-list').classList.toggle('select-hide');
+        document.getElementById('inline-tags-list').classList.add('select-hide');
+        document.getElementById('inline-template-list').classList.toggle('select-hide');
     });
 
     document.addEventListener('click', () => {
-        document.getElementById('modal-tags-list').classList.add('select-hide');
-        document.getElementById('modal-template-list').classList.add('select-hide');
+        document.getElementById('inline-tags-list').classList.add('select-hide');
+        document.getElementById('inline-template-list').classList.add('select-hide');
     });
 
     // 5. Insert Tag logic
@@ -100,24 +103,64 @@ document.addEventListener("DOMContentLoaded", async function () {
     clearBtn.addEventListener("click", () => {
         if(confirm("Are you sure you want to completely clear the message content?")) {
             quill.setText('');
-            document.getElementById('modal-template-selected-text').innerText = '-- Load Template --';
+            document.getElementById('inline-template-selected-text').innerText = '-- Load Template --';
         }
     });
 
-    // 7. Event Delegation: Opens Standard View
+    // ==========================================
+    // 6.5. Resend Notification Button Logic
+    // ==========================================
+    resendBtn.addEventListener("click", async () => {
+        const subject = document.getElementById('inline-subject-display').innerText.trim();
+        const message = quill.root.innerHTML;
+
+        if(!subject || subject === "Subject" || subject === "No Subject") {
+            alert("Warning: Resending with no subject.");
+        }
+
+        try {
+            const response = await fetch('/api/notifications', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ subject, message })
+            });
+            const data = await response.json();
+            
+            if (response.ok && data.success) {
+                alert("Notification successfully resent and logged!");
+                window.location.reload(); // Refresh table to show new entry
+            } else {
+                alert(data.error || "Failed to resend notification.");
+            }
+        } catch (error) {
+            console.error("Error resending:", error);
+            alert("Failed to connect to the server to resend.");
+        }
+    });
+
+    // 7. Event Delegation: Opens Standard View Inline
     document.body.addEventListener("click", function(e) {
         const viewBtn = e.target.closest(".btn-view-edit");
         if (viewBtn) {
             const msg = decodeURIComponent(viewBtn.getAttribute('data-message') || '');
+            const subj = decodeURIComponent(viewBtn.getAttribute('data-subject') || '');
+            let tpl = decodeURIComponent(viewBtn.getAttribute('data-template') || 'None');
+            
             quill.clipboard.dangerouslyPasteHTML(msg);
             
-            document.getElementById('modal-template-selected-text').innerText = '-- Load Template --';
+            document.getElementById('inline-subject-display').innerHTML = subj || 'No Subject';
+            
+            if (tpl === 'None' || tpl === 'null' || !tpl) {
+                tpl = '-- Load Template --';
+            }
+            document.getElementById('inline-template-selected-text').innerText = tpl;
+            
             compareNav.style.display = "none"; 
-            modalOverlay.style.display = "flex";
+            inlineEditorSection.style.display = "flex";
         }
     });
 
-    // 8. Event Delegation: Opens Compare Mode
+    // 8. Event Delegation: Opens Compare Mode Inline
     window.addEventListener('openModalCompare', (e) => {
         compareGroup = e.detail.group;
         const currentId = e.detail.currentId;
@@ -126,13 +169,21 @@ document.addEventListener("DOMContentLoaded", async function () {
         if(compareIndex === -1) compareIndex = 0;
 
         loadCompareData();
-        modalOverlay.style.display = 'flex';
+        inlineEditorSection.style.display = 'flex';
     });
 
     function loadCompareData() {
         const log = compareGroup[compareIndex];
         const msg = log.message || '<p>No message content</p>';
         quill.clipboard.dangerouslyPasteHTML(msg);
+        
+        document.getElementById('inline-subject-display').innerHTML = log.subject || 'No Subject';
+        
+        let tpl = log.template || 'None';
+        if (tpl === 'None' || tpl === 'null' || !tpl) {
+            tpl = '-- Load Template --';
+        }
+        document.getElementById('inline-template-selected-text').innerText = tpl;
 
         if(compareGroup.length > 1) {
             compareNav.style.display = 'flex';
@@ -140,7 +191,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         } else {
             compareNav.style.display = 'none';
         }
-        document.getElementById('modal-template-selected-text').innerText = '-- Load Template --';
     }
 
     document.getElementById('compare-prev').addEventListener('click', () => {
@@ -157,9 +207,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     });
 
-    closeBtn.addEventListener("click", () => modalOverlay.style.display = "none");
-    modalOverlay.addEventListener("click", (e) => {
-        if (e.target === modalOverlay) modalOverlay.style.display = "none";
+    closeBtn.addEventListener("click", () => {
+        inlineEditorSection.style.display = "none";
     });
 
     // ==========================================
@@ -174,7 +223,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     function getLibrary() {
         try { return JSON.parse(localStorage.getItem('pcc_image_library')) || []; }
-        catch(e) { return[]; }
+        catch(e) { return []; }
     }
     
     function addToLibrary(dataUrl) {
@@ -218,12 +267,14 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     if (splitDndZone && splitUploadInput) {
         splitDndZone.addEventListener('click', () => splitUploadInput.click());
-        splitUploadInput.addEventListener('change', (e) => handleSplitFiles(e.target.files));['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        splitUploadInput.addEventListener('change', (e) => handleSplitFiles(e.target.files));
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
             splitDndZone.addEventListener(eventName, (e) => { e.preventDefault(); e.stopPropagation(); }, false);
         });
         ['dragenter', 'dragover'].forEach(eventName => {
             splitDndZone.addEventListener(eventName, () => splitDndZone.classList.add('drag-over'), false);
-        });['dragleave', 'drop'].forEach(eventName => {
+        });
+        ['dragleave', 'drop'].forEach(eventName => {
             splitDndZone.addEventListener(eventName, () => splitDndZone.classList.remove('drag-over'), false);
         });
         splitDndZone.addEventListener('drop', (e) => handleSplitFiles(e.dataTransfer.files), false);

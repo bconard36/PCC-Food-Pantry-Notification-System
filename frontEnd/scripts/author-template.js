@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ==========================================
     async function loadTemplates() {
         try {
-            const response = await fetch('http://localhost:3000/api/templates');
+            const response = await fetch('/api/templates');
             if (!response.ok) throw new Error('API down');
             savedTemplates = await response.json();
         } catch (error) {
@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await loadTemplates();
     
     try {
-        const tagsResponse = await fetch('scripts/data/tags.json');
+        const tagsResponse = await fetch('/scripts/data/tags.json');
         const tagsData = await tagsResponse.json();
         if(tagsData.length > 0) {
             tagsSelected.innerText = tagsData[0].label;
@@ -178,7 +178,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
-        // Check if updating or creating
         const existingTemplate = savedTemplates.find(t => t.name.toLowerCase() === nameVal.toLowerCase());
         
         const payload = {
@@ -189,7 +188,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         };
 
         try {
-            const response = await fetch('http://localhost:3000/api/templates', {
+            const response = await fetch('/api/templates', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
@@ -197,7 +196,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             if (!response.ok) throw new Error("Save Failed");
 
-            // Refresh templates from DB
             await loadTemplates();
             tplSelected.innerText = nameVal;
             
@@ -227,7 +225,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     confirmDeleteBtn.addEventListener('click', async () => {
         if (templateToDeleteId) {
             try {
-                await fetch(`http://localhost:3000/api/templates/${templateToDeleteId}`, {
+                await fetch(`/api/templates/${templateToDeleteId}`, {
                     method: 'DELETE'
                 });
 

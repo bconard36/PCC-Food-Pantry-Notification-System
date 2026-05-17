@@ -1,7 +1,6 @@
 document.addEventListener("DOMContentLoaded", async () => {
     const tbody = document.getElementById("notifications-tbody");
     
-    // State Object
     const State = {
         startDate: null,
         endDate: null,
@@ -17,7 +16,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         dismissedSeriousWarnings:[]
     };
 
-    // UI References
     const filterIcon = document.getElementById('filter-icon');
     const filterDropdown = document.getElementById('filter-dropdown');
     const sortDirBtn = document.getElementById('sort-dir-btn');
@@ -26,35 +24,30 @@ document.addEventListener("DOMContentLoaded", async () => {
     const staffListDropdown = document.getElementById('staff-list');
     const searchBtn = document.getElementById('search-logs-btn');
     const clearBtn = document.getElementById('clear-filters-btn');
-    
     const pagePrev = document.getElementById('page-prev');
     const pageNext = document.getElementById('page-next');
     const pageNum = document.getElementById('page-num');
     
     try {
-        // FETCH FROM SQL DATABASE API
-        const response = await fetch('http://localhost:3000/api/notifications');
+        // FETCH FROM RELATIVE API PATH (Hosted by Express Server)
+        const response = await fetch('/api/notifications');
         if (!response.ok) throw new Error('API unavailable');
         State.logs = await response.json();
     } catch (error) {
-        console.warn("Could not connect to SQL Server API. Falling back to mock data.", error);
+        console.warn("Could not connect to API. Falling back to mock data.", error);
         try {
-            const fallbackResponse = await fetch('scripts/data/mock-notification.json');
+            const fallbackResponse = await fetch('/scripts/data/mock-notification.json');
             State.logs = await fallbackResponse.json();
         } catch(fallbackError) {
             State.logs =[];
         }
     }
     
-    // Initialize Components
     initDuplicateWarnings(State.logs);
     initFilterMenu();
     updateCalendars(); 
     executeSearch();
 
-    /* =========================================================
-       Date Parsing Utility
-    ========================================================= */
     function parseLogDate(datetimeStr) {
         const cleanStr = datetimeStr.replace(/<br\s*\/?>/gi, ' ');
         const[datePart, timePart, ampm] = cleanStr.split(' ');
@@ -74,9 +67,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         return `${months[dateObj.getMonth()]} ${dateObj.getDate()}, ${dateObj.getFullYear()}`;
     }
 
-    /* =========================================================
-       Filter & Sort Logic Configuration
-    ========================================================= */
     function initFilterMenu() {
         const uniqueStaff =[...new Set(State.logs.map(log => log.staff.replace(/<br\s*\/?>/gi, ' ')))];
         
@@ -226,11 +216,13 @@ document.addEventListener("DOMContentLoaded", async () => {
             pageData.forEach(row => {
                 const tr = document.createElement("tr");
                 const safeMessage = encodeURIComponent(row.message || "<p>Message not found.</p>");
+                const safeSubject = encodeURIComponent(row.subject || "");
+                const safeTemplate = encodeURIComponent(row.template || "None");
                 
                 tr.innerHTML = `
                     <td>${row.datetime}</td><td>${row.subject}</td>
                     <td>${row.staff}</td><td>${row.sentTo}</td>
-                    <td><button class="btn-view-edit" data-message="${safeMessage}">View /<br>Edit</button></td>
+                    <td><button class="btn-view-edit" data-message="${safeMessage}" data-subject="${safeSubject}" data-template="${safeTemplate}">View /<br>Edit</button></td>
                 `;
                 tbody.appendChild(tr);
             });
