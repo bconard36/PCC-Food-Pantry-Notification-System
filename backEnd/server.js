@@ -20,6 +20,15 @@ const User = require("./User.js")
 const saltRounds = 10;
 const path = require("path"); // Built-in node module for handling file paths
 
+// Global Constants for Validation
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Basic email format validation
+const usernameRegex = /^[a-zA-Z0-9_-]+$/; // Letters, numbers, underscores, and hyphens allowed
+const nameRegex = /^[a-zA-Z'-]+$/; // Only letters allowed
+const specialCharRegex = /[!@#$%^&*(),.?":{}|<>]/; // Regular expression to check for special characters
+const numberRegex = /\d/; // Regular expression to check for numbers
+const upperCaseRegex = /[A-Z]/; // Regular expression to check for upper case letters
+const passwordLength = { min: 12, max: 20 }; // Password length requirements
+
 // Store express 
 const app = express();
 
@@ -31,33 +40,36 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 
 // Static middleware to serve static HTML files from frontEnd 
-app.use("/", express.static(path.join(__dirname, "..", "UI")));
+app.use("/", express.static(path.join(__dirname, "..", "frontEnd")));
 
 // GET route for dashboard routing - sends path for dashboard.html
 app.get("/dashboard", (req, res) => {
-    res.sendFile(path.join(__dirname, "..", "UI" ,"dashboard.html"));
+    res.sendFile(path.join(__dirname, "..", "frontEnd" ,"dashboard.html"));
 });
 
 
-// POST route for account login 
-// Modified on 05/08/2026 to allow for email OR username to login, pending authentication
+/**
+ * POST route for accountLogin form submission  
+ * @param {Object} req - The request object containing the form data in req.body 
+ * @param {Object} res - The response object used to send status codes and responses 
+ * This route performs the following steps: 
+ * 1. Creates two shared validation methods:
+ *      - one for confirming the presence of a returned user object
+ *      - another for comparing the password input with the stored hashed password 
+ * 2. Validates username input to determine email or username formatting 
+ * 3. Queries the database for a user record matching the username or email input 
+ * 4. If a user record is returned, the password input is compared to the stored hash using bcrypt.compare()
+ * If the password matches, a success response is sent with the user's first name for a personalized dashboard on the client-side
+ * If any validation step fails, an appropriate error message and status code are logged and sent, respectively  
+ */
 app.post("/accountLogin", async (req, res) => {
     try {
-        // Store Regex test values for login input check
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Basic email format validation
-        const usernameRegex = /^[a-zA-Z0-9_-]+$/; // Letters, numbers, underscores, and hyphens allowed
-
-        // Confirmed req.body.username is the first value stored 
-        // Test the input against each of the Regex strings - Boolean value returned 
         const isEmail = emailRegex.test(req.body.username);
         const isUsername = usernameRegex.test(req.body.username);
-
         /**
          * Shared validation methods for Login
-         
          * confirmObj handles the existence of a returned record 
          * If false, no record is returned, and error is handled
-         
          * passwordCheck is an asynchronous comparison of the password input and the hashed password
          * If no match, error is handled
          */
@@ -88,6 +100,7 @@ app.post("/accountLogin", async (req, res) => {
             }
         }
 
+        
         // If user input is a username
         if (isUsername) {
             const username = req.body.username;
@@ -139,7 +152,18 @@ app.post("/accountLogin", async (req, res) => {
     }
 });
 
-// POST route for account form submission
+/**
+ * POST route for createAccount form submission 
+ * @param {Object} req - The request object containing form data in req.body
+ * @param {Object} res - The response object used to send status codes and responses
+ * This route performs the following steps: 
+ * 1. Validates first name, last name, username, and email inputs for proper formatting 
+ * 2. Validates password complexity and formatting requirements 
+ * 3. Hashes the password with 10 salt rounds using bcrypt 
+ * 4. Creates a new User object with the validated form data and password hash 
+ * 5. Adds a new User to the database using the addUser method from Database.js
+ * 6. Handles errors at each step with appropriate console messages and status codes 
+ */
 app.post("/createAccount", async (req, res) => {
 
     // Constants for Form Data
@@ -151,9 +175,41 @@ app.post("/createAccount", async (req, res) => {
     const password = req.body.password;
     const confirmPassword = req.body["confirm-password"];
     const role = "Subscriber"; // SQL handles CHECK on this, hard-code default value
+    const isFirstName = nameRegex.test(firstName);
+    const isLastName = nameRegex.test(lastName);
+    const isEmail = emailRegex.test(email);
+    const isUsername = usernameRegex.test(username);
+    const isPasswordComplex = upperCaseRegex.test(password) 
+                            && numberRegex.test(password) 
+                            && specialCharRegex.test(password);
+    const isPasswordLengthValid = password.length >= passwordLength.min 
+                                && password.length <= passwordLength.max;
+    const doPasswordsMatch = password === confirmPassword;
 
-    // Validate password inputs first before hashing
-    if (password !== confirmPassword) {
+    /**
+     * Server-Side Validation for Create Account Form 
+     * Performs similar validation to client-side validation on all form inputs
+     * Prevents form submission with invalid values 
+     * Once all inputs are validated, the password is hashed 
+     */
+    if (!isFirstName || !isLastName) {
+        console.log("Invalid name input.");
+        return res.sendStatus(401);
+    }
+
+    if (!isUsername || !isEmail) {
+        console.log("Invalid username or email input.");
+        return res.sendStatus(401);
+    }
+
+    if (!isPasswordComplex || !isPasswordLengthValid) {
+        console.log("Password does not meet complexity requirements.");
+        return res.sendStatus(401); 
+    }
+
+
+    // Once formatting and length requirements are met, ensure password and confirm password match 
+    if (!doPasswordsMatch) {
         console.log("Invalid Username or Password.");
         return res.sendStatus(401); 
     }
@@ -184,7 +240,9 @@ app.post("/createAccount", async (req, res) => {
         hashedPassword, 
         role);
 
-    // AWAIT the results from db.addUser() to ensure proper data handling
+    /**
+     * AWAIT the results from db.addUser() to ensure proper data handling
+     */ 
     try {
         await db.addUser(user); // Invoke addUser() from Database.js
         return res.sendStatus(200); 
