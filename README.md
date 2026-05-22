@@ -5,7 +5,7 @@ Currently part of team building a Food Pantry Notification System for Portland C
 This is a collection of folders and files for Story 1 of our Food Pantry Notification System project, which entails the account creation and login processes. Template.html and base.css files provide a boilerplate design for the other pages within the application.  
 
 # Folder List 
-- backEnd: parent folder for backEnd logic
+- backEnd: parent folder for all back-end code, such as Database and User classes as well as server configuration
     - Database.js: holds logic for the Database class and data specific methods, like adding a newUser to the database
     - User.js: holds the User class constructor
     - server.js: contains server configuration, route logic and validations 
