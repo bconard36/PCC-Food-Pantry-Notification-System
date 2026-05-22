@@ -13,6 +13,10 @@
  */ 
  const signInForm = document.getElementById('login-form'); 
 
+ /**
+  * Login form validation - checks for empty fields and prevents submission if either field is empty
+  * Provides user feedback through an error message and focuses the first empty field for correction
+  */
  if (signInForm) {
      signInForm.addEventListener('submit', (event) => {
         const userInput = document.getElementById("username");
@@ -42,8 +46,11 @@
  */
 const accountForm = document.querySelector(".account-form");
 
-// Real time Password Validation
-// Check for special characters, numbers, uppercase letters, and include length bounds
+/**
+ * Real Time Password Validation Logic
+ * Checks for password requirements as the user types the original password
+ * Validates the confirm password field in real time against the validated password field
+ */
 const passwordInput = document.getElementById("password");
 const confirmPasswordInput = document.getElementById("confirm-password");
 const passwordError = document.getElementById("error-message");
@@ -107,7 +114,11 @@ if (passwordInput && confirmPasswordInput) {
     });
 }
 
-// Submit event listener for account creation form
+/**
+ * Account Form Validation on Submit
+ * Validates all fields on submit with similar logic to real time validation
+ * Prevents form submission if any field fails validation and provides generalized user feedback
+ */
 if (accountForm) {
     accountForm.addEventListener('submit', (event) => { 
         const firstNameInput = document.getElementById("first-name");
