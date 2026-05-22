@@ -5,14 +5,12 @@ Currently part of team building a Food Pantry Notification System for Portland C
 This is a collection of folders and files for Story 1 of our Food Pantry Notification System project, which entails the account creation and login processes. Template.html and base.css files provide a boilerplate design for the other pages within the application.  
 
 # Folder List 
-- Data: parent folder for data modeling code 
+- backEnd: parent folder for backEnd logic
     - Database.js: holds logic for the Database class and data specific methods, like adding a newUser to the database
     - User.js: holds the User class constructor
-
-- Logic: parent folder for server configuration and validations 
     - server.js: contains server configuration, route logic and validations 
 
-- UI: parent folder for all front-end code, such as images, stylesheets, client-side scripts and HTML structure
+- frontEnd: parent folder for all front-end code, such as images, stylesheets, client-side scripts and HTML structure
     - images: houses all relevant background and icon images for all HTML pages, as well as secondary image files
     - stylesheets: houses the stylesheets for the program 
         - base.css: base styles for all pages and shared elements
@@ -48,8 +46,8 @@ This is a collection of folders and files for Story 1 of our Food Pantry Notific
 - Ensure your .env file contains the required database credentials and is stored in the root folder
 - Install the necessary dependencies by running the following command in your terminal: 
     - npm install 
-- Navigate to the Logic folder with this command:
-    - cd Logic
+- Navigate to the backEnd folder with this command:
+    - cd backEnd
 - Enter either of the following terminal commands to run the program: 
     - node server.js (or nodemon server.js)
 - Open a browser of your choice and navigate to: 
