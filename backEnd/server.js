@@ -15,8 +15,8 @@
 const express = require("express");
 const bodyParser = require("body-parser");
 const bcrypt = require("bcrypt");
-const Database = require("../Data/Database.js");
-const User = require("../Data/User.js")
+const Database = require("./Database.js");
+const User = require("./User.js")
 const saltRounds = 10;
 const path = require("path"); // Built-in node module for handling file paths
 
