@@ -14,7 +14,12 @@
 const path = require("path");
 require('dotenv').config({ path: path.join(__dirname, "..", ".env")});
 
-// Define a database class
+/**
+ * Database class constructor to manage database connections 
+ * This class uses the mssql module to connect to a SQL Server database
+ * and provides methods for adding users and fetching user data 
+ * The connection is established and shared across methods 
+ */
 module.exports = class Database {
     constructor() {
         // Use the constructor to intialize a connection 
@@ -32,7 +37,12 @@ module.exports = class Database {
         });
     }
 
-    // Add User Method 
+    /**
+     * Adds a new user to the database 
+     * @param {Object} newUser - The user object containing user details
+     * @returns {Promise} - A promise that resolves when the user is added successfully 
+     * This method uses parameterized queries to prevent SQL injection and ensure data integrity  
+     */
     async addUser(newUser) {
         try {
             let pool = await this.pool;
@@ -51,7 +61,12 @@ module.exports = class Database {
         }
     }
 
-    // Fetch User
+    /**
+     * Fetches a user from the database by username or email
+     * @param {string} key - The username or email to search for
+     * @returns {Promnise} - A promise that resolves to the user record if found, or null if not found
+     * This method uses parameterized queries to prevent SQL injection and ensure data integrity  
+     */
     async fetchUser(key) {
         try {
             let sql = this.sql;
@@ -66,7 +81,12 @@ module.exports = class Database {
         }
     }
 
-    // Validate Username
+    /**
+     * Checks if a user exists in the database by username
+     * @param {string} username - The username to search for 
+     * @returns {Promise} - A promise that resolves to the user record if found, or null if not found
+     * This method uses parameterized queries to prevent SQL injection and ensure data integrity 
+     */
     async checkUser(username) {
         try {
             let sql = this.sql;
@@ -81,7 +101,12 @@ module.exports = class Database {
         }
     }
 
-    // Validate Email 
+      /**
+     * Checks if a user exists in the database by email
+     * @param {string} email - The email to search for 
+     * @returns {Promise} - A promise that resolves to the user record if found, or null if not found
+     * This method uses parameterized queries to prevent SQL injection and ensure data integrity 
+     */
     async checkEmail(email) {
         try {
             let sql = this.sql;
