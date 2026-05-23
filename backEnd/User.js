@@ -6,7 +6,11 @@
  * It receives validated form data from the createAccount POST route and 
  * stores user credentials, including a hashed password.
  ===================================================================================*/
-
+/**
+ * User class constructor to represent a user account 
+ * This class is used to create user objects that can be added and retrieved from the database 
+ * Only validated and sanitized data should be passed to this class, and only password hashes are stored 
+ */
 module.exports = class User {
     constructor(firstName, lastName, username, email, hashedPassword, role) { // Only pass hashed password
         this.firstName = firstName;
