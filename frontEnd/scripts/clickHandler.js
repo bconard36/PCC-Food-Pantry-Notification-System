@@ -49,8 +49,11 @@ if (loginForm) {
             // Extract values
             const formValues = Object.fromEntries(formData.entries());
 
-            // Fetch a resource from the server 
-            // Returns a promise that resolves to a response object
+            /*
+             * Fetches a promise from the /accountLogin route, sending form data as JSON
+             * If the response is not OK, an error message is displayed
+             * If the response is OK, sessionStorage stores the user's first name and redirects to the dashboard
+             */
             let response = await fetch("/accountLogin", {
                 method: "POST",
                 headers: {
@@ -79,7 +82,12 @@ if (loginForm) {
     });
 }
 
-// Create Account Event Listener 
+/**
+ * Event Listener for Create Account Form Submission 
+ * Similar to login form, but with extra logic to account for mobile vs desktop buttons 
+ * Success message styling is handled by a shared method 
+ * Includes an event listener for real-time input validation error message handling (except for password fields)
+ */
 if (createForm) {
     createForm.addEventListener("submit", async (event) => {
         try {
@@ -110,7 +118,11 @@ if (createForm) {
             } else {
                 // Determine the button used to submit (mobile or desktop)
                 const buttonUsed = event.submitter;
-                // Success Message Styling Method
+                /**
+                 * Styles the message content and appearance
+                 * @param {Object} msg - The message element to style 
+                 * This is a shared method to style the success message across mobile and desktop viewports
+                 */
                 const styleMsg = (msg) => {
                     msg.textContent = "Success! Account Created!";
                     msg.style.color = "#0080AA";
