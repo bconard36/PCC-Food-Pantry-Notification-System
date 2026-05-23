@@ -59,6 +59,27 @@ class NotificationEditor {
 
     //Submit Button Function
     handleSumbit() {
+      const subject =
+        document.getElementById("subject")
+          .value
+          .trim();
+
+      const message =
+        this.quill.getText()
+          .trim();
+
+      if (!subject) {
+        alert("Subject cannot be blank");
+        event.preventDefault();
+        return;
+      }
+
+      if (!message) {
+        alert("Message cannot be blank");
+        event.preventDefault();
+        return;
+      }
+      
       this.hiddenMessage.value = this.quill.root.innerHTML;
     }
 

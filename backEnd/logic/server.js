@@ -6,7 +6,7 @@ Overview: This Javascript file implements a server for webpage access.
 
 import express from 'express';
 import NotificationController from './NotificationController.js'
-import SqlServer from './database/database.js';
+import SqlServer from '../database/database.js';
 import SendEmail from './mailer.js';
 import dotenv from 'dotenv';
 import session from 'express-session';
