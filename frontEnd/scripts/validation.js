@@ -7,16 +7,11 @@
  * criteria before allowing form submission, providing real-time password validation and 
  * graceful error handling to enhance user experience. 
  ==================================================================================*/
-/**
- * Login Form Validation
- * Ensures both fields are not empty before submit event
- */ 
- const signInForm = document.getElementById('login-form'); 
-
- /**
+ /*
   * Login form validation - checks for empty fields and prevents submission if either field is empty
   * Provides user feedback through an error message and focuses the first empty field for correction
   */
+ const signInForm = document.getElementById('login-form');
  if (signInForm) {
      signInForm.addEventListener('submit', (event) => {
         const userInput = document.getElementById("username");
@@ -37,7 +32,7 @@
     });
 }
 
-/**
+/*
  * Create Account Form Validation
  * Validates all fields on account form 
  * Uses industry standard expressions for accepted Regex values 
@@ -46,7 +41,7 @@
  */
 const accountForm = document.querySelector(".account-form");
 
-/**
+/*
  * Real Time Password Validation Logic
  * Checks for password requirements as the user types the original password
  * Validates the confirm password field in real time against the validated password field
@@ -60,6 +55,12 @@ const upperCaseRegex = /[A-Z]/; // Regular expression to check for upper case le
 const passwordMin = 12;
 const passwordMax = 20;
 
+/**
+ * Adds real time validation on the two password fields 
+ * Checks for password complexity and length requirements on the original password 
+ * Checks for matching values between the original and confirm password fields
+ * Provides specific feedback on which requirement(s) is not met 
+ */
 if (passwordInput && confirmPasswordInput) {
     // Apply input listener to passwordInput first 
     passwordInput.addEventListener('input', () => {

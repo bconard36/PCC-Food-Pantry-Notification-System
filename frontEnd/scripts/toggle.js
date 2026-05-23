@@ -13,8 +13,9 @@ const studentMenu = document.getElementById("student-nav");
 const userToggle = document.querySelector(".user-icon");
 const userMenu = document.getElementById("user-menu");
 
-// Shared method to close all menus on click event
-// Prevents both menus from being open at the same time 
+/**
+ * Closes all nav and user menus and resets aria-expanded attributes 
+ */
 const closeAllMenus = () => {
     studentMenu.setAttribute("hidden", "true");
     userMenu.setAttribute("hidden", "true");
@@ -23,7 +24,7 @@ const closeAllMenus = () => {
     // adminMenu.setAttribute("hidden");
 }
 
-/**
+/*
  * Navigation Toggle Logic
  * Start with Student Nav only 
  * Admin nav will be added as conditional logic here once user role is established
@@ -38,7 +39,10 @@ navToggle.addEventListener('click', () => {
     }
 });
 
-// User Menu Toggle Logic 
+/*
+ * User Menu Toggle Logic 
+ * Similar to nav toggle, but with user menu and toggle instead
+*/ 
 userToggle.addEventListener('click', () => {
     const isHidden = userMenu.hasAttribute("hidden"); // Set menu to hidden first
     closeAllMenus(); // Close all menus
@@ -56,11 +60,16 @@ window.addEventListener("click", (event) => {
         }
 })
 
-// Toggle Password Visibility on Create Account Page
-// Use forEach to target both icons 
+/*
+ * Password Visibility Toggle Logic 
+ * Uses a forEach loop to add event listeners to all elements with the class "password-toggle" 
+*/ 
 document.querySelectorAll(".password-toggle").forEach(eyeIcon => {
     eyeIcon.addEventListener("click", function() {
-        // Get the password input before (to the left of) the clicked SVG
+        /* Get the password input before (to the left of) the clicked SVG
+         * Uses previousElementSibling to target the input field directly before the toggle icon
+         * This allows for multiple password fields to be toggled 
+        */
         const passwordInput = this.previousElementSibling;
 
         // Toggle between password and text input type
