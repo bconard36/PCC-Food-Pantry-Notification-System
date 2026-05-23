@@ -13,7 +13,12 @@ const user = sessionStorage.getItem("FirstName");
 const userWelcome = document.getElementById("user-welcome");
 const userNav = document.getElementById("user-menu");
 
-// Ensure user is valid before any other action
+/*
+ * Checks if a user is logged in by checking sessionStorage for the user's first name 
+ * If no user is found, an alert is displayed and user is redirected to the login page 
+ * If found, a welcome message containing the user's name is displayed 
+ * A sign-out button is also provided, which clears sessionStorage and redirects to login page
+ */
 if (user === null) {
     alert("Access Denied");
     window.location.href = "index.html";
@@ -23,7 +28,9 @@ if (user === null) {
     userWelcome.style.color = "#0080AA";
     userWelcome.style.fontWeight = "400";
 
-    // Function to handle sign out 
+    /**
+     * Logs the user out by clearing sessionStorage and redirecting to the login page 
+     */
     const logOut = () => {
         sessionStorage.clear(); // Clear session storage
         userWelcome.textContent = "Signing you out..."; // Change display message
