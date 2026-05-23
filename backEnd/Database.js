@@ -64,7 +64,7 @@ module.exports = class Database {
     /**
      * Fetches a user from the database by username or email
      * @param {string} key - The username or email to search for
-     * @returns {Promnise} - A promise that resolves to the user record if found, or null if not found
+     * @returns {Promise} - A promise that resolves to the user record if found, or null if not found
      * This method uses parameterized queries to prevent SQL injection and ensure data integrity  
      */
     async fetchUser(key) {
@@ -73,7 +73,7 @@ module.exports = class Database {
             let pool = await this.pool;
             let records = await pool.request()
                 .input('key', sql.NVARCHAR(50), key)
-                .query('SELECT * FROM Users WHERE username = @key');
+                .query('SELECT * FROM Users WHERE username = @key'); // Change from SELECT * to specific columns 
             return records.recordset;
         } catch (err) {
             console.error(err);
