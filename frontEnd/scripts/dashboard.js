@@ -10,8 +10,48 @@
  * successfully logged in to be displayed in the dashboard.
  =================================================================================*/
 const user = sessionStorage.getItem("FirstName");
+const role = sessionStorage.getItem("Role");
 const userWelcome = document.getElementById("user-welcome");
 const userNav = document.getElementById("user-menu");
+const studentNav = document.getElementById("student-nav");
+const adminMenu = document.getElementById("admin-nav");
+
+// Check for no user in sessionStorage first and redirect to login page if not found
+if (user === null) {
+    alert("Access Denied");
+    window.location.href = "index.html";
+}
+
+/**
+ * Displays and formats user's first name on the dashboard after successful login
+ * This function is called after the user is verified to be logged in 
+ * The user's first name is dynamically displayed on the dashboard
+ * For Admin users, additional admin-specific functionality is handled here 
+ */
+const displayUserData = (user) => {
+    if (userWelcome && user) {
+        userWelcome.textContent = `Welcome, ${user}!`;
+        userWelcome.style.color = "#0080AA";
+        userWelcome.style.fontWeight = "400";
+        userWelcome.removeAttribute("hidden");
+    }
+}
+
+/**
+ * Logs the user out by clearing sessionStorage and redirecting to the login page 
+ */
+const logOut = () => {
+    const dashboardTitle = document.querySelector(".dashboard-title");
+    const notifWindow = document.querySelector(".notifications-container");
+    sessionStorage.clear(); // Clear session storage
+    dashboardTitle.setAttribute("hidden", "true"); // Hide dashboard content on signout 
+    notifWindow.setAttribute("hidden", "true"); // Hide dashboard content on signout
+    userNav.setAttribute("hidden", "true");
+    userWelcome.textContent = "Signing you out..."; // Change display message
+    setTimeout(() => {
+        window.location.href = "index.html";
+    }, 1000); // Redirect after 1 second
+}
 
 /*
  * Checks if a user is logged in by checking sessionStorage for the user's first name 
@@ -19,30 +59,19 @@ const userNav = document.getElementById("user-menu");
  * If found, a welcome message containing the user's name is displayed 
  * A sign-out button is also provided, which clears sessionStorage and redirects to login page
  */
-if (user === null) {
-    alert("Access Denied");
-    window.location.href = "index.html";
-} else {
-    // Display and style user welcome message
-    userWelcome.textContent = `Welcome, ${user}!`;
-    userWelcome.style.color = "#0080AA";
-    userWelcome.style.fontWeight = "400";
+if (role?.toLowerCase() === "subscriber") {
+    // Show student nav, hide admin nav
+    if (studentNav) studentNav.removeAttribute("hidden");
+    if (adminMenu) adminMenu.setAttribute("hidden", "true");
+    displayUserData(user);
 
-    /* 
-     * Checks to see if user has unread notifications
-     * If so, the dashboard is updated to reflect this 
-    */
+    // ...existing code for notifications...
     const displayNotifications = () => {
-        // Store new/unread notificationIDs in sessionStorage 
-        // If new/unread notifications exist, update dashboard dynamically
         const notifWindow = document.querySelector(".notifications-container");
         const mailbox = document.getElementById("mailbox");
         const noNotifMsg = document.querySelector(".no-notifications");
         const newNotifMsg = document.querySelector(".new-notifications");
         const badge = document.getElementById("mailbox-badge");
-
-        // Example Logic for Demo Purposes 
-        // Will be based on actual notification data from database 
         const newNotifications = sessionStorage.getItem("NewNotifications");
         if (newNotifications === "true") {
             noNotifMsg.setAttribute("hidden", "true");
@@ -50,27 +79,14 @@ if (user === null) {
             newNotifMsg.removeAttribute("hidden");
             badge.style.color = "#FF0000";
         }
-
     }
-
-    /**
-     * Logs the user out by clearing sessionStorage and redirecting to the login page 
-     */
-    const logOut = () => {
-        const dashboardTitle = document.querySelector(".dashboard-title");
-        const notifWindow = document.querySelector(".notifications-container");
-        sessionStorage.clear(); // Clear session storage
-        dashboardTitle.setAttribute("hidden", "true"); // Hide dashboard content on signout 
-        notifWindow.setAttribute("hidden", "true"); // Hide dashboard content on signout
-        userNav.setAttribute("hidden", "true");
-        userWelcome.textContent = "Signing you out..."; // Change display message
-        setTimeout(() => {
-            window.location.href = "index.html";
-        }, 1000); // Redirect after 1 second
-    }
-
-    const logOutBtn = document.getElementById("sign-out");
-    logOutBtn.addEventListener("click", () => {
-        logOut();
-    });
+    const logOutBtn = document.getElementById("sign-out-link");
+    if (logOutBtn) logOutBtn.addEventListener("click", () => { logOut(); });
+} else if (role?.toLowerCase() === "admin") {
+    // Show admin nav, hide student nav
+    if (adminMenu) adminMenu.removeAttribute("hidden");
+    if (studentNav) studentNav.setAttribute("hidden", "true");
+    displayUserData(user);
+    const logOutBtn = document.getElementById("sign-out-link");
+    if (logOutBtn) logOutBtn.addEventListener("click", () => { logOut(); });
 }
