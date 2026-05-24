@@ -10,11 +10,11 @@
  * successfully logged in to be displayed in the dashboard.
  =================================================================================*/
 const user = sessionStorage.getItem("FirstName");
-const role = sessionStorage.getItem("Role");
 const userWelcome = document.getElementById("user-welcome");
 const userNav = document.getElementById("user-menu");
 const studentNav = document.getElementById("student-nav");
 const adminMenu = document.getElementById("admin-nav");
+const role = sessionStorage.getItem("Role");
 
 // Check for no user in sessionStorage first and redirect to login page if not found
 if (user === null) {
@@ -59,6 +59,7 @@ const logOut = () => {
  * If found, a welcome message containing the user's name is displayed 
  * A sign-out button is also provided, which clears sessionStorage and redirects to login page
  */
+
 if (role?.toLowerCase() === "subscriber") {
     // Show student nav, hide admin nav
     if (studentNav) studentNav.removeAttribute("hidden");
