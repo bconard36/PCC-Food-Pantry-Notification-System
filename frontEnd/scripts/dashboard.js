@@ -32,9 +32,14 @@ if (user === null) {
      * Logs the user out by clearing sessionStorage and redirecting to the login page 
      */
     const logOut = () => {
+        const dashboardTitle = document.querySelector(".dashboard-title");
+        const notifWindow = document.querySelector(".notifications-container");
+        console.log(notifWindow);
         sessionStorage.clear(); // Clear session storage
-        userWelcome.textContent = "Signing you out..."; // Change display message
+        dashboardTitle.setAttribute("hidden", "true"); // Hide dashboard content on signout 
+        notifWindow.setAttribute("hidden", "true"); // Hide dashboard content on signout
         userNav.setAttribute("hidden", "true");
+        userWelcome.textContent = "Signing you out..."; // Change display message
         setTimeout(() => {
             window.location.href = "index.html";
         }, 1000); // Redirect after 1 second
