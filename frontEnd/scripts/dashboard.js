@@ -28,6 +28,31 @@ if (user === null) {
     userWelcome.style.color = "#0080AA";
     userWelcome.style.fontWeight = "400";
 
+    /* 
+     * Checks to see if user has unread notifications
+     * If so, the dashboard is updated to reflect this 
+    */
+    const displayNotifications = () => {
+        // Store new/unread notificationIDs in sessionStorage 
+        // If new/unread notifications exist, update dashboard dynamically
+        const notifWindow = document.querySelector(".notifications-container");
+        const mailbox = document.getElementById("mailbox");
+        const noNotifMsg = document.querySelector(".no-notifications");
+        const newNotifMsg = document.querySelector(".new-notifications");
+        const badge = document.getElementById("mailbox-badge");
+
+        // Example Logic for Demo Purposes 
+        // Will be based on actual notification data from database 
+        const newNotifications = sessionStorage.getItem("NewNotifications");
+        if (newNotifications === "true") {
+            noNotifMsg.setAttribute("hidden", "true");
+            badge.removeAttribute("hidden");
+            newNotifMsg.removeAttribute("hidden");
+            badge.style.color = "#FF0000";
+        }
+
+    }
+
     /**
      * Logs the user out by clearing sessionStorage and redirecting to the login page 
      */
