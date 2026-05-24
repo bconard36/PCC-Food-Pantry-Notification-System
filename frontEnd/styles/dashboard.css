@@ -70,6 +70,10 @@ main {
     border-radius: 7px;
 }
 
+.notifications-container[hidden] {
+    display: none;
+}
+
 .section-header-container {
     display: flex;
     flex-direction: column;
