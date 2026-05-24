@@ -93,7 +93,7 @@ module.exports = class Database {
             let pool = await this.pool;
             let records = await pool.request()
                 .input('Username', sql.NVARCHAR(50), username)
-                .query('SELECT FirstName, Username, PasswordHash FROM Users WHERE Username = @Username');
+                .query('SELECT FirstName, Username, Role, PasswordHash FROM Users WHERE Username = @Username');
             return records.recordset;
         } catch (err) {
             console.error(err);
@@ -113,7 +113,7 @@ module.exports = class Database {
             let pool = await this.pool;
             let records = await pool.request()
                 .input('Email', sql.NVARCHAR(255), email)
-                .query('SELECT FirstName, Email, PasswordHash FROM Users WHERE Email = @Email')
+                .query('SELECT FirstName, Email, Role, PasswordHash FROM Users WHERE Email = @Email')
             return records.recordset;
         } catch (err) {
             console.error(err);
