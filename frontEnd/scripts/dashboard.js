@@ -34,7 +34,6 @@ if (user === null) {
     const logOut = () => {
         const dashboardTitle = document.querySelector(".dashboard-title");
         const notifWindow = document.querySelector(".notifications-container");
-        console.log(notifWindow);
         sessionStorage.clear(); // Clear session storage
         dashboardTitle.setAttribute("hidden", "true"); // Hide dashboard content on signout 
         notifWindow.setAttribute("hidden", "true"); // Hide dashboard content on signout
