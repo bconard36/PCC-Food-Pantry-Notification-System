@@ -9,7 +9,7 @@
 // Constants for Menus and Toggles 
 const navToggle = document.getElementById("nav-toggle");
 const studentMenu = document.getElementById("student-nav");
-// const adminMenu = document.getElementById("admin-nav");
+const adminMenu = document.getElementById("admin-nav");
 const userToggle = document.querySelector(".user-icon");
 const userMenu = document.getElementById("user-menu");
 
@@ -18,10 +18,10 @@ const userMenu = document.getElementById("user-menu");
  */
 const closeAllMenus = () => {
     studentMenu.setAttribute("hidden", "true");
+    adminMenu.setAttribute("hidden", "true");
     userMenu.setAttribute("hidden", "true");
     navToggle.setAttribute("aria-expanded", "false")
     userToggle.setAttribute("aria-expanded", "false");
-    // adminMenu.setAttribute("hidden");
 }
 
 /*
@@ -31,10 +31,12 @@ const closeAllMenus = () => {
  * If student then student-nav - If admin then admin-nav
  */
 navToggle.addEventListener('click', () => {
-    const isHidden = studentMenu.hasAttribute("hidden"); // Set menu to hidden first
+    const role = document.body.dataset.role; // Get user role from data attribute on body
+    const activeMenu = role === "admin" ? adminMenu : studentMenu; // Determine which menu to toggle
+    const isHidden = activeMenu.hasAttribute("hidden"); // Set menu to hidden first
     closeAllMenus(); // Close all menus 
     if (isHidden) { // If menu is hidden, show 
-        studentMenu.toggleAttribute("hidden");
+        activeMenu.toggleAttribute("hidden");
         navToggle.setAttribute("aria-expanded", !isHidden);
     }
 });
@@ -55,7 +57,8 @@ userToggle.addEventListener('click', () => {
 // Clear the navigation menus on click outside 
 window.addEventListener("click", (event) => {
     if (!navToggle.contains(event.target) && !userToggle.contains(event.target) 
-        && !studentMenu.contains(event.target) && !userMenu.contains(event.target)) {
+        && !studentMenu.contains(event.target) && !userMenu.contains(event.target)
+    && !adminMenu.contains(event.target)) {
             closeAllMenus();
         }
 })
