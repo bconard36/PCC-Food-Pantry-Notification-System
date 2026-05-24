@@ -100,10 +100,27 @@ main {
     margin: 20px auto;
 }
 
+/* Style rules for Mailbox and Badge Icons */
 #mailbox {
     width: 100px;
     height: 100px;
     max-width: 200px;
     max-height: 200px;
     margin-bottom: 25px;
+}
+
+#mailbox-badge {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    transform: translate(-110%, 10%);
+    border-radius: 100%;
+    border: 1px solid #FF0000;
+    background-color: #FF0000;
+    align-items: center;
+    justify-content: center;
+}
+
+#mailbox-badge[hidden] {
+    display: none;
 }
