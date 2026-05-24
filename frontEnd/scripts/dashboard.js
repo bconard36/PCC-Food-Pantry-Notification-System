@@ -12,8 +12,8 @@
 const user = sessionStorage.getItem("FirstName");
 const userWelcome = document.getElementById("user-welcome");
 const userNav = document.getElementById("user-menu");
-const studentNav = document.getElementById("student-nav");
-const adminMenu = document.getElementById("admin-nav");
+const dashStudentNav = document.getElementById("student-nav");
+const dashAdminMenu = document.getElementById("admin-nav");
 const role = sessionStorage.getItem("Role");
 
 // Check for no user in sessionStorage first and redirect to login page if not found
@@ -47,6 +47,8 @@ const logOut = () => {
     dashboardTitle.setAttribute("hidden", "true"); // Hide dashboard content on signout 
     notifWindow.setAttribute("hidden", "true"); // Hide dashboard content on signout
     userNav.setAttribute("hidden", "true");
+    dashStudentNav.setAttribute("hidden", "true");
+    dashAdminMenu.setAttribute("hidden", "true");
     userWelcome.textContent = "Signing you out..."; // Change display message
     setTimeout(() => {
         window.location.href = "index.html";
@@ -61,9 +63,9 @@ const logOut = () => {
  */
 
 if (role?.toLowerCase() === "subscriber") {
+    document.body.dataset.role = "subscriber";
     // Show student nav, hide admin nav
-    if (studentNav) studentNav.removeAttribute("hidden");
-    if (adminMenu) adminMenu.setAttribute("hidden", "true");
+    if (dashAdminMenu) dashAdminMenu.setAttribute("hidden", "true");
     displayUserData(user);
 
     // ...existing code for notifications...
@@ -81,12 +83,14 @@ if (role?.toLowerCase() === "subscriber") {
             badge.style.color = "#FF0000";
         }
     }
+
+    displayNotifications();
     const logOutBtn = document.getElementById("sign-out-link");
     if (logOutBtn) logOutBtn.addEventListener("click", () => { logOut(); });
 } else if (role?.toLowerCase() === "admin") {
+    document.body.dataset.role = "admin";
     // Show admin nav, hide student nav
-    if (adminMenu) adminMenu.removeAttribute("hidden");
-    if (studentNav) studentNav.setAttribute("hidden", "true");
+    if (dashStudentNav) dashStudentNav.setAttribute("hidden", "true");
     displayUserData(user);
     const logOutBtn = document.getElementById("sign-out-link");
     if (logOutBtn) logOutBtn.addEventListener("click", () => { logOut(); });
