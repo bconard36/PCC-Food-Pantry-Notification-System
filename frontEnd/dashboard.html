@@ -76,7 +76,7 @@
             <nav class="nav-menu" id="admin-nav" hidden>
                 <ul>
                     <li><a href="">My Notifications</a></li>
-                    <li><a href="">Create New Notification</a></li> <!-- Link to Send Notification page-->
+                    <li><a href="/views/send-notification.ejs">Create New Notification</a></li> <!-- Link to Send Notification page-->
                     <li><a href="">Notification Log</a></li> <!-- Link to notification log page -->
                     <li><a href="">Manage Notifications</a></li> <!-- Link to specific area of notification log page -->
                     <li><a href="">Manage User Access</a></li> <!-- Link to user access management (e.g., User Roles, Permissions) -->
@@ -97,9 +97,22 @@
 
         <main>
 
-            <div class="welcome-message-container">
-                <div id="user-welcome"></div>
+            <div class="dashboard-container">
+
+                <h1 class="dashboard-title">Dashboard</h1>
+                <div class="welcome-message-container">
+                    <div id="user-welcome"></div>
+                </div>
+
+                <div class="notifications-container">
+                    <div class="section-header-container">
+                        <h4 class="section-header">Notifications</h4>
+                    </div>
+                    <p class="no-notifications">No notifications to display.</p>
+                    <img class="mailbox-icon" id="mailbox" src="images/mailbox.svg" alt="Mailbox">
+                </div>
             </div>
+            
 
         </main>
 
