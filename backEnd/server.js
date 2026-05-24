@@ -83,7 +83,7 @@ app.post("/accountLogin", async (req, res) => {
             }
         }
 
-        const passwordCheck = async (password, hashedPassword, name) => {
+        const passwordCheck = async (password, hashedPassword, name, role) => {
             const passwordMatch = await bcrypt.compare(password, hashedPassword);
 
             if (!passwordMatch) {
@@ -94,7 +94,8 @@ app.post("/accountLogin", async (req, res) => {
                 // const user = await db.fetchUser(username); // Potential for session management - commented out for now. 
                 res.json({
                     response: "200",
-                    firstName: name
+                    firstName: name,
+                    role: role
                 });
                 return true;
             }
@@ -125,7 +126,7 @@ app.post("/accountLogin", async (req, res) => {
 
             // Compare password hashes 
             // Password check performed in method 
-            await passwordCheck(password, hashedPassword, userConfirm.FirstName);
+            await passwordCheck(password, hashedPassword, userConfirm.FirstName, userConfirm.Role);
 
         // If user input is an email address
         } else if (isEmail) {
@@ -142,7 +143,7 @@ app.post("/accountLogin", async (req, res) => {
             };
 
             const hashedPassword = emailConfirm.PasswordHash;
-            await passwordCheck(password, hashedPassword, emailConfirm.FirstName);
+            await passwordCheck(password, hashedPassword, emailConfirm.FirstName, emailConfirm.Role);
         } else {
             res.sendStatus(401);
         }
