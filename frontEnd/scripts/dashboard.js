@@ -51,7 +51,7 @@ const logOut = () => {
     dashAdminMenu.setAttribute("hidden", "true");
     userWelcome.textContent = "Signing you out..."; // Change display message
     setTimeout(() => {
-        window.location.href = "index.html";
+        window.location.href = "/";
     }, 1000); // Redirect after 1 second
 }
 
