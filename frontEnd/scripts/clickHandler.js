@@ -17,14 +17,14 @@ const backToLogin = document.getElementById("sign-in-return");
 // Event listener for Sign Up Button on Log In Page
 if (signUpButton) {
     signUpButton.addEventListener("click", () => {
-        window.location.href = "create-account.html";
+        window.location.href = "/createAccount";
     });
 };
 
 // Event listener for Return to Sign In Button on Create Account Page
 if (backToLogin) {
     backToLogin.addEventListener("click", () => {
-        window.location.href = "index.html";
+        window.location.href = "/";
     });
 };
 
@@ -139,7 +139,7 @@ if (createForm) {
                         styleMsg(successMsg);
                         createForm.reset();
                         setTimeout(() => {
-                            window.location.href = "index.html"
+                            window.location.href = "/"
                         }, 1500); // Redirect to login after short delay
                     }
                 // Desktop Create Button Event
