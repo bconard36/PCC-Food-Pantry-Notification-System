@@ -38,13 +38,25 @@ const db = new Database();
 // Body-parser middleware 
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "..", "frontEnd"));
 
 // Static middleware to serve static HTML files from frontEnd 
-app.use("/", express.static(path.join(__dirname, "..", "frontEnd")));
+app.use(express.static(path.join(__dirname, "..", "frontEnd")));
+
+// GET route for login page routing
+app.get("/", (req, res) => {
+    res.render("index");
+});
+
+// GET route for create account page routing 
+app.get("/createAccount", (req, res) => {
+    res.render("createAccount");
+});
 
 // GET route for dashboard routing - sends path for dashboard.html
 app.get("/dashboard", (req, res) => {
-    res.sendFile(path.join(__dirname, "..", "frontEnd" ,"dashboard.html"));
+    res.render("dashboard");
 });
 
 
