@@ -1,90 +1,124 @@
-/*
-Author: Nelson Jeffers
-Date: 5/1/2026
-Overview: This Javascript file creates a relation between the database and the notification page.
-*/
+/**
+ * @file NotificationController.js
+ * @overview Handles the business logic for notification and template routes, formatting 
+ * database records into strictly defined Data Transfer Objects (DTOs).
+ */
 
-import express from 'express';
-import Database from '../database/database.js';
-import dotenv from 'dotenv';
-import SendEmail from './mailer.js'
-
-dotenv.config();
+const Template = require('./Template');
+const Notification = require('./Notification');
 
 /**
- * Manages the notification form and submission
+ * Controller class for Notifications and Templates.
  */
-class NotificationController {
+module.exports = class NotificationController {
+    /**
+     * @param {Object} database - The database instance
+     */
     constructor(database) {
         this.database = database;
-        this.sendEmail = new SendEmail();
     }
 
     /**
-     * Renders the notification form page
-     * @param {object} req Express request
-     * @param {object} res Express response
+     * Fetches and formats notifications for the frontend.
+     * @param {Object} req - Express request
+     * @param {Object} res - Express response
      */
-    showForm(req, res) {
-        res.render('send-notification');
-    }
-
-    /**
-     * Submits the form
-     * @param {object} req Express request
-     * @param {object} res Express response
-     */
-    async submitNotification(req, res) {
-
+    async getNotifications(req, res) {
         try {
-
-            if (!req.session.user) {
-                return res.status(401).send("No logged in user");
-            }
-
-            const sendUserId = req.session.user.userId;
-            const subject = req.body.subject;
-            const message = req.body.message;
-
-            const strippedMessage = message.replace(/<[^>]*>/g, '').trim();
-
-            if (!subject.trim() || !strippedMessage) {
-                return res.status(400).send(
-                    "Subject and message cannot be blank"
+            const recordset = await this.database.fetchNotifications();
+            
+            const formattedData = recordset.map(row => {
+                const notification = new Notification(
+                    row.NotificationID,
+                    row.SendUserID,
+                    row.Subject,
+                    row.DateSent,
+                    row.Message,
+                    row.SubscriberCount,
+                    row.FirstName,
+                    row.LastName,
+                    row.TemplateName
                 );
-            }
-
-            const recipients = await this.database.getRecipients();
-
-            if (!recipients.length) {
-                throw new Error("No subscribers founds.");
-            }
-
-            await this.sendEmail.sendBulkNotification(
-                recipients,
-                subject,
-                message
-            );
-
-            const subscriberCount = recipients.length;
-
-            await this.database.saveNotification(
-                sendUserId,
-                subject,
-                message,
-                subscriberCount
-            );
-
-            res.render('confirmation', {
-                subject,
-                message
+                return notification.toFrontendDTO();
             });
 
-        } catch (error) {
-        console.error(error);
-        res.status(500).send("Email failed.");
+            res.json(formattedData);
+        } catch (err) {
+            console.error(err);
+            res.status(500).json({ error: "Error fetching notifications" });
         }
-    } 
-}
+    }
 
-export default NotificationController;
+    /**
+     * Creates a new notification in the database (Resend Action).
+     * @param {Object} req - Express request
+     * @param {Object} res - Express response
+     */
+    async resendNotification(req, res) {
+        try {
+            const { subject, message } = req.body;
+            await this.database.addNotification({
+                subject: subject,
+                message: message
+            });
+            res.status(201).json({ success: true, message: "Notification sent successfully." });
+        } catch (err) {
+            console.error(err);
+            res.status(500).json({ error: "Error sending notification" });
+        }
+    }
+
+    /**
+     * Fetches all templates from the database.
+     * @param {Object} req - Express request
+     * @param {Object} res - Express response
+     */
+    async getTemplates(req, res) {
+        try {
+            const recordset = await this.database.fetchTemplates();
+            const templates = recordset.map(row => new Template(
+                row.TemplateID,
+                row.Name,
+                row.Subject,
+                row.Body
+            ));
+            res.json(templates);
+        } catch (err) {
+            console.error(err);
+            res.status(500).json({ error: "Error fetching templates" });
+        }
+    }
+
+    /**
+     * Saves a new or updated template to the database.
+     * @param {Object} req - Express request
+     * @param {Object} res - Express response
+     */
+    async saveTemplate(req, res) {
+        try {
+            const { id, name, subject, content } = req.body;
+            const template = new Template(id, name, subject, content);
+            await this.database.upsertTemplate(template);
+            res.json({ success: true });
+        } catch (err) {
+            console.error(err);
+            res.status(500).json({ error: "Error saving template" });
+        }
+    }
+
+    /**
+     * Deletes a template from the database.
+     * @param {Object} req - Express request
+     * @param {Object} res - Express response
+     */
+    async deleteTemplate(req, res) {
+        try {
+            const templateId = req.params.id;
+            await this.database.deleteTemplate(templateId);
+            res.json({ success: true });
+        } catch (err) {
+            console.error(err);
+            res.status(500).json({ error: "Error deleting template" });
+        }
+    }
+}

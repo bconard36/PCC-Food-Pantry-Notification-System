@@ -11,35 +11,41 @@
  * It also allows the notifications to be sent to the database.
 */
 
-import sql from 'mssql';
+const sql = require('mssql');
 
 
 
 /**
  * Manages the connection to the SQL Database, writes each notification to the database, and takes the emails from the database for sending.
  */
-export default class Database {
+module.exports = class Database {
     constructor() {
-        this.config = {
-            user: process.env.DB_USER,
-            password: process.env.DB_PASSWORD,
-            server: process.env.DB_SERVER,
-            database: process.env.DB_NAME,
-            options: {
-                encrypt: false,
-                trustServiceCertificate: true
-            }
-        };
-
         this.pool = null;
+        this.sql = sql;
     }
     
     /**
      * Starts the connection to the database
      */
     async connect() {
-        this.pool = await sql.connect(this.config);
+        try {
+            this.pool = await sql.connect({
+                server: process.env.DB_SERVER,
+                database: process.env.DB_NAME,
+                user: process.env.DB_USER,
+                password: process.env.DB_PASSWORD,
+
+                options: {
+                    enableArithAbort: true,
+                    trustServerCertificate: true,
+                    encrypt: false
+                }
+            });
         console.log("Successfully Connected to Database")
+        } catch (err) {
+            console.log("Database connection failure.", err);
+            throw err;
+        }
     }
 
     /**
@@ -50,16 +56,19 @@ export default class Database {
      */
     async addUser(newUser) {
         try {
-            let pool = await this.pool;
-            let request = await pool.request()
-                            .input("Username", this.sql.NVARCHAR(50), newUser.username)
-                            .input("FirstName", this.sql.NVARCHAR(50), newUser.firstName)
-                            .input("LastName", this.sql.NVARCHAR(50), newUser.lastName)
-                            .input("Email", this.sql.NVARCHAR(255), newUser.email)
-                            .input("PasswordHash", this.sql.NVARCHAR(255), newUser.hashedPassword)
-                            .input("Role", this.sql.NVARCHAR(20), newUser.role)
-                            .query("INSERT INTO Users (Username, FirstName, LastName, Email, PasswordHash, Role) VALUES (@Username, @FirstName, @LastName, @Email, @PasswordHash, @Role);");
-            return request;
+            let pool = this.pool;
+            return await pool.request()
+                            .input("Username", this.sql.NVarChar(50), newUser.username)
+                            .input("FirstName", this.sql.NVarChar(50), newUser.firstName)
+                            .input("LastName", this.sql.NVarChar(50), newUser.lastName)
+                            .input("Email", this.sql.NVarChar(255), newUser.email)
+                            .input("PasswordHash", this.sql.NVarChar(255), newUser.hashedPassword)
+                            .input("Role", this.sql.NVarChar(20), newUser.role)
+                            .query(`
+                                INSERT INTO Users 
+                                (Username, FirstName, LastName, Email, PasswordHash, Role) 
+                                VALUES (@Username, @FirstName, @LastName, @Email, @PasswordHash, @Role);
+                            `);
         } catch (err) {
             console.error("DB Insert Error:", err);
             throw err;
@@ -77,7 +86,7 @@ export default class Database {
             let sql = this.sql;
             let pool = await this.pool;
             let records = await pool.request()
-                .input('key', sql.NVARCHAR(50), key)
+                .input('key', sql.NVarChar(50), key)
                 .query('SELECT * FROM Users WHERE username = @key'); // Change from SELECT * to specific columns 
             return records.recordset;
         } catch (err) {
@@ -97,8 +106,8 @@ export default class Database {
             let sql = this.sql;
             let pool = await this.pool;
             let records = await pool.request()
-                .input('Username', sql.NVARCHAR(50), username)
-                .query('SELECT FirstName, Username, Role, PasswordHash FROM Users WHERE Username = @Username');
+                .input('Username', sql.NVarChar(50), username)
+                .query('SELECT UserID, FirstName, Username, Role, PasswordHash FROM Users WHERE Username = @Username');
             return records.recordset;
         } catch (err) {
             console.error(err);
@@ -117,8 +126,8 @@ export default class Database {
             let sql = this.sql;
             let pool = await this.pool;
             let records = await pool.request()
-                .input('Email', sql.NVARCHAR(255), email)
-                .query('SELECT FirstName, Email, Role, PasswordHash FROM Users WHERE Email = @Email')
+                .input('Email', sql.NVarChar(255), email)
+                .query('SELECT UserID, FirstName, Email, Role, PasswordHash FROM Users WHERE Email = @Email')
             return records.recordset;
         } catch (err) {
             console.error(err);
@@ -135,10 +144,10 @@ export default class Database {
      */
     async saveNotification(sendUserId, subject, message, subscriberCount) {
         await this.pool.request()
-            .input('sendUserId', sql.Int, sendUserId)
-            .input('subject', sql.NVarChar, subject)
-            .input('message', sql.NVarChar(sql.MAX), message)
-            .input('subscriberCount', sql.Int, subscriberCount)
+            .input('sendUserId', this.sql.Int, sendUserId)
+            .input('subject', this.sql.NVarChar, subject)
+            .input('message', this.sql.NVarChar(sql.MAX), message)
+            .input('subscriberCount', this.sql.Int, subscriberCount)
 
             .query(`
                 INSERT INTO Notifications (SendUserID, Subject, Message, SubscriberCount)
@@ -148,7 +157,7 @@ export default class Database {
 
     /**
      * Reads the Email list from the database.
-     * @returns {Promis<string[]>} Returns an array of email addresses
+     * @returns {Promise<string[]>} Returns an array of email addresses
      */
     async getRecipients() {
         const result = await this.pool.request().query(`

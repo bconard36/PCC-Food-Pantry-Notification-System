@@ -4,13 +4,13 @@ Date: 5/8/2026
 Overview: This Javascript file builds the functionality to send the notifications via email.
 */
 
-import nodemailer from 'nodemailer';
-import sanitizeHtml from 'sanitize-html';
+const nodemailer = require('nodemailer');
+const sanitizeHtml = require('sanitize-html');
 
 /**
  * Sends the notification out via email
  */
-class SendEmail {
+module.exports = class SendEmail {
     /**
      * Connects to the temporary use email that sends the messages.
      */
@@ -29,7 +29,7 @@ class SendEmail {
      * @param {string[]} recipients Email addresses
      * @param {string} subject Email subject
      * @param {string} message Email body
-     * @returns {Promies<object>}
+     * @returns {Promise<object>}
      */
     async sendBulkNotification(recipients, subject, message) {
 
@@ -41,7 +41,7 @@ class SendEmail {
             },
             allowedStyles: {
                 '*': {
-                    color: [/^#(0-9a-fA-F){3,6}$/, /^rgb/],
+                    color: [/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, /^rgb/],
                     'text-align': [/^.*$/]
                 }
             }
@@ -64,5 +64,3 @@ class SendEmail {
         return await this.transporter.sendMail(mailInfo);
     }
 }
-
-export default SendEmail;

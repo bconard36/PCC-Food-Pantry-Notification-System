@@ -1,13 +1,11 @@
 /* ======================================================================================================
-
 Base CSS File for PCC Food Pantry Project - CIS234A
 Author: Billy Conard
-Date: 04/23/26
+Date: 04/29/26
 Description: This CSS file contains the base styles for the PCC Food Pantry web application, 
 including a CSS reset, general styles, and specific styles for navigation, buttons, and footer. 
 The design is mobile-first and includes responsive adjustments for tablet and desktop viewports. 
 The background image is fixed across different operating systems to ensure a consistent user experience.
-
 ====================================================================================================== */
 
 /* CSS Reset */
@@ -43,7 +41,7 @@ html, body {
 }
 
 body {
-    font-family: "Open Sans", sans-serif; /* Look for an adobe/google font? */
+    font-family: "Open Sans", sans-serif; 
     font-weight: 300;
     display: flex;
     flex-direction: column;
@@ -67,8 +65,8 @@ h1, h2, h3, h4, p {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 1rem;
-    padding: 0.75rem 1rem;
+    gap: clamp(0.75rem, 2vw, 1rem); /* Use clamp for responsive spacing */
+    padding: clamp(0.75rem, 1.5vw, 1.25rem) 1rem;
     background: #0080AA;
 }
 
@@ -88,13 +86,6 @@ h1, h2, h3, h4, p {
     justify-content: center;
 }
 
-.top-nav .pcc-logo svg {
-    fill: #fff;
-    max-height: 44px;
-    width: auto;
-    object-fit: contain;
-}
-
 /* Hamburger Icon */
 .top-nav .nav-toggle {
     background: none;
@@ -111,11 +102,74 @@ h1, h2, h3, h4, p {
     justify-content: center;
 }
 
-.top-nav .nav-toggle svg {
-    fill: #fff;
-    width: 30px;
-    height: 30px;
-    cursor: pointer;
+/* Style Rules for Navigation and User Menus */
+.nav-menu {
+  position: fixed;
+  top: 65px;
+  left: 0;
+  max-width: 250px;
+  min-width: 220px;
+  background-color: #0080AA;
+  border-radius: 0 0 8px 8px;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  z-index: 9;
+  box-shadow: 2px 4px 12px rgba(0,0,0,0.15); /* Clean drop shadow */
+  overflow: hidden; /* Clips the hover background color on link elements */
+}
+
+.user-menu {
+    position: fixed;
+    top: 65px;
+    right: 0;
+    max-width: 250px;
+    min-width: 220px;
+    background-color: #0080AA;
+    border-radius: 0 0 8px 8px;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    z-index: 9;
+    box-shadow: -2px 4px 12px rgba(0,0,0,0.15);
+    overflow: hidden; /* Clips the hover background color on link elements */
+}
+
+.nav-menu[hidden],
+.user-menu[hidden] {
+  display: none;
+}
+
+.nav-menu ul, .user-menu ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.nav-menu li, .user-menu li {
+    list-style-type: none;
+}
+
+.nav-menu li a, .user-menu li a {
+    display: inline-block;
+    width: 100%;
+    padding: 0.75rem 0.5rem;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-menu li:visited, .user-menu li:visited {
+    color: #800080;
+}
+
+.nav-menu li a:visited, .user-menu li a:visited {
+    color: #fff;
+}
+.nav-menu li a:hover, .user-menu li a:hover {
+    background-color: #006B8F; /* Visually distinct hover state */
 }
 
 /* User Icon */
@@ -136,8 +190,8 @@ h1, h2, h3, h4, p {
     position: relative;
 }
 
+/* Style Rules for Nav Bar SVGs */
 .top-nav .nav-toggle svg,
-.top-nav .pcc-logo svg,
 .top-nav .user-icon svg {
     fill: #fff;
     display: inline-block;
@@ -147,8 +201,17 @@ h1, h2, h3, h4, p {
     cursor: pointer;
 }
 
+.top-nav .pcc-logo svg {
+    fill: #fff;
+    display: inline-block;
+    vertical-align: middle;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+}
+
 /* Style Rules for Buttons */
-/* Clear / Cancel Buttonsn (Secondary) */
+/* Clear / Cancel Buttons (Secondary) */
 .btn-secondary {
     background: #0080AA;
     border: none;
@@ -202,7 +265,34 @@ footer p {
 
 /* Desktop Viewport */
 @media (min-width: 1024px) {
+    /* Adjust spacing of icons in nav bar */
     .top-nav .pcc-logo {
         flex: 0;
+    }
+
+    .top-nav .pcc-logo svg {
+        height: 65px;
+        width: 65px;
+        max-height: none;
+        padding: 3px;
+    }
+
+    .top-nav .nav-toggle svg,
+    .top-nav .user-icon svg {
+        width: 45px;
+        height: 45px;
+    }
+
+    .top-nav .nav-toggle {
+        margin-left: 10px;
+    }
+
+    .top-nav .user-icon {
+        margin-right: 10px;
+    }
+
+    /* Style Rules for Header Sizing */
+    .top-nav {
+        padding: 0.675rem;
     }
 }

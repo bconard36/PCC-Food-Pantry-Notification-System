@@ -7,15 +7,16 @@
 
 // Constants for Menus and Toggles 
 const navToggle = document.getElementById("nav-toggle");
-const studentMenu = document.getElementById("student-nav");
-// const adminMenu = document.getElementById("admin-nav");
+const navMenu = 
+    document.getElementById("student-nav") ||
+    document.getElementById("admin-nav");
 const userToggle = document.querySelector(".user-icon");
 const userMenu = document.getElementById("user-menu");
 
 // Shared method to close all menus on click event
 // Prevents both menus from being open at the same time 
 const closeAllMenus = () => {
-    studentMenu.setAttribute("hidden", "true");
+    navMenu.setAttribute("hidden", "true");
     userMenu.setAttribute("hidden", "true");
     navToggle.setAttribute("aria-expanded", "false")
     userToggle.setAttribute("aria-expanded", "false");
@@ -29,10 +30,10 @@ const closeAllMenus = () => {
  * If student then student-nav - If admin then admin-nav
  */
 navToggle.addEventListener('click', () => {
-    const isHidden = studentMenu.hasAttribute("hidden"); // Set menu to hidden first
+    const isHidden = navMenu.hasAttribute("hidden"); // Set menu to hidden first
     closeAllMenus(); // Close all menus 
     if (isHidden) { // If menu is hidden, show 
-        studentMenu.toggleAttribute("hidden");
+        navMenu.toggleAttribute("hidden");
         navToggle.setAttribute("aria-expanded", !isHidden);
     }
 });
