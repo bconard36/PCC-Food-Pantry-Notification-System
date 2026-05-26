@@ -25,11 +25,11 @@ const Database = require("../database/Database.js");
 const User = require("./User.js");
 
 // // Controllers - Nelson and Jackson 
-// const NotificationController = require("./controllers/NotificationController.js"); // Path from Jackson's file - modify as needed
-// const UserController = require("./controllers/UserController.js"); // Path from Jackson's file - modify as needed 
+const NotificationManager = require("./NotificationManager.js"); // Path from Jackson's file - modify as needed
+// const UserController = require("./UserController.js"); // Path from Jackson's file - modify as needed 
 
 // // Mailer - Nelson 
-// const SendEmail = require("./mailer.js"); // Path from Nelson's file - modify as needed 
+const SendEmail = require("./Mailer.js"); // Path from Nelson's file - modify as needed 
 dotenv.config();
 
 // Global Constants for Validation
@@ -65,14 +65,14 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Session middleware for session management 
-// app.use(session({
-//     secret: process.env.SESSION_SECRET,
-//     resave: false,
-//     saveUninitialized: false,
-//     cookie: { 
-//         secure: false 
-//     } // Set to true if using HTTPS
-// }));
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { 
+        secure: false 
+    } // Set to true if using HTTPS
+}));
 
 // View Engine Setup for EJS Templating 
 app.set("view engine", "ejs");
@@ -97,10 +97,10 @@ app.get("/dashboard", (req, res) => {
     res.render("dashboard");
 });
 
-// // Notification Form Page - Nelson
-// app.get("/send-notification", (req, res) => {
-//     notificationController.showForm(req, res);
-// });
+// Notification Form Page - Nelson
+app.get("/send-notification", (req, res) => {
+    notificationController.showForm(req, res);
+});
 
 // Login and Account Creation Routes - Billy
 /**
@@ -314,11 +314,11 @@ app.post("/create-account", async (req, res) => {
     }
 });
 
-// // Notification Routes - Nelson
-// // Submit Notification 
-// app.post("/confirmation", (req, res) => {
-//     notificationController.submitNotification(req, res);
-// });
+// Notification Routes - Nelson
+// Submit Notification 
+app.post("/confirmation", (req, res) => {
+    notificationController.submitNotification(req, res);
+});
 
 // // API Routes - Jackson (paths from Jackson's file - modify as needed )
 // // Authentication API 
