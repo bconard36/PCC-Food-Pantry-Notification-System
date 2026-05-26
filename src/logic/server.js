@@ -39,10 +39,10 @@ const db = new Database();
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "..", "frontEnd", "views"));
+app.set("views", path.join(__dirname, "..", "..", "frontEnd", "views"));
 
 // Static middleware to serve static HTML files from frontEnd 
-app.use(express.static(path.join(__dirname, "..", "frontEnd", "public")));
+app.use(express.static(path.join(__dirname, "..", "..", "frontEnd", "public")));
 
 // GET route for login page routing
 app.get("/", (req, res) => {
