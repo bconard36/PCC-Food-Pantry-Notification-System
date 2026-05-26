@@ -19,9 +19,15 @@ const Database = require("../database/Database.js");
 const User = require("./User.js")
 const saltRounds = 10;
 const path = require("path"); // Built-in node module for handling file paths
+
+// Notification System Imports - Nelson 
 // const NotificationController = require("./NotificationController.js"); // Import NotificationController
 // const SqlServer = require("../database/database.js");
 // const SendEmail = require("./mailer.js");
+
+// Notification Log Imports - Jackson
+// const NotificationLogController = require("./controllers/NotificationController.js");
+// const UserController = require("./controllers/UserController.js");
 const session = require("express-session");
 const dotenv = require("dotenv");
 dotenv.config();
@@ -73,13 +79,20 @@ app.get("/dashboard", (req, res) => {
     res.render("dashboard");
 });
 
-// Notification Routes
+// Notification Routes - Nelson
 // const sqlServer = new SqlServer();
 // const sendEmail = new SendEmail();
 // const controller = new NotificationController(sqlServer, sendEmail);
 
 // app.get("/send-notification", (req, res) => controller.showForm(req, res));
 // app.post("/confirmation", (req, res) => controller.submitNotification(req, res));
+
+// Notification Log Routes - Jackson
+// app.get("/api/notifications", (req, res) => {}); 
+// app.post("/api/notifications", (req, res) => {}); 
+// app.get("/api/templates", (req, res) => {}); 
+// app.post("/api/templates", (req, res) => {}); 
+// app.delete("/api/templates/:id", (req, res) => {});
 
 /**
  * POST route for accountLogin form submission  
