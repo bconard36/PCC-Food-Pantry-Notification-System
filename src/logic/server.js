@@ -1,8 +1,8 @@
 /**================================================================================
  * Author: Billy Conard
- * Date: 04/30/2026
- * Overview: This file configures the server and defines the POST route for handling
- * createAccount form submissions for the PCC Food Pantry Notification System.
+ * Date: 05/25/26
+ * Overview: This file contains the main Express server configuration logic for the PCC 
+ * Food Pantry Notification System. 
  * 
  * Database credentials are managed through a .env file, with a corresponding
  * .env.example file provided as a setup reference.
@@ -13,23 +13,23 @@
 
 // Require & Store Global Modules and Constants
 const express = require("express");
-const bodyParser = require("body-parser");
 const bcrypt = require("bcrypt");
-const Database = require("../database/Database.js");
-const User = require("./User.js")
-const saltRounds = 10;
-const path = require("path"); // Built-in node module for handling file paths
-
-// Notification System Imports - Nelson 
-// const NotificationController = require("./NotificationController.js"); // Import NotificationController
-// const SqlServer = require("../database/database.js");
-// const SendEmail = require("./mailer.js");
-
-// Notification Log Imports - Jackson
-// const NotificationLogController = require("./controllers/NotificationController.js");
-// const UserController = require("./controllers/UserController.js");
-const session = require("express-session");
+const cors = require("cors"); // CORS middleware for handling cross-origin requests - Jackson
+const session = require("express-session"); // Session middleware - Nelson
 const dotenv = require("dotenv");
+const path = require("path"); // Built-in node module for handling file paths
+const saltRounds = 10; // Number of salt rounds using bcrypt hashing 
+
+// Database and User Imports - Billy 
+const Database = require("../database/Database.js");
+const User = require("./User.js");
+
+// // Controllers - Nelson and Jackson 
+// const NotificationController = require("./controllers/NotificationController.js"); // Path from Jackson's file - modify as needed
+// const UserController = require("./controllers/UserController.js"); // Path from Jackson's file - modify as needed 
+
+// // Mailer - Nelson 
+// const SendEmail = require("./mailer.js"); // Path from Nelson's file - modify as needed 
 dotenv.config();
 
 // Global Constants for Validation
@@ -39,61 +39,70 @@ const nameRegex = /^[a-zA-Z'-]+$/; // Only letters allowed
 const specialCharRegex = /[!@#$%^&*(),.?":{}|<>]/; // Regular expression to check for special characters
 const numberRegex = /\d/; // Regular expression to check for numbers
 const upperCaseRegex = /[A-Z]/; // Regular expression to check for upper case letters
-const passwordLength = { min: 12, max: 20 }; // Password length requirements
+const passwordLength = { 
+    min: 12, 
+    max: 20 
+}; // Password length requirements
 
 // Store express 
 const app = express();
 
-// Store Database
+// Create one shared Database instance 
 const db = new Database();
 
-// Body-parser middleware 
-app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: false }));
-app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "..", "..", "frontEnd", "views"));
+// // Create Notification Service 
+// const sendEmail = new SendEmail();
 
-// Static middleware to serve static HTML files from frontEnd 
-app.use(express.static(path.join(__dirname, "..", "..", "frontEnd", "public")));
+// // Create Controllers 
+// const notificationController = new NotificationController(db, sendEmail);
+// const userController = new UserController(db);
+
+// // Enable CORS for all routes - Jackson
+// app.use(cors());
+
+// Built-in Express Parsing - Nelson
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 // Session middleware for session management 
 // app.use(session({
 //     secret: process.env.SESSION_SECRET,
 //     resave: false,
 //     saveUninitialized: false,
-//     cookie: { secure: false } // Set to true if using HTTPS
+//     cookie: { 
+//         secure: false 
+//     } // Set to true if using HTTPS
 // }));
 
-// GET route for login page routing
+// View Engine Setup for EJS Templating 
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "..", "..", "frontEnd", "views"));
+
+// Static middleware to serve static HTML files from frontEnd 
+app.use(express.static(path.join(__dirname, "..", "..", "frontEnd", "public")));
+
+// Page Routes - Billy
+// Home Route
 app.get("/", (req, res) => {
     res.render("index");
 });
 
-// GET route for create account page routing 
+// Create Account Page
 app.get("/create-account", (req, res) => {
     res.render("create-account");
 });
 
-// GET route for dashboard routing - sends path for dashboard.html
+// Dashboard Page 
 app.get("/dashboard", (req, res) => {
     res.render("dashboard");
 });
 
-// Notification Routes - Nelson
-// const sqlServer = new SqlServer();
-// const sendEmail = new SendEmail();
-// const controller = new NotificationController(sqlServer, sendEmail);
+// // Notification Form Page - Nelson
+// app.get("/send-notification", (req, res) => {
+//     notificationController.showForm(req, res);
+// });
 
-// app.get("/send-notification", (req, res) => controller.showForm(req, res));
-// app.post("/confirmation", (req, res) => controller.submitNotification(req, res));
-
-// Notification Log Routes - Jackson
-// app.get("/api/notifications", (req, res) => {}); 
-// app.post("/api/notifications", (req, res) => {}); 
-// app.get("/api/templates", (req, res) => {}); 
-// app.post("/api/templates", (req, res) => {}); 
-// app.delete("/api/templates/:id", (req, res) => {});
-
+// Login and Account Creation Routes - Billy
 /**
  * POST route for accountLogin form submission  
  * @param {Object} req - The request object containing the form data in req.body 
@@ -112,6 +121,7 @@ app.post("/accountLogin", async (req, res) => {
     try {
         const isEmail = emailRegex.test(req.body.username);
         const isUsername = usernameRegex.test(req.body.username);
+
         /**
          * Shared validation methods for Login
          * confirmObj handles the existence of a returned record 
@@ -137,12 +147,17 @@ app.post("/accountLogin", async (req, res) => {
                 res.sendStatus(401); 
                 return false;
             } else {
+                // req.session.user = {
+                //     firstName: name,
+                //     role: role
+                // };
                 // const user = await db.fetchUser(username); // Potential for session management - commented out for now. 
                 res.json({
                     response: "200",
                     firstName: name,
                     role: role
                 });
+
                 return true;
             }
         }
@@ -299,6 +314,45 @@ app.post("/create-account", async (req, res) => {
     }
 });
 
+// // Notification Routes - Nelson
+// // Submit Notification 
+// app.post("/confirmation", (req, res) => {
+//     notificationController.submitNotification(req, res);
+// });
+
+// // API Routes - Jackson (paths from Jackson's file - modify as needed )
+// // Authentication API 
+// app.post("/api/register", (req, res) => { 
+//     userController.register(req, res);
+// });
+
+// app.post("/api/login", (req, res) => {
+//     userController.login(req, res);
+// });
+
+// // Notifications API
+// app.get("/api/notifications", (req, res) => {
+//     notificationController.getNotifications(req, res);
+// });
+
+// app.post("/api/notifications", (req, res) => {
+//     notificationController.resendNotification(req, res);
+// });
+
+// // Templates API
+// app.get("/api/templates", (req, res) => {
+//     notificationController.getTemplates(req, res);
+// });
+
+// app.post('/api/templates', (req, res) => {
+//     notificationController.saveTemplate(req, res);
+// });
+
+// app.delete('/api/templates/:id', (req, res) => {
+//     notificationController.deleteTemplate(req, res)
+// });
+
+// Start Server - Change to .env variable
 app.listen(3000, () => {
   console.log('Server is running on http://localhost:3000');
 });
