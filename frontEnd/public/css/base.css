@@ -25,7 +25,7 @@ The background image is fixed across different operating systems to ensure a con
     width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
-    background-image: url("../images/main-bg.jpg");
+    background-image: url("/images/main-bg.jpg");
     background-size: cover;
     background-attachment: fixed;  /* Keeps background in place, doesn't scroll */
     background-position: center;
