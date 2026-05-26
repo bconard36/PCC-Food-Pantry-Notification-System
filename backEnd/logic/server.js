@@ -50,8 +50,8 @@ app.get("/", (req, res) => {
 });
 
 // GET route for create account page routing 
-app.get("/createAccount", (req, res) => {
-    res.render("createAccount");
+app.get("/create-account", (req, res) => {
+    res.render("create-account");
 });
 
 // GET route for dashboard routing - sends path for dashboard.html
@@ -177,7 +177,7 @@ app.post("/accountLogin", async (req, res) => {
  * 5. Adds a new User to the database using the addUser method from Database.js
  * 6. Handles errors at each step with appropriate console messages and status codes 
  */
-app.post("/createAccount", async (req, res) => {
+app.post("/create-account", async (req, res) => {
 
     // Constants for Form Data
     // Bracket notation used when necessary (i.e. hyphenated form names)
