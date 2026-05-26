@@ -16,12 +16,6 @@ const dashStudentNav = document.getElementById("student-nav");
 const dashAdminMenu = document.getElementById("admin-nav");
 const role = sessionStorage.getItem("Role");
 
-// Check for no user in sessionStorage first and redirect to login page if not found
-if (user === null) {
-    alert("Access Denied");
-    window.location.href = "index.html";
-}
-
 /**
  * Displays and formats user's first name on the dashboard after successful login
  * This function is called after the user is verified to be logged in 
@@ -43,13 +37,33 @@ const displayUserData = (user) => {
 const logOut = () => {
     const dashboardTitle = document.querySelector(".dashboard-title");
     const notifWindow = document.querySelector(".notifications-container");
+
     sessionStorage.clear(); // Clear session storage
-    dashboardTitle.setAttribute("hidden", "true"); // Hide dashboard content on signout 
-    notifWindow.setAttribute("hidden", "true"); // Hide dashboard content on signout
-    userNav.setAttribute("hidden", "true");
-    dashStudentNav.setAttribute("hidden", "true");
+
+    if (dashboardTitle) {
+        dashboardTitle.setAttribute("hidden", "true"); // Hide dashboard content on signout
+    }
+
+    if (notifWindow) {
+        notifWindow.setAttribute("hidden", "true"); // Hide dashboard content on signout
+    }
+
+    if (userNav) {
+        userNav.setAttribute("hidden", "true");
+    }
+    
+    if (dashStudentNav) {
+        dashStudentNav.setAttribute("hidden", "true");
+    }
+
+    if (dashAdminMenu) {
     dashAdminMenu.setAttribute("hidden", "true");
-    userWelcome.textContent = "Signing you out..."; // Change display message
+    }
+    
+    if (userWelcome) {
+        userWelcome.textContent = "Signing you out..."; // Change display message
+    }
+    
     setTimeout(() => {
         window.location.href = "/";
     }, 1000); // Redirect after 1 second

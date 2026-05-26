@@ -19,7 +19,7 @@ const session = require("express-session"); // Session middleware - Nelson
 const dotenv = require("dotenv");
 const path = require("path"); // Built-in node module for handling file paths
 const saltRounds = 10; // Number of salt rounds using bcrypt hashing 
-
+require("dotenv").config();
 // Database and User Imports - Billy 
 const Database = require("../database/Database.js");
 const User = require("./User.js");
@@ -29,7 +29,7 @@ const NotificationManager = require("./NotificationManager.js"); // Path from Ja
 // const UserController = require("./UserController.js"); // Path from Jackson's file - modify as needed 
 
 // // Mailer - Nelson 
-const SendEmail = require("./Mailer.js"); // Path from Nelson's file - modify as needed 
+// const SendEmail = require("./Mailer.js"); // Path from Nelson's file - handled in NotificationManager.js 
 dotenv.config();
 
 // Global Constants for Validation
@@ -50,11 +50,20 @@ const app = express();
 // Create one shared Database instance 
 const db = new Database();
 
+// Connect to the database to adhere to updated Database.js file
+db.connect()
+    .then(() => {
+        console.log("Database connected successfully.");
+    })
+    .catch((err) => {
+        console.error("Database connection failed:", err);
+    })
+
 // // Create Notification Service 
 // const sendEmail = new SendEmail();
 
 // // Create Controllers 
-// const notificationController = new NotificationController(db, sendEmail);
+const notificationController = new NotificationManager(db);
 // const userController = new UserController(db);
 
 // // Enable CORS for all routes - Jackson
@@ -97,8 +106,15 @@ app.get("/dashboard", (req, res) => {
     res.render("dashboard");
 });
 
+// Require Login for Notification Routes 
+const requireLogin = (req, res, next) => {
+    if (!req.session.user) {
+        return res.redirect("/");
+    }
+    next();
+}
 // Notification Form Page - Nelson
-app.get("/send-notification", (req, res) => {
+app.get("/send-notification", requireLogin, (req, res) => {
     notificationController.showForm(req, res);
 });
 
@@ -139,7 +155,7 @@ app.post("/accountLogin", async (req, res) => {
             }
         }
 
-        const passwordCheck = async (password, hashedPassword, name, role) => {
+        const passwordCheck = async (password, hashedPassword, UserID, name, role) => {
             const passwordMatch = await bcrypt.compare(password, hashedPassword);
 
             if (!passwordMatch) {
@@ -147,10 +163,11 @@ app.post("/accountLogin", async (req, res) => {
                 res.sendStatus(401); 
                 return false;
             } else {
-                // req.session.user = {
-                //     firstName: name,
-                //     role: role
-                // };
+                req.session.user = {
+                    userId: UserID,
+                    firstName: name,
+                    role: role
+                };
                 // const user = await db.fetchUser(username); // Potential for session management - commented out for now. 
                 res.json({
                     response: "200",
@@ -187,7 +204,7 @@ app.post("/accountLogin", async (req, res) => {
 
             // Compare password hashes 
             // Password check performed in method 
-            await passwordCheck(password, hashedPassword, userConfirm.FirstName, userConfirm.Role);
+            await passwordCheck(password, hashedPassword, userConfirm.UserID, userConfirm.FirstName, userConfirm.Role);
 
         // If user input is an email address
         } else if (isEmail) {
@@ -204,7 +221,7 @@ app.post("/accountLogin", async (req, res) => {
             };
 
             const hashedPassword = emailConfirm.PasswordHash;
-            await passwordCheck(password, hashedPassword, emailConfirm.FirstName, emailConfirm.Role);
+            await passwordCheck(password, hashedPassword, emailConfirm.UserID, emailConfirm.FirstName, emailConfirm.Role);
         } else {
             res.sendStatus(401);
         }

@@ -1,0 +1,66 @@
+/*
+Author: Nelson Jeffers
+Date: 5/8/2026
+Overview: This Javascript file builds the functionality to send the notifications via email.
+*/
+
+const nodemailer = require('nodemailer');
+const sanitizeHtml = require('sanitize-html');
+
+/**
+ * Sends the notification out via email
+ */
+module.exports = class SendEmail {
+    /**
+     * Connects to the temporary use email that sends the messages.
+     */
+    constructor() {
+        this.transporter = nodemailer.createTransport({
+            service: 'gmail',
+            auth: {
+                user: process.env.EMAIL_USER,
+                pass: process.env.EMAIL_PASS
+            }
+        });
+    }
+
+    /**
+     * Writes and sends the email
+     * @param {string[]} recipients Email addresses
+     * @param {string} subject Email subject
+     * @param {string} message Email body
+     * @returns {Promise<object>}
+     */
+    async sendBulkNotification(recipients, subject, message) {
+
+        const cleanHtml = sanitizeHtml(message, {
+            allowedTags: sanitizeHtml.defaults.allowedTags.concat([ 'span' ]),
+            allowedAttributes: {
+                '*': ['style'],
+                a: ['href', 'name', 'target']
+            },
+            allowedStyles: {
+                '*': {
+                    color: [/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, /^rgb/],
+                    'text-align': [/^.*$/]
+                }
+            }
+        });
+
+        const htmlTemplate = `
+        <div style="max-width:600px;margin:auto;padding:20px;">
+            <h2 style="color:#0080AA;">PCC Food Pantry</h2>
+            <div>${cleanHtml}</div>
+        </div>
+        `;
+
+        const mailInfo = {
+            from: process.env.EMAIL_USER,
+            bcc: recipients,
+            subject: subject,
+            html: htmlTemplate
+        };
+
+        return await this.transporter.sendMail(mailInfo);
+    }
+}
