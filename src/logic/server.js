@@ -6,7 +6,7 @@ Overview: This Javascript file implements a server for webpage access.
 
 import express from 'express';
 import NotificationController from './NotificationController.js'
-import SqlServer from '../database/database.js';
+import Database from '../database/database.js';
 import SendEmail from './mailer.js';
 import dotenv from 'dotenv';
 import session from 'express-session';
@@ -21,7 +21,7 @@ class Server {
     constructor(port = 3000) {
         this.app = express();
         this.port = process.env.PORT || port;
-        this.database = new SqlServer();
+        this.database = new Database();
         this.sendEmail = new SendEmail();
         this.controller = new NotificationController(this.database, this.sendEmail);
     }

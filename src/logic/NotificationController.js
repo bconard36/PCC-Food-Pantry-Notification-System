@@ -5,7 +5,7 @@ Overview: This Javascript file creates a relation between the database and the n
 */
 
 import express from 'express';
-import SqlServer from '../database/database.js';
+import Database from '../database/database.js';
 import dotenv from 'dotenv';
 import SendEmail from './mailer.js'
 
