@@ -19,6 +19,12 @@ const Database = require("../database/Database.js");
 const User = require("./User.js")
 const saltRounds = 10;
 const path = require("path"); // Built-in node module for handling file paths
+// const NotificationController = require("./NotificationController.js"); // Import NotificationController
+// const SqlServer = require("../database/database.js");
+// const SendEmail = require("./mailer.js");
+const session = require("express-session");
+const dotenv = require("dotenv");
+dotenv.config();
 
 // Global Constants for Validation
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Basic email format validation
@@ -44,6 +50,14 @@ app.set("views", path.join(__dirname, "..", "..", "frontEnd", "views"));
 // Static middleware to serve static HTML files from frontEnd 
 app.use(express.static(path.join(__dirname, "..", "..", "frontEnd", "public")));
 
+// Session middleware for session management 
+// app.use(session({
+//     secret: process.env.SESSION_SECRET,
+//     resave: false,
+//     saveUninitialized: false,
+//     cookie: { secure: false } // Set to true if using HTTPS
+// }));
+
 // GET route for login page routing
 app.get("/", (req, res) => {
     res.render("index");
@@ -59,6 +73,13 @@ app.get("/dashboard", (req, res) => {
     res.render("dashboard");
 });
 
+// Notification Routes
+// const sqlServer = new SqlServer();
+// const sendEmail = new SendEmail();
+// const controller = new NotificationController(sqlServer, sendEmail);
+
+// app.get("/send-notification", (req, res) => controller.showForm(req, res));
+// app.post("/confirmation", (req, res) => controller.submitNotification(req, res));
 
 /**
  * POST route for accountLogin form submission  
