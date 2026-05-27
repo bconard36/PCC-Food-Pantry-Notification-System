@@ -1,9 +1,9 @@
 {
   "scripts": {
-    "start": "node logic/server.js",
-    "dev": "nodemon logic/server2.js",
-    "debug": "node --inspect logic/server.js",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+    "start": "node src/logic/server.js",
+    "dev": "nodemon src/logic/server.js",
+    "debug": "node --inspect src/logic/server.js",
+    "test": "jest"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -21,3 +21,4 @@
     "jest": "^30.4.2"
   }
 }
+

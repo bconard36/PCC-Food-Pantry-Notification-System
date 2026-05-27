@@ -16,22 +16,22 @@ const express = require("express");
 const bcrypt = require("bcrypt");
 const cors = require("cors"); // CORS middleware for handling cross-origin requests - Jackson
 const session = require("express-session"); // Session middleware - Nelson
+const dotenv = require("dotenv");
 const path = require("path"); // Built-in node module for handling file paths
-require("dotenv").config({ path: path.join(__dirname, "../../.env") });
 const saltRounds = 10; // Number of salt rounds using bcrypt hashing 
-
+require("dotenv").config();
 // Database and User Imports - Billy 
 const Database = require("../database/Database.js");
 const User = require("./User.js");
 
 // // Controllers - Nelson and Jackson 
 const NotificationController = require("./NotificationController.js"); // Path from Jackson's file - modify as needed
-const UserController = require("./UserController.js"); // Path from Jackson's file - modify as needed 
+const UserController = require("./UserController.js"); // Path from Jackson's file - modify as needed
 const NotificationManager = require("./NotificationManager.js");
 
-
 // // Mailer - Nelson 
-const SendEmail = require("./Mailer.js"); // Path from Nelson's file - modify as needed 
+const SendEmail = require("./Mailer.js"); // Path from Nelson's file - handled in NotificationManager.js 
+dotenv.config();
 
 // Global Constants for Validation
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Basic email format validation
@@ -50,15 +50,23 @@ const app = express();
 
 // Create one shared Database instance 
 const db = new Database();
-db.connect();
+
+// Connect to the database to adhere to updated Database.js file
+db.connect()
+    .then(() => {
+        console.log("Database connected successfully.");
+    })
+    .catch((err) => {
+        console.error("Database connection failed:", err);
+    })
 
 // // Create Notification Service 
 const sendEmail = new SendEmail();
 
 // // Create Controllers 
-const notificationController = new NotificationController(db, sendEmail);
+const notificationController = new NotificationController(db);
 const userController = new UserController(db);
-const notificationManager = new NotificationManager(db, sendEmail);
+const notificationManager = new NotificationManager(db)
 
 // // Enable CORS for all routes - Jackson
 app.use(cors());
@@ -68,8 +76,6 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Session middleware for session management 
-console.log("SESSION_SECRET= ", process.env.SESSION_SECRET);
-
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
@@ -89,11 +95,13 @@ app.use(express.static(path.join(__dirname, "..", "..", "frontEnd", "public")));
 // Page Routes - Billy
 // Home Route
 app.get("/", (req, res) => {
-    res.render("index");
+    res.render("index", {
+        user: req.session.user
+    });
 });
 
 // Create Account Page
-app.get("/createAccount", (req, res) => {
+app.get("/create-account", (req, res) => {
     res.render("create-account");
 });
 
@@ -104,8 +112,15 @@ app.get("/dashboard", (req, res) => {
     });
 });
 
-// // Notification Form Page - Nelson
-app.get("/send-notification", (req, res) => {
+// Require Login for Notification Routes 
+const requireLogin = (req, res, next) => {
+    if (!req.session.user) {
+        return res.redirect("/");
+    }
+    next();
+}
+// Notification Form Page - Nelson
+app.get("/send-notification", requireLogin, (req, res) => {
     notificationManager.showForm(req, res);
 });
 
@@ -146,28 +161,28 @@ app.post("/accountLogin", async (req, res) => {
             }
         }
 
-        const passwordCheck = async (req, password, hashedPassword, name, role, userId) => {
+        const passwordCheck = async (req, password, hashedPassword, UserID, name, role) => {
             const passwordMatch = await bcrypt.compare(password, hashedPassword);
 
             if (!passwordMatch) {
                 console.error("Invalid Username or Password.");
                 res.sendStatus(401); 
                 return false;
+            } else {
+                req.session.user = {
+                    userId: UserID,
+                    firstName: name,
+                    role: role
+                };
+                // const user = await db.fetchUser(username); // Potential for session management - commented out for now. 
+                res.json({
+                    response: "200",
+                    firstName: name,
+                    role: role
+                });
+
+                return true;
             }
-
-            req.session.user = {
-                userId,
-                firstName: name,
-                role: role
-            };
-
-            res.json({
-                response: "200",
-                firstName: name,
-                role: role
-            });
-
-            return true;
         }
 
         
@@ -195,7 +210,7 @@ app.post("/accountLogin", async (req, res) => {
 
             // Compare password hashes 
             // Password check performed in method 
-            await passwordCheck(req, password, hashedPassword, userConfirm.FirstName, userConfirm.Role, userConfirm.UserID);
+            await passwordCheck(req, password, hashedPassword, userConfirm.UserID, userConfirm.FirstName, userConfirm.Role);
 
         // If user input is an email address
         } else if (isEmail) {
@@ -212,7 +227,7 @@ app.post("/accountLogin", async (req, res) => {
             };
 
             const hashedPassword = emailConfirm.PasswordHash;
-            await passwordCheck(req, password, hashedPassword, emailConfirm.FirstName, emailConfirm.Role, emailConfirm.UserID);
+            await passwordCheck(req, password, hashedPassword, emailConfirm.UserID, emailConfirm.FirstName, emailConfirm.Role);
         } else {
             res.sendStatus(401);
         }
@@ -234,7 +249,7 @@ app.post("/accountLogin", async (req, res) => {
  * 5. Adds a new User to the database using the addUser method from Database.js
  * 6. Handles errors at each step with appropriate console messages and status codes 
  */
-app.post("/createAccount", async (req, res) => {
+app.post("/create-account", async (req, res) => {
 
     // Constants for Form Data
     // Bracket notation used when necessary (i.e. hyphenated form names)
@@ -322,8 +337,8 @@ app.post("/createAccount", async (req, res) => {
     }
 });
 
-// // Notification Routes - Nelson
-// // Submit Notification 
+// Notification Routes - Nelson
+// Submit Notification 
 app.post("/confirmation", (req, res) => {
     notificationManager.submitNotification(req, res);
 });
