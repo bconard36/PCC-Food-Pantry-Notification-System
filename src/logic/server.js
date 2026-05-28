@@ -102,7 +102,7 @@ app.get("/create-account", (req, res) => {
 });
 
 // Dashboard Page 
-app.get("/dashboard", (req, res, user) => {
+app.get("/dashboard", (req, res) => {
     if (!req.session.user) {
         res.redirect("/");
     } else {
