@@ -11,12 +11,12 @@ The background image is fixed across different operating systems to ensure a con
 
 ====================================================================================================== */
 
-/* CSS Reset */
+/* CSS Reset
 *, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-}
+} */
 
 /* Main CSS */
 :root {
@@ -38,7 +38,7 @@ The background image is fixed across different operating systems to ensure a con
 /* General Style Rules */
 /* Mobile First Design */
 /* Fixed Background across different OS's */
-.bg-fixed {
+/* .bg-fixed {
     position: fixed;
     top: 0; 
     left: 0;
@@ -47,31 +47,42 @@ The background image is fixed across different operating systems to ensure a con
     min-height: 100dvh;
     background-image: url("../images/main-bg.jpg");
     background-size: cover;
-    background-attachment: fixed;  /* Keeps background in place, doesn't scroll */
+    background-attachment: fixed;  Keeps background in place, doesn't scroll 
     background-position: center;
     background-repeat: no-repeat;
     opacity: 0.5;
     z-index: -1;
-}
+} */
 
-/* General Page Rules */
+/* General Page Rules
 html, body {
     min-height: 100vh;
-    min-height: 100dvh; /* For mobile viewport height issues, specifically iOS */
+    min-height: 100dvh; For mobile viewport height issues, specifically iOS 
+} */
+
+main {
+    position: relative;
+    min-height: calc(100vh - 110px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 1rem 2rem;  /* Increased top padding to clear fixed nav */
+    flex: 1;
 }
 
 body {
-    font-family: "Open Sans", sans-serif; /* Look for an adobe/google font? */
-    font-weight: 300;
+    /* font-family: "Open Sans", sans-serif; Look for an adobe/google font? 
+     font-weight: 300;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: space-between; */
     background-color: #F2F2F3;
 }
 
 /* Style Rules for Navigation */
 /* Top Nav Container */
-.top-nav {
+/* .top-nav {
     position: fixed;
     top: 0;
     left: 0;
@@ -84,9 +95,9 @@ body {
     gap: clamp(0.75rem, 2vw, 1rem);
     padding: clamp(0.75rem, 1.5vw, 1.25rem) 1rem;
     background: #0080AA;
-}
+} */
 
-.top-nav .nav-container {
+/* .top-nav .nav-container {
     display: flex;
     align-items: center;
 }
@@ -100,15 +111,15 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-}
+} */
 
 /* Hamburger Icon */
-.top-nav .nav-toggle {
+/* .top-nav .nav-toggle {
     background: none;
     border: none;
-    padding: 10px;
-    /* iOS Safari tap highlight fix */
-    -webkit-tap-highlight-color: transparent;
+    padding: 10px; 
+     iOS Safari tap highlight fix 
+     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
     touch-action: manipulation;
     min-width: 44px;
@@ -116,10 +127,10 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-}
+} */
 
 /* Style Rules for Navigation and User Menus */
-.nav-menu {
+/* .nav-menu {
   position: fixed;
   top: 65px;
   left: 0;
@@ -132,24 +143,24 @@ body {
   justify-content: space-between;
   flex-direction: column;
   z-index: 9;
-}
+} */
 
-.nav-menu[hidden],
+/* .nav-menu[hidden],
 .user-menu[hidden] {
   display: none;
-}
+} */
 
-.nav-menu ul, .user-menu ul {
+/* .nav-menu ul, .user-menu ul {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-}
+} */
 
-.nav-menu li, .user-menu li {
+/* .nav-menu li, .user-menu li {
     list-style-type: none;
-}
+} */
 
-.nav-menu li a, .user-menu li a {
+/* .nav-menu li a, .user-menu li a {
     display: inline-block;
     width: 100%;
     padding: 0.75rem 0.5rem;
@@ -160,9 +171,9 @@ body {
 
 .nav-menu li:visited, .user-menu li:visited {
     color: #800080;
-}
+} */
 
-.user-menu {
+/* .user-menu {
     position: fixed;
     top: 65px;
     right: 0;
@@ -175,31 +186,31 @@ body {
     justify-content: space-between;
     flex-direction: column;
     z-index: 9;
-}
+} */
 
 #sign-out {
     cursor: pointer;
 }
 
 /* User Icon */
-.top-nav .user-icon {
+/* .top-nav .user-icon {
     height: 50px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    /* iOS Safari tap highlight fix */
+    justify-content: center; 
+    iOS Safari tap highlight fix 
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
     touch-action: manipulation;
     min-width: 44px;
     min-height: 44px;
-}
+} */
 
-.user-icon {
+/* .user-icon {
     position: relative;
-}
+} */
 
-.top-nav .nav-toggle svg,
+/* .top-nav .nav-toggle svg,
 .top-nav .user-icon svg {
     fill: #fff;
     display: inline-block;
@@ -216,7 +227,7 @@ body {
     width: 35px;
     height: 35px;
     cursor: pointer;
-}
+} */
 
 .buttons {
     width:100%;
@@ -261,7 +272,7 @@ body {
 
 /* Style Rules for Buttons */
 /* Clear / Cancel Buttonsn (Secondary) */
-.btn-secondary {
+/* .btn-secondary {
     background: #0080AA;
     border: none;
     color: #FFF;
@@ -272,10 +283,10 @@ body {
     padding: 10px;
     border-radius: 10px;
     margin-top: 10px;
-}
+} */
 
 /* Sign In / Create Account / Send Buttons (Primary) */
-.btn-primary {
+/* .btn-primary {
     background: #0080AA;
     border: none;
     width: 200px;
@@ -288,7 +299,7 @@ body {
     border-radius: 10px;
     margin-top: 10px;
     margin-bottom: 10px;
-}
+} */
 
 /* Style Rules for Sign Out Message */
 .welcome-message-container {
@@ -414,30 +425,30 @@ input {
 }
 
 /* Style Rules for Footer */
-footer {
+/* footer {
     background: #0080AA;
-    width: 100vw;
+    width: 100vw; */
     /* For mobile viewport width issues */
-    min-width: 100dvw;
-}
+    /* min-width: 100dvw;
+} */
 
-footer p {
+/* footer p {
     color: #fff;
     text-align: center;
     padding: 1rem;
-}
+} */
 
 /* Media Queries for Responsive Design */
 /* Tablet Viewport */
-@media (min-width: 768px) and (max-width: 1023px) {
+/* @media (min-width: 768px) and (max-width: 1023px) {
     .top-nav .pcc-logo {
         flex: 0;
     }
-}
+} */
 
 /* Desktop Viewport */
-@media (min-width: 1024px) {
+/* @media (min-width: 1024px) {
     .top-nav .pcc-logo {
         flex: 0;
     }
-}
+} */
