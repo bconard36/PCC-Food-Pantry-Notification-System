@@ -345,35 +345,35 @@ app.post("/confirmation", (req, res) => {
 
 // // API Routes - Jackson (paths from Jackson's file - modify as needed )
 // // Authentication API 
-app.post("/api/register", (req, res) => { 
-    userController.register(req, res);
-});
+// app.post("/api/register", (req, res) => { 
+//     userController.register(req, res);
+// });
 
-app.post("/api/login", (req, res) => {
-    userController.login(req, res);
-});
+// app.post("/api/login", (req, res) => {
+//     userController.login(req, res);
+// });
 
 // // Notifications API
-app.get("/api/notifications", (req, res) => {
-    notificationController.getNotifications(req, res);
-});
+// app.get("/api/notifications", (req, res) => {
+//     notificationController.getNotifications(req, res);
+// });
 
-app.post("/api/notifications", (req, res) => {
-    notificationController.resendNotification(req, res);
-});
+// app.post("/api/notifications", (req, res) => {
+//     notificationController.resendNotification(req, res);
+// });
 
 // // Templates API
-app.get("/api/templates", (req, res) => {
-    notificationController.getTemplates(req, res);
-});
+// app.get("/api/templates", (req, res) => {
+//     notificationController.getTemplates(req, res);
+// });
 
-app.post('/api/templates', (req, res) => {
-    notificationController.saveTemplate(req, res);
-});
+// app.post('/api/templates', (req, res) => {
+//     notificationController.saveTemplate(req, res);
+// });
 
-app.delete('/api/templates/:id', (req, res) => {
-    notificationController.deleteTemplate(req, res)
-});
+// app.delete('/api/templates/:id', (req, res) => {
+//     notificationController.deleteTemplate(req, res)
+// });
 
 // Start Server - Change to .env variable
 app.listen(3000, () => {
