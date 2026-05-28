@@ -29,7 +29,9 @@ module.exports = class NotificationManager {
      * @param {object} res Express response
      */
     showForm(req, res) {
-        res.render('send-notification');
+        res.render('send-notification', {
+            user: req.session.user // Added by Billy (5/28/26) to display admin nav on send-notif page
+        });
     }
 
     /**
