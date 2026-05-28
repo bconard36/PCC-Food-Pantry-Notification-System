@@ -176,6 +176,11 @@ body {
     flex-direction: column;
     z-index: 9;
 }
+
+#sign-out {
+    cursor: pointer;
+}
+
 /* User Icon */
 .top-nav .user-icon {
     height: 50px;
@@ -283,6 +288,23 @@ body {
     border-radius: 10px;
     margin-top: 10px;
     margin-bottom: 10px;
+}
+
+/* Style Rules for Sign Out Message */
+.welcome-message-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+#user-welcome {
+    font-size: 1.5rem;
+    margin: 20px auto;
+    font-style: italic;
+    color: #0080AA;
 }
 
 /* Syle Rules for Send Notification Body */
