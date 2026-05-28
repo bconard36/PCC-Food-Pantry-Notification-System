@@ -23,11 +23,13 @@ const role = sessionStorage.getItem("Role");
  * For Admin users, additional admin-specific functionality is handled here 
  */
 const displayUserData = (user) => {
-    if (userWelcome && user) {
-        userWelcome.textContent = `Welcome, ${user}!`;
-        userWelcome.style.color = "#0080AA";
-        userWelcome.style.fontWeight = "400";
-        userWelcome.removeAttribute("hidden");
+    if (window.location.pathname.includes("dashboard")) {
+        if (userWelcome && user) {
+            userWelcome.textContent = `Welcome, ${user}!`;
+            userWelcome.style.color = "#0080AA";
+            userWelcome.style.fontWeight = "400";
+            userWelcome.removeAttribute("hidden");
+        }
     }
 }
 
@@ -61,7 +63,8 @@ const logOut = () => {
     }
     
     if (userWelcome) {
-        userWelcome.textContent = "Signing you out..."; // Change display message
+        userWelcome.textContent = "Signing you out...";
+        userWelcome.removeAttribute("hidden"); // Change display message
     }
     
     setTimeout(() => {
