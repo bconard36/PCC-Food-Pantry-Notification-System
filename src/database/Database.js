@@ -15,6 +15,7 @@ const sql = require('mssql');
 const path = require("path");
 require('dotenv').config({ path: path.join(__dirname, "..", ".env")});
 
+
 /**
  * Manages the connection to the SQL Database, writes each notification to the database, and takes the emails from the database for sending.
  */

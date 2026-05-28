@@ -25,11 +25,12 @@ const Database = require("../database/Database.js");
 const User = require("./User.js");
 
 // // Controllers - Nelson and Jackson 
-const NotificationManager = require("./NotificationManager.js"); // Path from Jackson's file - modify as needed
-// const UserController = require("./UserController.js"); // Path from Jackson's file - modify as needed 
+const NotificationController = require("./NotificationController.js"); // Path from Jackson's file - modify as needed
+const UserController = require("./UserController.js"); // Path from Jackson's file - modify as needed
+const NotificationManager = require("./NotificationManager.js");
 
 // // Mailer - Nelson 
-// const SendEmail = require("./Mailer.js"); // Path from Nelson's file - handled in NotificationManager.js 
+const SendEmail = require("./Mailer.js"); // Path from Nelson's file - handled in NotificationManager.js 
 dotenv.config();
 
 // Global Constants for Validation
@@ -60,14 +61,15 @@ db.connect()
     })
 
 // // Create Notification Service 
-// const sendEmail = new SendEmail();
+const sendEmail = new SendEmail();
 
 // // Create Controllers 
-const notificationController = new NotificationManager(db);
-// const userController = new UserController(db);
+const notificationController = new NotificationController(db);
+const userController = new UserController(db);
+const notificationManager = new NotificationManager(db)
 
 // // Enable CORS for all routes - Jackson
-// app.use(cors());
+app.use(cors());
 
 // Built-in Express Parsing - Nelson
 app.use(express.json());
@@ -93,7 +95,9 @@ app.use(express.static(path.join(__dirname, "..", "..", "frontEnd", "public")));
 // Page Routes - Billy
 // Home Route
 app.get("/", (req, res) => {
-    res.render("index");
+    res.render("index", {
+        user: req.session.user
+    });
 });
 
 // Create Account Page
@@ -103,7 +107,9 @@ app.get("/create-account", (req, res) => {
 
 // Dashboard Page 
 app.get("/dashboard", (req, res) => {
-    res.render("dashboard");
+    res.render("dashboard", {
+        user: req.session.user
+    });
 });
 
 // Require Login for Notification Routes 
@@ -115,7 +121,7 @@ const requireLogin = (req, res, next) => {
 }
 // Notification Form Page - Nelson
 app.get("/send-notification", requireLogin, (req, res) => {
-    notificationController.showForm(req, res);
+    notificationManager.showForm(req, res);
 });
 
 // Login and Account Creation Routes - Billy
@@ -155,7 +161,7 @@ app.post("/accountLogin", async (req, res) => {
             }
         }
 
-        const passwordCheck = async (password, hashedPassword, UserID, name, role) => {
+        const passwordCheck = async (req, password, hashedPassword, UserID, name, role) => {
             const passwordMatch = await bcrypt.compare(password, hashedPassword);
 
             if (!passwordMatch) {
@@ -204,7 +210,7 @@ app.post("/accountLogin", async (req, res) => {
 
             // Compare password hashes 
             // Password check performed in method 
-            await passwordCheck(password, hashedPassword, userConfirm.UserID, userConfirm.FirstName, userConfirm.Role);
+            await passwordCheck(req, password, hashedPassword, userConfirm.UserID, userConfirm.FirstName, userConfirm.Role);
 
         // If user input is an email address
         } else if (isEmail) {
@@ -221,7 +227,7 @@ app.post("/accountLogin", async (req, res) => {
             };
 
             const hashedPassword = emailConfirm.PasswordHash;
-            await passwordCheck(password, hashedPassword, emailConfirm.UserID, emailConfirm.FirstName, emailConfirm.Role);
+            await passwordCheck(req, password, hashedPassword, emailConfirm.UserID, emailConfirm.FirstName, emailConfirm.Role);
         } else {
             res.sendStatus(401);
         }
@@ -334,7 +340,7 @@ app.post("/create-account", async (req, res) => {
 // Notification Routes - Nelson
 // Submit Notification 
 app.post("/confirmation", (req, res) => {
-    notificationController.submitNotification(req, res);
+    notificationManager.submitNotification(req, res);
 });
 
 // // API Routes - Jackson (paths from Jackson's file - modify as needed )

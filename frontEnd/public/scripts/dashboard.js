@@ -16,6 +16,12 @@ const dashStudentNav = document.getElementById("student-nav");
 const dashAdminMenu = document.getElementById("admin-nav");
 const role = sessionStorage.getItem("Role");
 
+// Check for no user in sessionStorage first and redirect to login page if not found
+if (user === null) {
+    alert("Access Denied");
+    window.location.href = "index.html";
+}
+
 /**
  * Displays and formats user's first name on the dashboard after successful login
  * This function is called after the user is verified to be logged in 
@@ -23,13 +29,11 @@ const role = sessionStorage.getItem("Role");
  * For Admin users, additional admin-specific functionality is handled here 
  */
 const displayUserData = (user) => {
-    if (window.location.pathname.includes("dashboard")) {
-        if (userWelcome && user) {
-            userWelcome.textContent = `Welcome, ${user}!`;
-            userWelcome.style.color = "#0080AA";
-            userWelcome.style.fontWeight = "400";
-            userWelcome.removeAttribute("hidden");
-        }
+    if (userWelcome && user) {
+        userWelcome.textContent = `Welcome, ${user}!`;
+        userWelcome.style.color = "#0080AA";
+        userWelcome.style.fontWeight = "400";
+        userWelcome.removeAttribute("hidden");
     }
 }
 
@@ -39,34 +43,13 @@ const displayUserData = (user) => {
 const logOut = () => {
     const dashboardTitle = document.querySelector(".dashboard-title");
     const notifWindow = document.querySelector(".notifications-container");
-
     sessionStorage.clear(); // Clear session storage
-
-    if (dashboardTitle) {
-        dashboardTitle.setAttribute("hidden", "true"); // Hide dashboard content on signout
-    }
-
-    if (notifWindow) {
-        notifWindow.setAttribute("hidden", "true"); // Hide dashboard content on signout
-    }
-
-    if (userNav) {
-        userNav.setAttribute("hidden", "true");
-    }
-    
-    if (dashStudentNav) {
-        dashStudentNav.setAttribute("hidden", "true");
-    }
-
-    if (dashAdminMenu) {
+    dashboardTitle.setAttribute("hidden", "true"); // Hide dashboard content on signout 
+    notifWindow.setAttribute("hidden", "true"); // Hide dashboard content on signout
+    userNav.setAttribute("hidden", "true");
+    dashStudentNav.setAttribute("hidden", "true");
     dashAdminMenu.setAttribute("hidden", "true");
-    }
-    
-    if (userWelcome) {
-        userWelcome.textContent = "Signing you out...";
-        userWelcome.removeAttribute("hidden"); // Change display message
-    }
-    
+    userWelcome.textContent = "Signing you out..."; // Change display message
     setTimeout(() => {
         window.location.href = "/";
     }, 1000); // Redirect after 1 second

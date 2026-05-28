@@ -1,5 +1,5 @@
 {
-  "name": "billy-c-account-creation-login",
+  "name": "pcc-pantry-notification-system",
   "version": "1.0.0",
   "description": "This is a collection of folders and files for Story 1 of our Food Pantry Notification System project, which entails account creation and login. Template.html and base.css files provide a boilerplate design for the other pages within the application.",
   "homepage": "https://github.com/PCC-CIS-234A/CIS234A_First_Degree#readme",
@@ -15,8 +15,10 @@
   "type": "commonjs",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node src/logic/server.js",
+    "dev": "nodemon src/logic/server.js",
+    "debug": "node --inspect src/logic/server.js",
+    "test": "jest"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -29,5 +31,8 @@
     "mssql": "^12.5.0",
     "nodemailer": "^8.0.8",
     "sanitize-html": "^2.17.4"
+  },
+  "devDependencies": {
+    "jest": "^30.4.2"
   }
 }

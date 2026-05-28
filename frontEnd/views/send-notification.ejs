@@ -13,13 +13,12 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>PCC Send Notification</title> <!-- Change title with new page title-->
-        <link rel="stylesheet" href="css/notification.css">
+        <link rel="stylesheet" href="/css/notification.css">
         <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
         <!-- <script></script> --> 
         <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
         <script src="/scripts/quill.js"></script>
         <script src="/scripts/toggle.js" defer></script>
-        <script src="/scripts/dashboard.js" defer></script>
     </head>
 
     <body>
@@ -71,29 +70,34 @@
                 </div>
             </div>
 
-             <!-- Navigation and Menu Links (hidden by default) -->
+            <!-- Navigation and Menu Links (hidden by default) -->
             <!-- Update links with each new page created from this template --> 
-            <!-- Student Navigation -->
-            <nav class="nav-menu" id="student-nav" hidden>
-                <ul>
-                    <li><a href="">My Notifications</a></li>
-                    <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
-                    <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> <!-- Double check this link -->
-                </ul>
-            </nav>
-
             <!-- Admin Navigation -->
+            <% if (user && user.role === "Admin") { %>
             <nav class="nav-menu" id="admin-nav" hidden>
                 <ul>
-                    <li><a href="">My Notifications</a></li>
+                    <li><a href="/dashboard">My Notifications</a></li>
                     <li><a href="/send-notification">Create New Notification</a></li> <!-- Link to Send Notification page-->
-                    <li><a href="">Notification Log</a></li> <!-- Link to notification log page -->
+                    <li><a href="/notifications-review.html">Notification Log</a></li> <!-- Link to notification log page -->
                     <li><a href="">Manage Notifications</a></li> <!-- Link to specific area of notification log page -->
                     <li><a href="">Manage User Access</a></li> <!-- Link to user access management (e.g., User Roles, Permissions) -->
                     <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
                     <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> 
                 </ul>
             </nav>
+
+            <% } else { %>
+
+            <!-- Student Navigation -->
+            <nav class="nav-menu" id="student-nav" hidden>
+                <ul>
+                    <li><a href="/dashboard">My Notifications</a></li>
+                    <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
+                    <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> <!-- Double check this link -->
+                </ul>
+            </nav>
+
+            <% } %>
 
             <!-- User Button Menu -->
             <div class="user-menu" id="user-menu" hidden>
@@ -107,11 +111,8 @@
 
         <main>
             <h1 class="send-title" id="send-title">Send Notification</h1>
-             <div class="welcome-message-container"> <!-- Sign Out Message - uses same IDs as dashboard.ejs -->
-                <div id="user-welcome" hidden></div>
-            </div>
             <div class="container">
-            <form action="/confirmation" method="POST" id="notifForm">
+            <form action="confirmation" method="POST" id="notifForm">
                 <!--Dropdown for Template select-->
                 <!--
                 <div class="form-group">

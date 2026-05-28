@@ -19,7 +19,7 @@
         <link rel="stylesheet" href="/css/dashboard.css">
         <script src="/scripts/toggle.js" defer></script> 
         <script src="/scripts/clickHandler.js" defer></script>
-        <script src="/scripts/validation.js" defer></script>
+        <script src="/scripts/accountValidation.js" defer></script>
         <script src="/scripts/dashboard.js" defer></script>
     </head>
 
@@ -73,27 +73,33 @@
 
             <!-- Navigation and Menu Links (hidden by default) -->
             <!-- Update links with each new page created from this template --> 
-            <!-- Student Navigation -->
-            <nav class="nav-menu" id="student-nav" hidden>
-                <ul>
-                    <li><a href="">My Notifications</a></li>
-                    <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
-                    <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> <!-- Double check this link -->
-                </ul>
-            </nav>
 
             <!-- Admin Navigation -->
+            <% if (user && user.role === "Admin") { %>
             <nav class="nav-menu" id="admin-nav" hidden>
                 <ul>
-                    <li><a href="">My Notifications</a></li>
+                    <li><a href="/dashboard">My Notifications</a></li>
                     <li><a href="/send-notification">Create New Notification</a></li> <!-- Link to Send Notification page-->
-                    <li><a href="">Notification Log</a></li> <!-- Link to notification log page -->
+                    <li><a href="/notifications-review.html">Notification Log</a></li> <!-- Link to notification log page -->
                     <li><a href="">Manage Notifications</a></li> <!-- Link to specific area of notification log page -->
                     <li><a href="">Manage User Access</a></li> <!-- Link to user access management (e.g., User Roles, Permissions) -->
                     <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
                     <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> 
                 </ul>
             </nav>
+
+            <% } else { %>
+
+            <!-- Student Navigation -->
+            <nav class="nav-menu" id="student-nav" hidden>
+                <ul>
+                    <li><a href="/dashboard">My Notifications</a></li>
+                    <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
+                    <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> <!-- Double check this link -->
+                </ul>
+            </nav>
+
+            <% } %>
 
             <!-- User Button Menu -->
             <div class="user-menu" id="user-menu" hidden>
