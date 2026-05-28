@@ -47,7 +47,7 @@ The background image is fixed across different operating systems to ensure a con
     min-height: 100dvh;
     background-image: url("../images/main-bg.jpg");
     background-size: cover;
-    background-attachment: fixed;  Keeps background in place, doesn't scroll 
+    background-attachment: fixed;
     background-position: center;
     background-repeat: no-repeat;
     opacity: 0.5;
@@ -72,7 +72,7 @@ main {
 }
 
 body {
-    /* font-family: "Open Sans", sans-serif; Look for an adobe/google font? 
+    /* font-family: "Open Sans", sans-serif; 
      font-weight: 300;
     display: flex;
     flex-direction: column;
