@@ -102,8 +102,14 @@ app.get("/create-account", (req, res) => {
 });
 
 // Dashboard Page 
-app.get("/dashboard", (req, res) => {
-    res.render("dashboard");
+app.get("/dashboard", (req, res, user) => {
+    if (!req.session.user) {
+        res.redirect("/");
+    } else {
+        res.render("dashboard", { 
+            user: req.session.user
+        });
+    }
 });
 
 // Require Login for Notification Routes 
