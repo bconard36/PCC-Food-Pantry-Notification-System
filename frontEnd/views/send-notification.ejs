@@ -114,14 +114,24 @@
             <div class="container">
             <form action="confirmation" method="POST" id="notifForm">
                 <!--Dropdown for Template select-->
-                <!--
+
                 <div class="form-group">
-                    <label for="resend">Resend Notification:</label>
-                    <select id="resend" name="resend">
-                        <option value="select">Select Template</option>
+                    <label for="notificationTemplate">Notification Template:</label>
+                    <select id="notificationTemplate" name="notificationTemplate">
+                        <option value="">Select Template</option>
+
+                        <% templates.forEach(template => { %>
+                            <option
+                                value ="<%= template.TemplateID %>"
+                                data-subject="<%= template.Subject %>"
+                                data-body="<%= template.Body %>"
+                            >
+                                <%= template.Name %>
+                            </option>
+                        <% }) %>
                     </select>
                 </div>
-                -->
+
                 <!--Subject Bar-->
                 <div class="form-group">
                     <label for="subject">Subject:</label>
@@ -134,6 +144,14 @@
                         <div id="editor-container"></div>
                     </div>
                     <input type="hidden" name="message" id="hiddenMessage">
+                </div>
+                <div class="form-group" id="listBlock">
+                    <label for="subscriberList">Recipients: </label>
+                    <select id="subscriberList" name="subscriberList" required>
+                        <option value="All">All Users</option>
+                        <option value="Subscriber">Subscribers Only</option>
+                        <option value="Admin">Staff Only</option>
+                    </select>
                 </div>
                 <div class="buttons">
                     <!--Cancel Button-->

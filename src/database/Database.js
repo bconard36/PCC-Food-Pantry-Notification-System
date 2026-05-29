@@ -160,12 +160,22 @@ module.exports = class Database {
      * Reads the Email list from the database.
      * @returns {Promise<string[]>} Returns an array of email addresses
      */
-    async getRecipients() {
-        const result = await this.pool.request().query(`
+    async getRecipients(role = "All") {
+        let query = `
             SELECT Email
             FROM Users
             WHERE Email IS NOT NULL
-        `);
+        `;
+
+        const request = this.pool.request();
+
+        if (role !== "All") {
+            query += " AND Role = @Role";
+            request.input("Role", sql.NVarChar(20), role);
+        }
+
+        const result = await request.query(query);
+        
         return result.recordset.map(user => user.Email);
 
     }

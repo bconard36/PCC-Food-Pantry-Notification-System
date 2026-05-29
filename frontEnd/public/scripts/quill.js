@@ -24,6 +24,7 @@ class NotificationEditor {
       this.subjectInput = document.getElementById("subject");
       this.hiddenMessage = document.getElementById("hiddenMessage");
       this.resetBtn = document.getElementById("resetForm");
+      this.notificationTemplate = document.getElementById("notificationTemplate");
       this.editorContainer = document.getElementById("editor-container");
 
       this.notification = new Notification();
@@ -55,6 +56,24 @@ class NotificationEditor {
       this.form.addEventListener("submit", () => this.handleSumbit());
 
       this.resetBtn.addEventListener("click", () => this.resetForm());
+
+      if (this.notificationTemplate) {
+        this.notificationTemplate.addEventListener(
+          "change",
+          () => this.loadTemplate()
+        );
+      }
+    }
+
+    loadTemplate() {
+      const option =
+        this.notificationTemplate.options[
+          this.notificationTemplate.selectedIndex
+        ];
+      this.subjectInput.value=
+        option.dataset.subject || "";
+      this.quill.root.innerHTML =
+        option.dataset.body || "";
     }
 
     //Submit Button Function

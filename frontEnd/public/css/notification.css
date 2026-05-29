@@ -320,7 +320,7 @@ label {
     color: #0080AA;
 }
 
-#resend {
+#notificationTemplate {
     background-color: #0080AA;
     color: #fff;
     padding: 1%;
@@ -385,6 +385,13 @@ input {
     fill: none;
     stroke: #fff !important;
 }
+
+#listBlock {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    margin-left: 40%;
+}
+
 
 /* Send Confirmation Page Style Rules */
 

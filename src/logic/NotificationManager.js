@@ -28,9 +28,11 @@ module.exports = class NotificationManager {
      * @param {object} req Express request
      * @param {object} res Express response
      */
-    showForm(req, res) {
+    async showForm(req, res) {
+        const templates = await this.database.fetchTemplates();
         res.render('send-notification', {
-            user: req.session.user
+            user: req.session.user,
+            templates
         });
     }
 
@@ -57,7 +59,11 @@ module.exports = class NotificationManager {
                 return res.status(400).send(validation.error);
             }
 
-            const recipients = await this.database.getRecipients();
+            const subscriberList = req.body.subscriberList;
+
+            const recipients = await this.database.getRecipients(subscriberList);
+
+            console.log("Subscriber List:", req.body.subscriberList);
 
             if (!recipients.length) {
                 throw new Error("No subscribers found.");
