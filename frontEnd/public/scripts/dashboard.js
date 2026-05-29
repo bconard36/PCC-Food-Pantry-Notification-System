@@ -95,7 +95,7 @@ const logOut = () => {
     // }
 
     // displayNotifications();
-    const logOutBtn = document.querySelectorAll(".sign-out-link");
+    const logOutBtn = document.querySelector(".sign-out-link");
     if (logOutBtn) {
         logOutBtn.addEventListener("click", () => { logOut(); });
 }
