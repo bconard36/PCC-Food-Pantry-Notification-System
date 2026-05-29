@@ -25,11 +25,11 @@ const Database = require("../database/Database.js");
 const User = require("./User.js");
 
 // // Controllers - Nelson and Jackson 
+const NotificationController = require("./NotificationController.js"); // Path from Jackson's file - modify as needed
 const NotificationManager = require("./NotificationManager.js"); // Path from Jackson's file - modify as needed
-// const UserController = require("./UserController.js"); // Path from Jackson's file - modify as needed 
+const UserController = require("./UserController.js"); // Path from Jackson's file - modify as needed 
 
-// // Mailer - Nelson 
-// const SendEmail = require("./Mailer.js"); // Path from Nelson's file - handled in NotificationManager.js 
+// Mailer - Nelson 
 dotenv.config();
 
 // Global Constants for Validation
@@ -59,15 +59,16 @@ db.connect()
         console.error("Database connection failed:", err);
     })
 
-// // Create Notification Service 
-// const sendEmail = new SendEmail();
+// Create Notification Service - Handled in NotificationManager.js
+// const sendEmail = new SendEmail(); 
 
-// // Create Controllers 
-const notificationController = new NotificationManager(db);
-// const userController = new UserController(db);
+// Create Controllers 
+const notificationManager = new NotificationManager(db);
+const notificationController = new NotificationController(db);
+const userController = new UserController(db);
 
-// // Enable CORS for all routes - Jackson
-// app.use(cors());
+// Enable CORS for all routes - Jackson
+app.use(cors());
 
 // Built-in Express Parsing - Nelson
 app.use(express.json());
@@ -121,7 +122,7 @@ const requireLogin = (req, res, next) => {
 }
 // Notification Form Page - Nelson
 app.get("/send-notification", requireLogin, (req, res) => {
-    notificationController.showForm(req, res);
+    notificationManager.showForm(req, res);
 });
 
 // Login and Account Creation Routes - Billy
@@ -340,40 +341,40 @@ app.post("/create-account", async (req, res) => {
 // Notification Routes - Nelson
 // Submit Notification 
 app.post("/confirmation", (req, res) => {
-    notificationController.submitNotification(req, res);
+    notificationManager.submitNotification(req, res);
 });
 
-// // API Routes - Jackson (paths from Jackson's file - modify as needed )
-// // Authentication API 
-// app.post("/api/register", (req, res) => { 
-//     userController.register(req, res);
-// });
+// API Routes - Jackson (paths from Jackson's file - modify as needed )
+// Authentication API 
+app.post("/api/register", (req, res) => { 
+    userController.register(req, res);
+});
 
-// app.post("/api/login", (req, res) => {
-//     userController.login(req, res);
-// });
+app.post("/api/login", (req, res) => {
+    userController.login(req, res);
+});
 
-// // Notifications API
-// app.get("/api/notifications", (req, res) => {
-//     notificationController.getNotifications(req, res);
-// });
+// Notifications API
+app.get("/api/notifications", (req, res) => {
+    notificationController.getNotifications(req, res);
+});
 
-// app.post("/api/notifications", (req, res) => {
-//     notificationController.resendNotification(req, res);
-// });
+app.post("/api/notifications", (req, res) => {
+    notificationController.resendNotification(req, res);
+});
 
-// // Templates API
-// app.get("/api/templates", (req, res) => {
-//     notificationController.getTemplates(req, res);
-// });
+// Templates API
+app.get("/api/templates", (req, res) => {
+    notificationController.getTemplates(req, res);
+});
 
-// app.post('/api/templates', (req, res) => {
-//     notificationController.saveTemplate(req, res);
-// });
+app.post('/api/templates', (req, res) => {
+    notificationController.saveTemplate(req, res);
+});
 
-// app.delete('/api/templates/:id', (req, res) => {
-//     notificationController.deleteTemplate(req, res)
-// });
+app.delete('/api/templates/:id', (req, res) => {
+    notificationController.deleteTemplate(req, res)
+});
 
 // Start Server - Change to .env variable
 app.listen(3000, () => {
