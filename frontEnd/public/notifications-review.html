@@ -7,6 +7,7 @@
     
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/review.css">
+    <script src="scripts/toggle.js" defer></script>
     
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
 </head>
@@ -57,11 +58,24 @@
                     <li><a href="./author-templates.html" rel="noopener noreferrer">Template Editor</a></li>
                 </ul>
         </nav>
-        <div class="user-menu" hidden>
+
+        <!-- Admin Navigation -->
+        <nav class="nav-menu" id="admin-nav" hidden>
+            <ul>
+                <li><a href="">My Notifications</a></li>
+                <li><a href="">Create New Notification</a></li> <!-- Link to Send Notification page-->
+                <li><a href="">Notification Log</a></li> <!-- Link to notification log page -->
+                <li><a href="">Manage Notifications</a></li> <!-- Link to specific area of notification log page -->
+                <li><a href="">Manage User Access</a></li> <!-- Link to user access management (e.g., User Roles, Permissions) -->
+                <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
+                <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> <!-- Double check this link -->
+            </ul>
+        </nav>
+        <div class="user-menu" id="user-menu" hidden>
             <ul>
                 <li><a href="">Account Settings</a></li>
                 <li><a href="">Preferences</a></li>
-                <li><a href="">Sign Out</a></li>
+                <li><a class="sign-out-link">Sign Out</a></li>
             </ul>
         </div>
     </header>
@@ -283,7 +297,7 @@
     <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
     <script src="scripts/tableLoader.js"></script>
     <script src="scripts/editModal.js"></script>
-    <script src="scripts/toggle.js"></script>
     <script src="scripts/imageEditor.js"></script>
+    <script src="scripts/dashboard.js"></script>
 </body>
 </html>
