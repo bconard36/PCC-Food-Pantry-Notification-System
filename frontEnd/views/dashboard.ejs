@@ -21,7 +21,7 @@
         <script src="/scripts/clickHandler.js" defer></script>
         <script src="/scripts/validation.js" defer></script>
         <script>
-            window.currentUser = <%- JSON.stringify(user || null) %>;
+            window.currentUser = <%- JSON.stringify(locals.user || null) %>;
         </script>
         <script src="/scripts/dashboard.js" defer></script>
         
@@ -77,14 +77,13 @@
 
             <!-- Navigation and Menu Links (hidden by default) -->
             <!-- Update links with each new page created from this template --> 
-             <% if (user && user.role === "Admin") { %>
+             <% if (locals.user && (locals.user.role === "Admin" || locals.user.role === "admin")) { %>
             <nav class="nav-menu" id="admin-nav" hidden>
                 <ul>
                     <li><a href="/dashboard">My Notifications</a></li>
-                    <li><a href="/send-notification">Create New Notification</a></li> <!-- Link to Send Notification page-->
-                    <li><a href="/notifications-review.html">Notification Log</a></li> <!-- Link to notification log page -->
-                    <li><a href="">Manage Notifications</a></li> <!-- Link to specific area of notification log page -->
-                    <li><a href="">Manage User Access</a></li> <!-- Link to user access management (e.g., User Roles, Permissions) -->
+                    <li><a href="/send-notification">Create New Notification</a></li>
+                    <li><a href="/notifications-review">Notification Log</a></li>
+                    <li><a href="/create-templates">Author Templates</a></li>
                     <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
                     <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> 
                 </ul>
