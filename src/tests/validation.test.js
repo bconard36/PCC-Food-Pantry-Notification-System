@@ -1,4 +1,4 @@
-import { validateNotification } from "../utilities/validation";
+const { validateNotification } = require("../utilities/validation");
 
 describe('validateNotification', () => {
 
