@@ -87,6 +87,9 @@ allowing users to include their phone numbers for a more efficient method of com
 # Tools Used 
 - VS Code 
 - GitHub
+- Quill.js - secure form validation and editing
+
+This repository is actively maintained and continuously updated as new projects and coursework are completed.
 - Express (for the server)
 - Node.js
 - NPM

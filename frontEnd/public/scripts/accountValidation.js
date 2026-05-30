@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /**================================================================================
  * Input Validation Script for PCC Food Pantry Account Creation and Login
  * Author: Billy Conard
@@ -248,7 +247,6 @@ if (accountForm) {
             errorMessage.style.fontWeight = "400";
         } 
     });
-=======
 /**================================================================================
  * Input Validation Script for PCC Food Pantry Account Creation and Login
  * Author: Billy Conard
@@ -497,6 +495,5 @@ if (accountForm) {
             errorMessage.style.color = "#FF0000";
             errorMessage.style.fontWeight = "400";
         } 
-    });
->>>>>>> billy-c-sprint-2-sms
+    })}
 }

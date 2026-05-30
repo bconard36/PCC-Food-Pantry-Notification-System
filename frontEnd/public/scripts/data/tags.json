@@ -1,0 +1,9 @@
+[
+    { "value": "[(FullName)]", "label": "Full Name" },
+    { "value": "[(FirstName)]", "label": "First Name" },
+    { "value": "[(Count)]", "label": "Count" },
+    { "value": "[(Date)]", "label": "Date" },
+    { "value": "[(FlyerLink)]", "label": "Flyer Link" },
+    { "value": "[(preferenceListItem)]", "label": "Preference Item" },
+    { "value": "[(feedbackLink)]", "label": "Feedback Link" }
+]
