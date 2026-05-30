@@ -138,13 +138,18 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     });
 
-    // 7. Event Delegation: Opens Standard View Inline
+    // 7. Event Delegation: Opens Standard View Inline by Clicking Row
     document.body.addEventListener("click", function(e) {
-        const viewBtn = e.target.closest(".btn-view-edit");
-        if (viewBtn) {
-            const msg = decodeURIComponent(viewBtn.getAttribute('data-message') || '');
-            const subj = decodeURIComponent(viewBtn.getAttribute('data-subject') || '');
-            let tpl = decodeURIComponent(viewBtn.getAttribute('data-template') || 'None');
+        // Prevent row-click trigger if clicking one of the dropdown warning buttons
+        if (e.target.closest(".btn-review-dup") || e.target.closest(".btn-dismiss-dup")) return;
+
+        // Ensure we clicked inside a table row containing data
+        const row = e.target.closest("tr[data-message]");
+        
+        if (row) {
+            const msg = decodeURIComponent(row.getAttribute('data-message') || '');
+            const subj = decodeURIComponent(row.getAttribute('data-subject') || '');
+            let tpl = decodeURIComponent(row.getAttribute('data-template') || 'None');
             
             quill.clipboard.dangerouslyPasteHTML(msg);
             
@@ -157,6 +162,13 @@ document.addEventListener("DOMContentLoaded", async function () {
             
             compareNav.style.display = "none"; 
             inlineEditorSection.style.display = "flex";
+
+            // Mathematical Auto-Scroll - Explicitly accounts for fixed navbar
+            setTimeout(() => {
+                const yOffset = -110; 
+                const y = inlineEditorSection.getBoundingClientRect().top + window.scrollY + yOffset;
+                window.scrollTo({ top: y, behavior: 'smooth' });
+            }, 100);
         }
     });
 
@@ -170,6 +182,13 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         loadCompareData();
         inlineEditorSection.style.display = 'flex';
+        
+        // Mathematical Auto-Scroll - Explicitly accounts for fixed navbar
+        setTimeout(() => {
+            const yOffset = -110; 
+            const y = inlineEditorSection.getBoundingClientRect().top + window.scrollY + yOffset;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+        }, 100);
     });
 
     function loadCompareData() {
@@ -301,4 +320,4 @@ document.addEventListener("DOMContentLoaded", async function () {
             splitUploadInput.value = "";
         }
     }
-});
+})
