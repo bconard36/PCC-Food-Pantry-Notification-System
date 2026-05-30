@@ -314,10 +314,7 @@ tbody tr[data-message]:hover { background-color: #D6EDF5 !important; }
 #editor { flex-grow: 1; min-height: 250px; overflow-y: auto; }
 .ql-container.ql-snow { border: none !important; font-family: inherit; font-size: 0.95rem; color: #111; }
 .ql-editor { padding: 15px 25px; min-height: 250px; }
-
-/* ALL HTML Headings and Lists forcefully overridden to black so they don't inherit blue from base.css */
-.ql-editor p, .ql-editor li, .ql-editor h1, .ql-editor h2, .ql-editor h3, .ql-editor h4, .ql-editor h5, .ql-editor h6 { color: #000 !important; }
-
+.ql-editor p, .ql-editor li { color: #000 !important; }
 .ql-editor ul { margin-left: 20px; }
 
 .modal-footer { background: #F9FAFB; padding: 15px 20px; display: flex; justify-content: flex-end; gap: 12px; border-top: 1px solid #E5E7EB; }
