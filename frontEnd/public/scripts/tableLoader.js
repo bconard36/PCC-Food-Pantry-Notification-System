@@ -76,6 +76,31 @@ document.addEventListener("DOMContentLoaded", async () => {
             div.innerText = staff;
             staffListDropdown.appendChild(div);
         });
+
+        // Initialize Table Header Sorting
+        const headers = document.querySelectorAll('th.sortable-header');
+        headers.forEach(th => {
+            th.addEventListener('click', () => {
+                const sortKey = th.getAttribute('data-sort');
+                
+                // Toggle direction if clicking same header, otherwise default to desc
+                if (State.sortBy === sortKey) {
+                    State.sortDir = State.sortDir === 'asc' ? 'desc' : 'asc';
+                } else {
+                    State.sortBy = sortKey;
+                    State.sortDir = 'desc'; 
+                }
+                
+                // Sync the old sort direction icon to match state
+                if (State.sortDir === 'asc') {
+                    sortDirIcon.classList.add('asc');
+                } else {
+                    sortDirIcon.classList.remove('asc');
+                }
+                
+                executeSearch();
+            });
+        });
         
         filterIcon.parentElement.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -163,6 +188,21 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
+    // Helper to update column header arrows based on current state
+    function updateSortHeaders() {
+        document.querySelectorAll('th.sortable-header').forEach(th => {
+            const iconSpan = th.querySelector('.sort-icon');
+            if (iconSpan) {
+                if (th.getAttribute('data-sort') === State.sortBy) {
+                    // Removed &nbsp; and rely on fixed-width CSS span to prevent layout shifts
+                    iconSpan.innerHTML = State.sortDir === 'asc' ? '▲' : '▼';
+                } else {
+                    iconSpan.innerHTML = ''; 
+                }
+            }
+        });
+    }
+
     function executeSearch() {
         let filtered = [...State.logs];
         if (State.startDate) {
@@ -189,6 +229,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             } else if (State.sortBy === 'staff') {
                 valA = a.staff.replace(/<br\s*\/?>/gi, ' ').toLowerCase();
                 valB = b.staff.replace(/<br\s*\/?>/gi, ' ').toLowerCase();
+            } else if (State.sortBy === 'subject') {
+                valA = a.subject.replace(/<br\s*\/?>/gi, ' ').toLowerCase();
+                valB = b.subject.replace(/<br\s*\/?>/gi, ' ').toLowerCase();
             }
             if (valA < valB) return State.sortDir === 'asc' ? -1 : 1;
             if (valA > valB) return State.sortDir === 'asc' ? 1 : -1;
@@ -197,6 +240,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         
         State.filteredLogs = filtered;
         State.currentPage = 1; 
+        updateSortHeaders();
         renderTableRows();
     }
     
@@ -210,18 +254,35 @@ document.addEventListener("DOMContentLoaded", async () => {
         const pageData = State.filteredLogs.slice(startIndex, startIndex + State.itemsPerPage);
 
         if (State.filteredLogs.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="5" style="padding: 20px; color: #666; height: 312px; text-align: center; vertical-align: middle;">No logs found matching selected filters.</td></tr>`;
+            // Updated exact empty table height to reflect smaller rows (6 items * 46px = 276px)
+            tbody.innerHTML = `<tr><td colspan="5" style="padding: 20px; color: #666; height: 276px; text-align: center; vertical-align: middle;">No logs found matching selected filters.</td></tr>`;
         } else {
             pageData.forEach(row => {
                 const tr = document.createElement("tr");
+                
+                // Create clean text snippet from rich text message
+                const tempDiv = document.createElement("div");
+                tempDiv.innerHTML = row.message || "";
+                let snippet = tempDiv.textContent || tempDiv.innerText || "";
+                snippet = snippet.replace(/\s+/g, ' ').trim(); 
+                if (snippet.length > 50) snippet = snippet.substring(0, 50) + "...";
+                if (!snippet) snippet = "No content...";
+
+                // Safely format data values to store on the row element for the editor to pick up
                 const safeMessage = encodeURIComponent(row.message || "<p>Message not found.</p>");
                 const safeSubject = encodeURIComponent(row.subject || "");
                 const safeTemplate = encodeURIComponent(row.template || "None");
                 
+                tr.setAttribute("data-message", safeMessage);
+                tr.setAttribute("data-subject", safeSubject);
+                tr.setAttribute("data-template", safeTemplate);
+                
                 tr.innerHTML = `
-                    <td>${row.datetime}</td><td>${row.subject}</td>
-                    <td>${row.staff}</td><td>${row.sentTo}</td>
-                    <td><button class="btn-view-edit" data-message="${safeMessage}" data-subject="${safeSubject}" data-template="${safeTemplate}">View /<br>Edit</button></td>
+                    <td>${row.datetime}</td>
+                    <td>${row.subject}</td>
+                    <td>${row.staff}</td>
+                    <td>${row.sentTo}</td>
+                    <td class="snippet-cell">"${snippet}"</td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -542,4 +603,4 @@ document.addEventListener("DOMContentLoaded", async () => {
             window.dupListenerAdded = true;
         }
     }
-});
+})
