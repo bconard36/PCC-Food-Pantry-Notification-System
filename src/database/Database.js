@@ -13,7 +13,8 @@
 
 const sql = require('mssql');
 const path = require("path");
-require('dotenv').config({ path: path.join(__dirname, "..", ".env")});
+// FIXED: Path to target the .env file in the root folder, not in /src
+require('dotenv').config({ path: path.join(__dirname, "..", "..", ".env")});
 
 
 /**
