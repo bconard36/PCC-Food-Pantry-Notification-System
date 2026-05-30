@@ -4,24 +4,40 @@ Send Notification CSS File for PCC Food Pantry Project - CIS234A
 Authors: Billy Conard & Nelson Jeffers
 Date: 04/24/26
 Description: This CSS file builds off of the base styles for the PCC Food Pantry web application, 
-including a CSS reset, general styles, and specific styles for navigation, buttons, and footer.
-It also includes the CSS functions for the Send Notification page. 
+and includes the CSS functions for the Send Notification page. 
 The design is mobile-first and includes responsive adjustments for tablet and desktop viewports. 
 The background image is fixed across different operating systems to ensure a consistent user experience.
 
 ====================================================================================================== */
 
-/* CSS Reset */
+/* CSS Reset
 *, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+} */
+
+/* Main CSS */
+:root {
+    --color-primary: #0080AA;
+    --color-white: #fff;
+    --color-bg: #F2F2F3;
+    --color-text: #111;
+
+    --radius: 10px;
+
+    --space-xs: .5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+
+    --max-width: 1000px;
 }
 
 /* General Style Rules */
 /* Mobile First Design */
 /* Fixed Background across different OS's */
-.bg-fixed {
+/* .bg-fixed {
     position: fixed;
     top: 0; 
     left: 0;
@@ -30,37 +46,42 @@ The background image is fixed across different operating systems to ensure a con
     min-height: 100dvh;
     background-image: url("../images/main-bg.jpg");
     background-size: cover;
-    background-attachment: fixed;  /* Keeps background in place, doesn't scroll */
+    background-attachment: fixed;
     background-position: center;
     background-repeat: no-repeat;
     opacity: 0.5;
     z-index: -1;
-}
+} */
 
-/* General Page Rules */
+/* General Page Rules
 html, body {
     min-height: 100vh;
-    min-height: 100dvh; /* For mobile viewport height issues, specifically iOS */
+    min-height: 100dvh; For mobile viewport height issues, specifically iOS 
+} */
+
+main {
+    position: relative;
+    min-height: calc(100vh - 110px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 1rem 2rem;  /* Increased top padding to clear fixed nav */
+    flex: 1;
 }
 
 body {
-    font-family: "Open Sans", sans-serif; 
-    font-weight: 300;
+    /* font-family: "Open Sans", sans-serif; 
+     font-weight: 300;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: space-between; */
+    background-color: #F2F2F3;
 }
-
-/* Header Formatting */
-/*
-h1, h2, h3, h4, p {
-    color: #0080AA;
-}
-*/
 
 /* Style Rules for Navigation */
 /* Top Nav Container */
-.top-nav {
+/* .top-nav {
     position: fixed;
     top: 0;
     left: 0;
@@ -70,12 +91,12 @@ h1, h2, h3, h4, p {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: clamp(0.75rem, 2vw, 1rem); /* Use clamp for responsive spacing */
+    gap: clamp(0.75rem, 2vw, 1rem);
     padding: clamp(0.75rem, 1.5vw, 1.25rem) 1rem;
     background: #0080AA;
-}
+} */
 
-.top-nav .nav-container {
+/* .top-nav .nav-container {
     display: flex;
     align-items: center;
 }
@@ -89,15 +110,15 @@ h1, h2, h3, h4, p {
     display: flex;
     align-items: center;
     justify-content: center;
-}
+} */
 
 /* Hamburger Icon */
-.top-nav .nav-toggle {
+/* .top-nav .nav-toggle {
     background: none;
     border: none;
-    padding: 10px;
-    /* iOS Safari tap highlight fix */
-    -webkit-tap-highlight-color: transparent;
+    padding: 10px; 
+     iOS Safari tap highlight fix 
+     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
     touch-action: manipulation;
     min-width: 44px;
@@ -105,10 +126,10 @@ h1, h2, h3, h4, p {
     display: flex;
     align-items: center;
     justify-content: center;
-}
+} */
 
 /* Style Rules for Navigation and User Menus */
-.nav-menu {
+/* .nav-menu {
   position: fixed;
   top: 65px;
   left: 0;
@@ -121,11 +142,37 @@ h1, h2, h3, h4, p {
   justify-content: space-between;
   flex-direction: column;
   z-index: 9;
-  box-shadow: 2px 4px 12px rgba(0,0,0,0.15); /* Clean drop shadow */
-  overflow: hidden; /* Clips the hover background color on link elements */
+} */
+
+/* .nav-menu[hidden],
+.user-menu[hidden] {
+  display: none;
+} */
+
+/* .nav-menu ul, .user-menu ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+} */
+
+/* .nav-menu li, .user-menu li {
+    list-style-type: none;
+} */
+
+/* .nav-menu li a, .user-menu li a {
+    display: inline-block;
+    width: 100%;
+    padding: 0.75rem 0.5rem;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
-.user-menu {
+.nav-menu li:visited, .user-menu li:visited {
+    color: #800080;
+} */
+
+/* .user-menu {
     position: fixed;
     top: 65px;
     right: 0;
@@ -138,65 +185,31 @@ h1, h2, h3, h4, p {
     justify-content: space-between;
     flex-direction: column;
     z-index: 9;
-    box-shadow: -2px 4px 12px rgba(0,0,0,0.15);
-    overflow: hidden; /* Clips the hover background color on link elements */
-}
+} */
 
-.nav-menu[hidden],
-.user-menu[hidden] {
-  display: none;
-}
-
-.nav-menu ul, .user-menu ul {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-}
-
-.nav-menu li, .user-menu li {
-    list-style-type: none;
-}
-
-.nav-menu li a, .user-menu li a {
-    display: inline-block;
-    width: 100%;
-    padding: 0.75rem 0.5rem;
-    color: #fff;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.nav-menu li:visited, .user-menu li:visited {
-    color: #800080;
-}
-
-.nav-menu li a:visited, .user-menu li a:visited {
-    color: #fff;
-}
-.nav-menu li a:hover, .user-menu li a:hover {
-    background-color: #006B8F; /* Visually distinct hover state */
+#sign-out {
+    cursor: pointer;
 }
 
 /* User Icon */
-.top-nav .user-icon {
+/* .top-nav .user-icon {
     height: 50px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    /* iOS Safari tap highlight fix */
+    justify-content: center; 
+    iOS Safari tap highlight fix 
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
     touch-action: manipulation;
     min-width: 44px;
     min-height: 44px;
-}
+} */
 
-.user-icon {
+/* .user-icon {
     position: relative;
-}
+} */
 
-/* Style Rules for Nav Bar SVGs */
-.top-nav .nav-toggle svg,
+/* .top-nav .nav-toggle svg,
 .top-nav .user-icon svg {
     fill: #fff;
     display: inline-block;
@@ -213,7 +226,7 @@ h1, h2, h3, h4, p {
     width: 35px;
     height: 35px;
     cursor: pointer;
-}
+} */
 
 .buttons {
     width:100%;
@@ -233,8 +246,8 @@ h1, h2, h3, h4, p {
 }
 
 .btn-primary-notif {
-    background: #0080AA;
-    color: #fff;
+    background: var(--color-primary);
+    color: var(--color-white);
     border: none;
     text-decoration: none;
     cursor: pointer;
@@ -258,7 +271,7 @@ h1, h2, h3, h4, p {
 
 /* Style Rules for Buttons */
 /* Clear / Cancel Buttonsn (Secondary) */
-.btn-secondary {
+/* .btn-secondary {
     background: #0080AA;
     border: none;
     color: #FFF;
@@ -269,10 +282,10 @@ h1, h2, h3, h4, p {
     padding: 10px;
     border-radius: 10px;
     margin-top: 10px;
-}
+} */
 
 /* Sign In / Create Account / Send Buttons (Primary) */
-.btn-primary {
+/* .btn-primary {
     background: #0080AA;
     border: none;
     width: 200px;
@@ -285,6 +298,23 @@ h1, h2, h3, h4, p {
     border-radius: 10px;
     margin-top: 10px;
     margin-bottom: 10px;
+} */
+
+/* Style Rules for Sign Out Message */
+.welcome-message-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+#user-welcome {
+    font-size: 1.5rem;
+    margin: 20px auto;
+    font-style: italic;
+    color: #0080AA;
 }
 
 /* Syle Rules for Send Notification Body */
@@ -391,8 +421,6 @@ input {
     margin-bottom: 1rem;
     margin-left: 40%;
 }
-
-
 /* Send Confirmation Page Style Rules */
 
 .confirmation {
@@ -401,57 +429,30 @@ input {
 }
 
 /* Style Rules for Footer */
-footer {
+/* footer {
     background: #0080AA;
-    width: 100vw;
+    width: 100vw; */
     /* For mobile viewport width issues */
-    min-width: 100dvw;
-}
+    /* min-width: 100dvw;
+} */
 
-footer p {
+/* footer p {
     color: #fff;
     text-align: center;
     padding: 1rem;
-}
+} */
 
 /* Media Queries for Responsive Design */
 /* Tablet Viewport */
-@media (min-width: 768px) and (max-width: 1023px) {
+/* @media (min-width: 768px) and (max-width: 1023px) {
     .top-nav .pcc-logo {
         flex: 0;
     }
-}
+} */
 
 /* Desktop Viewport */
-@media (min-width: 1024px) {
-    /* Adjust spacing of icons in nav bar */
+/* @media (min-width: 1024px) {
     .top-nav .pcc-logo {
         flex: 0;
     }
-
-    .top-nav .pcc-logo svg {
-        height: 65px;
-        width: 65px;
-        max-height: none;
-        padding: 3px;
-    }
-
-    .top-nav .nav-toggle svg,
-    .top-nav .user-icon svg {
-        width: 45px;
-        height: 45px;
-    }
-
-    .top-nav .nav-toggle {
-        margin-left: 10px;
-    }
-
-    .top-nav .user-icon {
-        margin-right: 10px;
-    }
-
-    /* Style Rules for Header Sizing */
-    .top-nav {
-        padding: 0.675rem;
-    }
-}
+} */

@@ -26,11 +26,10 @@ const User = require("./User.js");
 
 // // Controllers - Nelson and Jackson 
 const NotificationController = require("./NotificationController.js"); // Path from Jackson's file - modify as needed
-const UserController = require("./UserController.js"); // Path from Jackson's file - modify as needed
-const NotificationManager = require("./NotificationManager.js");
+const NotificationManager = require("./NotificationManager.js"); // Path from Jackson's file - modify as needed
+const UserController = require("./UserController.js"); // Path from Jackson's file - modify as needed 
 
-// // Mailer - Nelson 
-const SendEmail = require("./Mailer.js"); // Path from Nelson's file - handled in NotificationManager.js 
+// Mailer - Nelson 
 dotenv.config();
 
 // Global Constants for Validation
@@ -60,15 +59,15 @@ db.connect()
         console.error("Database connection failed:", err);
     })
 
-// // Create Notification Service 
-const sendEmail = new SendEmail();
+// Create Notification Service - Handled in NotificationManager.js
+// const sendEmail = new SendEmail(); 
 
-// // Create Controllers 
+// Create Controllers 
+const notificationManager = new NotificationManager(db);
 const notificationController = new NotificationController(db);
 const userController = new UserController(db);
-const notificationManager = new NotificationManager(db)
 
-// // Enable CORS for all routes - Jackson
+// Enable CORS for all routes - Jackson
 app.use(cors());
 
 // Built-in Express Parsing - Nelson
@@ -95,9 +94,7 @@ app.use(express.static(path.join(__dirname, "..", "..", "frontEnd", "public")));
 // Page Routes - Billy
 // Home Route
 app.get("/", (req, res) => {
-    res.render("index", {
-        user: req.session.user
-    });
+    res.render("index");
 });
 
 // Create Account Page
@@ -107,9 +104,13 @@ app.get("/create-account", (req, res) => {
 
 // Dashboard Page 
 app.get("/dashboard", (req, res) => {
-    res.render("dashboard", {
-        user: req.session.user
-    });
+    if (!req.session.user) {
+        res.redirect("/");
+    } else {
+        res.render("dashboard", { 
+            user: req.session.user
+        });
+    }
 });
 
 // Require Login for Notification Routes 
@@ -161,7 +162,7 @@ app.post("/accountLogin", async (req, res) => {
             }
         }
 
-        const passwordCheck = async (req, password, hashedPassword, UserID, name, role) => {
+        const passwordCheck = async (password, hashedPassword, UserID, name, role) => {
             const passwordMatch = await bcrypt.compare(password, hashedPassword);
 
             if (!passwordMatch) {
@@ -210,7 +211,7 @@ app.post("/accountLogin", async (req, res) => {
 
             // Compare password hashes 
             // Password check performed in method 
-            await passwordCheck(req, password, hashedPassword, userConfirm.UserID, userConfirm.FirstName, userConfirm.Role);
+            await passwordCheck(password, hashedPassword, userConfirm.UserID, userConfirm.FirstName, userConfirm.Role);
 
         // If user input is an email address
         } else if (isEmail) {
@@ -227,7 +228,7 @@ app.post("/accountLogin", async (req, res) => {
             };
 
             const hashedPassword = emailConfirm.PasswordHash;
-            await passwordCheck(req, password, hashedPassword, emailConfirm.UserID, emailConfirm.FirstName, emailConfirm.Role);
+            await passwordCheck(password, hashedPassword, emailConfirm.UserID, emailConfirm.FirstName, emailConfirm.Role);
         } else {
             res.sendStatus(401);
         }
@@ -343,8 +344,8 @@ app.post("/confirmation", (req, res) => {
     notificationManager.submitNotification(req, res);
 });
 
-// // API Routes - Jackson (paths from Jackson's file - modify as needed )
-// // Authentication API 
+// API Routes - Jackson (paths from Jackson's file - modify as needed )
+// Authentication API 
 app.post("/api/register", (req, res) => { 
     userController.register(req, res);
 });
@@ -353,7 +354,7 @@ app.post("/api/login", (req, res) => {
     userController.login(req, res);
 });
 
-// // Notifications API
+// Notifications API
 app.get("/api/notifications", (req, res) => {
     notificationController.getNotifications(req, res);
 });
@@ -362,7 +363,7 @@ app.post("/api/notifications", (req, res) => {
     notificationController.resendNotification(req, res);
 });
 
-// // Templates API
+// Templates API
 app.get("/api/templates", (req, res) => {
     notificationController.getTemplates(req, res);
 });

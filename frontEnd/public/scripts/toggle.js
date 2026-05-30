@@ -48,6 +48,14 @@ userToggle.addEventListener('click', () => {
     }
 });
 
+// Clear the navigation menus on click outside 
+window.addEventListener("click", (event) => {
+    if (!navToggle.contains(event.target) && !userToggle.contains(event.target) 
+        && !navMenu.contains(event.target) && !userMenu.contains(event.target)) {
+            closeAllMenus();
+        }
+});
+
 // Toggle Password Visibility on Create Account Page
 document.querySelectorAll(".password-toggle").forEach(eyeIcon => {
     eyeIcon.addEventListener("click", function() {

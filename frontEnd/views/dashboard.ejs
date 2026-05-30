@@ -19,8 +19,12 @@
         <link rel="stylesheet" href="/css/dashboard.css">
         <script src="/scripts/toggle.js" defer></script> 
         <script src="/scripts/clickHandler.js" defer></script>
-        <script src="/scripts/accountValidation.js" defer></script>
+        <script src="/scripts/validation.js" defer></script>
+        <script>
+            window.currentUser = <%- JSON.stringify(user || null) %>;
+        </script>
         <script src="/scripts/dashboard.js" defer></script>
+        
     </head>
 
     <body>
@@ -73,15 +77,13 @@
 
             <!-- Navigation and Menu Links (hidden by default) -->
             <!-- Update links with each new page created from this template --> 
-
-            <!-- Admin Navigation -->
-            <% if (user && user.role === "Admin") { %>
+             <% if (user && user.role === "Admin") { %>
             <nav class="nav-menu" id="admin-nav" hidden>
                 <ul>
                     <li><a href="/dashboard">My Notifications</a></li>
                     <li><a href="/send-notification">Create New Notification</a></li> <!-- Link to Send Notification page-->
                     <li><a href="/notifications-review.html">Notification Log</a></li> <!-- Link to notification log page -->
-                    <li><a href="/author-templates.html">Manage Notifications</a></li> <!-- Link to specific area of notification log page -->
+                    <li><a href="">Manage Notifications</a></li> <!-- Link to specific area of notification log page -->
                     <li><a href="">Manage User Access</a></li> <!-- Link to user access management (e.g., User Roles, Permissions) -->
                     <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
                     <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> 
@@ -104,9 +106,9 @@
             <!-- User Button Menu -->
             <div class="user-menu" id="user-menu" hidden>
                 <ul>
-                    <li><a href="">Account Settings</a></li> <!-- Plan to link to MyPCC account settings page-->
+                    <li><a a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">Account Settings</a></li> <!-- Plan to link to MyPCC account settings page-->
                     <li><a href="">Preferences</a></li> <!-- Keep or remove? Could be within account settings-->
-                    <li id="sign-out"><a id="sign-out-link">Sign Out</a></li>
+                    <li id="sign-out"><a class="sign-out-link">Sign Out</a></li>
                 </ul>
             </div>
         </header>

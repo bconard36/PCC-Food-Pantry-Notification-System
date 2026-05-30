@@ -15,10 +15,8 @@
   "type": "commonjs",
   "main": "server.js",
   "scripts": {
-    "start": "node src/logic/server.js",
-    "dev": "nodemon src/logic/server.js",
-    "debug": "node --inspect src/logic/server.js",
-    "test": "jest"
+    "test": "jest",
+    "start": "node src/logic/server.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
