@@ -1,0 +1,198 @@
+/* ======================================================================================================
+CSS File for Login / Home Page - PCC Food Pantry Project - CIS234A
+Author: Billy Conard
+Date: 04/29/26
+Description: This CSS file contains the styles for the login page of the PCC Food Pantry web application, 
+including specific styles for the login form, buttons, and layout. The design is mobile-first and includes 
+responsive adjustments for desktop viewports including different background images and font scaling. 
+The background image is fixed across different operating systems to ensure a consistent user experience.
+====================================================================================================== */
+
+/* Mobile First Design */
+/* Style Rules for Login Page */
+/* Change Background Image First */
+.bg-fixed {
+    background-image: url("../images/account-log-in-create-bg.jpg");
+    width: 100%;
+    min-height: 100vh;
+}
+
+main {
+    position: relative;
+    min-height: calc(100vh - 110px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 1rem 2rem;
+    flex: 1;
+}
+
+/* Style Rules for Heading Text Content */
+.header-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-top: 30px;
+    min-width: 300px;
+}
+
+.main-header {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    margin-top: 10px;
+    padding-top: 40px;
+    width: 100%;
+    text-align: center;
+}
+
+.page-header {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+
+.message-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 10px 0;
+    padding-top: 10px;
+}
+
+#error-message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 3px;
+}
+
+/* Style Rules for Login Form */
+.login-page {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.login-panel {
+    position: relative;
+    width: 100%;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-form-container, .input-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;  /* Higher than seal */
+    width: 100%;
+    padding: 1rem 0;
+    gap: 1rem;
+    transform: translateX(12px);
+}
+
+.login-form-group {
+    font-weight: 600;
+    color: #0080AA;
+    align-items: center;
+    transform: translateX(12px);
+}
+
+#username, #password {
+    width: min(80%, 200px);
+    min-width: 180px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.95);  /* Semi-transparent background */
+    position: relative;
+    z-index: 3;  /* Ensure inputs are on top */
+    margin: 0;
+}
+
+.login-form-group:first-of-type {
+    transform: translateX(37.5px);
+}
+
+/* Style Rules for PCC Seal Graphic */
+.seal-container {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 1;
+    transform: translateY(-65px);
+}
+
+.pcc-seal {
+    width: min(280px, 50%);
+    max-width: 280px;
+    height: auto;
+    opacity: 0.25; /* Reduced to assist with label readability */
+}
+
+/* Login Button Container */
+.login-btn-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+/* Sign Up Button Container */
+.signup-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    font-size: 0.9rem;
+    margin-top: 0;
+    padding-bottom: 2rem;
+    padding-top: 2rem;
+}
+
+/* Desktop Media Query */
+@media (min-width: 1024px) {
+    /* Different Desktop Background Image */
+    .bg-fixed {
+        background-image: url("../images/desktop-background3.png");
+    }
+
+    /* Hover Effect on Buttons */
+    .btn-primary:hover, .btn-secondary:hover {
+        background: #006087;
+    }
+
+    /* Style Rules for Heading Text Content */
+      .header-container{
+        margin-top: 40px;
+    }
+
+    .main-header{
+        font-size: 3rem;
+    } 
+
+    .page-header{
+        font-size: 2.5rem;
+    }
+
+    h3 {
+        font-size: 1.75rem;
+    }
+
+    /* Style Rules for Login Form */
+    
+}
