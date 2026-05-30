@@ -77,14 +77,6 @@
 
             <!-- Navigation and Menu Links (hidden by default) -->
             <!-- Update links with each new page created from this template --> 
-            <!-- Student Navigation -->
-            <nav class="nav-menu" id="student-nav" hidden>
-                <ul>
-                    <li><a href="/dashboard">My Notifications</a></li>
-                    <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
-                    <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> <!-- Double check this link -->
-                </ul>
-            </nav>
 
             <!-- Admin Navigation -->
             <% if (user && user.role === "Admin") { %>
@@ -125,6 +117,11 @@
 
         <main>
             <h1 class="send-title" id="send-title">Send Notification</h1>
+
+            <div class="welcome-message-container"> <!-- Sign Out Message - uses same IDs as dashboard.ejs -->
+                <div id="user-welcome" hidden></div>
+            </div>
+            
             <div class="container">
             <form action="confirmation" method="POST" id="notifForm">
                 <!--Dropdown for Template select-->
