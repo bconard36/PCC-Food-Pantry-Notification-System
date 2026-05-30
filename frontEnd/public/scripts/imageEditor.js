@@ -234,4 +234,4 @@ document.addEventListener("DOMContentLoaded", () => {
         activeImage.setAttribute('width', cleanW);
         activeImage.setAttribute('height', cleanH);
     }
-})
+});

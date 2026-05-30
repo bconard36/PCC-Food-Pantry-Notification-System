@@ -19,10 +19,7 @@ const session = require("express-session"); // Session middleware - Nelson
 const dotenv = require("dotenv");
 const path = require("path"); // Built-in node module for handling file paths
 const saltRounds = 10; // Number of salt rounds using bcrypt hashing 
-
-// FIXED: Tell dotenv exactly where to find the .env file (2 levels up in the root folder)
-dotenv.config({ path: path.join(__dirname, "..", "..", ".env") });
-
+require("dotenv").config();
 // Database and User Imports - Billy 
 const Database = require("../database/Database.js");
 const User = require("./User.js");
@@ -31,6 +28,9 @@ const User = require("./User.js");
 const NotificationController = require("./NotificationController.js"); // Path from Jackson's file - modify as needed
 const NotificationManager = require("./NotificationManager.js"); // Path from Jackson's file - modify as needed
 const UserController = require("./UserController.js"); // Path from Jackson's file - modify as needed 
+
+// Mailer - Nelson 
+dotenv.config();
 
 // Global Constants for Validation
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Basic email format validation
@@ -58,6 +58,9 @@ db.connect()
     .catch((err) => {
         console.error("Database connection failed:", err);
     })
+
+// Create Notification Service - Handled in NotificationManager.js
+// const sendEmail = new SendEmail(); 
 
 // Create Controllers 
 const notificationManager = new NotificationManager(db);
@@ -117,28 +120,9 @@ const requireLogin = (req, res, next) => {
     }
     next();
 }
-
-// Require Admin Middleware to secure restricted pages
-const requireAdmin = (req, res, next) => {
-    if (!req.session.user || req.session.user.role.toLowerCase() !== "admin") {
-        return res.redirect("/dashboard"); // Kick non-admins back to the dashboard
-    }
-    next();
-}
-
 // Notification Form Page - Nelson
 app.get("/send-notification", requireLogin, (req, res) => {
     notificationManager.showForm(req, res);
-});
-
-// ADDED: Review Notifications Route (Admin Only)
-app.get("/notifications-review", requireAdmin, (req, res) => {
-    res.render("notifications-review", { user: req.session.user });
-});
-
-// ADDED: Create Templates Route (Admin Only)
-app.get("/create-template", requireAdmin, (req, res) => {
-    res.render("create-template", { user: req.session.user });
 });
 
 // Login and Account Creation Routes - Billy

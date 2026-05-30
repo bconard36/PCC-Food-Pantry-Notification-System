@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Review Notification Log - PCC</title>
     
-    <link rel="stylesheet" href="./public/css/base.css">
-    <link rel="stylesheet" href="./public/css/review.css">
-    <link rel="stylesheet" href="./public/css/image-editor.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/review.css">
+    <script src="scripts/toggle.js" defer></script>
     
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
 </head>
@@ -53,16 +53,29 @@
         <nav class="nav-menu" id="student-nav" hidden>
                 <ul>
                     <li><a href="">My Notifications</a></li>
-                    <li><a href="author-templates.html">Author Templates</a></li>
                     <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
                     <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li>
+                    <li><a href="./author-templates.html" rel="noopener noreferrer">Template Editor</a></li>
                 </ul>
         </nav>
-        <div class="user-menu" hidden>
+
+        <!-- Admin Navigation -->
+        <nav class="nav-menu" id="admin-nav" hidden>
+            <ul>
+                <li><a href="">My Notifications</a></li>
+                <li><a href="">Create New Notification</a></li> <!-- Link to Send Notification page-->
+                <li><a href="">Notification Log</a></li> <!-- Link to notification log page -->
+                <li><a href="">Manage Notifications</a></li> <!-- Link to specific area of notification log page -->
+                <li><a href="">Manage User Access</a></li> <!-- Link to user access management (e.g., User Roles, Permissions) -->
+                <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
+                <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> <!-- Double check this link -->
+            </ul>
+        </nav>
+        <div class="user-menu" id="user-menu" hidden>
             <ul>
                 <li><a href="">Account Settings</a></li>
                 <li><a href="">Preferences</a></li>
-                <li><a href="">Sign Out</a></li>
+                <li id="sign-out"><a class="sign-out-link">Sign Out</a></li>
             </ul>
         </div>
     </header>
@@ -81,9 +94,12 @@
         </div>
         <div class="log-container">
             <h2 class="page-title">Review Notifications Log</h2>
+
+            <div class="welcome-message-container">
+                <div id="user-welcome"></div>
+            </div>
             
             <div class="controls-section">
-                <!-- Calendars grouped together on the left -->
                 <div class="calendar-group">
                     <div class="calendar-wrapper">
                         <div class="calendar-label">Start Date</div>
@@ -106,7 +122,6 @@
                     </div>
                 </div>
                 
-                <!-- Search buttons grouped together into a single row structure -->
                 <div class="search-actions-group">
                     <div class="filter-menu-container" id="filter-menu-container">
                         <div class="icon-btn">
@@ -120,7 +135,6 @@
                         <div class="filter-dropdown select-hide" id="filter-dropdown">
                             <div class="filter-header">Sort By</div>
                             <div class="select-item sort-option active" data-sort="datetime">Date/Time</div>
-                            <div class="select-item sort-option" data-sort="subject">Subject</div>
                             <div class="select-item sort-option" data-sort="staff">Staff Name</div>
                             <div class="select-item sort-option" data-sort="sentTo">Sent To (Count)</div>
                             
@@ -135,7 +149,6 @@
                         </div>
                     </div>
                     
-                    <!-- Ascending / Descending Toggle Icon -->
                     <div class="icon-btn" id="sort-dir-btn">
                         <svg id="sort-dir-icon" class="desc" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="5" y1="19" x2="5" y2="5"></line><polyline points="2 8 5 5 8 8"></polyline>
@@ -153,11 +166,11 @@
                 <table>
                     <thead>
                         <tr>
-                            <th class="sortable-header" data-sort="datetime">Date/Time <span class="sort-icon"></span></th>
-                            <th class="sortable-header" data-sort="subject">Subject <span class="sort-icon"></span></th>
-                            <th class="sortable-header" data-sort="staff">Staff <span class="sort-icon"></span></th>
-                            <th class="sortable-header" data-sort="sentTo">Sent To <span class="sort-icon"></span></th>
-                            <th>Message Preview</th>
+                            <th>Date/Time</th>
+                            <th>Subject</th>
+                            <th>Staff</th>
+                            <th>Sent To</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody id="notifications-tbody">
@@ -219,7 +232,7 @@
             </div>
             
             <div class="modal-body">
-                <input type="text" class="inline-subject-display" id="inline-subject-display" value="Subject" placeholder="Notification Subject">
+                <div class="inline-subject-display" id="inline-subject-display">Subject</div>
                 <div id="modal-toolbar-container">
                     <span class="ql-formats"><select class="ql-header"></select></span>
                     <span class="ql-formats">
@@ -286,9 +299,9 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
-    <script src="public/scripts/tableLoader.js"></script>
-    <script src="public/scripts/editModal.js"></script>
-    <script src="public/scripts/toggle.js"></script>
-    <script src="public/scripts/imageEditor.js"></script>
+    <script src="scripts/tableLoader.js"></script>
+    <script src="scripts/editModal.js"></script>
+    <script src="scripts/imageEditor.js"></script>
+    <script src="scripts/dashboard.js"></script>
 </body>
 </html>

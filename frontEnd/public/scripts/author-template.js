@@ -338,4 +338,4 @@ document.addEventListener("DOMContentLoaded", async () => {
             libraryGrid.appendChild(div);
         });
     }
-})
+});

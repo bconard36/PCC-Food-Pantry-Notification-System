@@ -71,4 +71,4 @@ document.addEventListener("DOMContentLoaded", () => {
     dndZone.addEventListener('drop', (e) => {
         alert("Image dropped! (This is a mockup. In a full backend environment, this uploads the file and injects an <img> tag into the editor.)");
     }, false);
-})
+});
