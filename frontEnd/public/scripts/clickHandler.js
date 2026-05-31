@@ -24,7 +24,7 @@ const sealImg = document.getElementById("pcc-seal");
 // Event listener for Sign Up Button on Log In Page
 if (signUpButton) {
     signUpButton.addEventListener("click", () => {
-        window.location.href = "/createAccount";
+        window.location.href = "/create-account";
     });
 };
 
@@ -100,7 +100,7 @@ if (createForm) {
             const userValues = Object.fromEntries(userData.entries());
 
             // Fetch a resource, just as above
-            let response = await fetch("/createAccount", {
+            let response = await fetch("/create-account", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
