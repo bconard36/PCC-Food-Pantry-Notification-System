@@ -140,7 +140,11 @@
                                 <input type="password" id="password" name="password" placeholder="Password">
                             </div>
                         </div>
-                        
+
+                        <div class="forgot-password">
+                            <p id="forgot-password-header">Forgot Password?</p>
+                        </div>
+
                         <!-- Sign In and Clear Button -->
                         <div class="login-btn-container">
                             <!-- Sign In Button -->
@@ -149,6 +153,16 @@
                             <button class="btn-secondary" type="reset">Clear</button>
                         </div>
                     </form>
+
+                    <!-- Password Reset Modal Window (Hidden by Default) -->
+                    <div id="password-reset-modal" class="modal" hidden>
+                        <span class="close-button">&times</span>
+                        <div class="login-form-group password-reset-form-group">
+                            <label for="email-reset" id="reset-label">Email Address</label>
+                            <input class="form-input" id="email-reset" type="email" name="password-reset" placeholder="Email Address*" required>
+                        </div>
+                        <button id="submit-reset" class="btn-secondary">Reset Password</button>
+                    </div>
                 </div>
                 <!-- Sign Up Link -->
                 <div class="signup-container">

@@ -13,6 +13,13 @@
 // Global Constants
 const signUpButton = document.getElementById("new-sign-up-btn");
 const backToLogin = document.getElementById("sign-in-return");
+const passwordReset = document.getElementById("forgot-password-header");
+const resetModal = document.getElementById("password-reset-modal");
+const errorMsg = document.getElementById("error-message");
+const loginForm = document.getElementById("login-form");
+const createForm = document.querySelector(".account-form");
+const successMsg = document.getElementById("success-message");
+const sealImg = document.getElementById("pcc-seal");
 
 // Event listener for Sign Up Button on Log In Page
 if (signUpButton) {
@@ -31,12 +38,8 @@ if (backToLogin) {
 /**
  * Event listeners for loginForm and createAccount form submissions 
  * Uses the fetch() method to respond dynamically to user input data 
- * Constants for forms and error message declared first 
+ * Constants for forms and error message declared above 
  */
-const errorMsg = document.getElementById("error-message");
-const loginForm = document.getElementById("login-form");
-const createForm = document.querySelector(".account-form");
-const successMsg = document.getElementById("success-message");
 
 // Login Form Event Listener
 if (loginForm) {
@@ -159,3 +162,33 @@ if (createForm) {
         }
     });
 }
+
+/**
+ * Event Listener for Forgot Password Link 
+ * Replaces the loginForm  with the password reset modal
+ */
+if (passwordReset) {
+    passwordReset.addEventListener("click", () => {
+        const isHidden = resetModal.hasAttribute("hidden");
+
+        if (isHidden) {
+            resetModal.toggleAttribute("hidden");
+            resetModal.setAttribute("aria-expanded", !isHidden);
+            loginForm.setAttribute("hidden", "true");
+            sealImg.setAttribute("hidden", "true);")
+        }
+    });
+}
+
+/* 
+* Click Handler for Close Button in Password Reset Modal
+* Hides the password reset modal window
+* Replaces it with the login form 
+*/
+const closeBtn = document.querySelector(".close-button");
+
+closeBtn.addEventListener("click", () => {
+    resetModal.toggleAttribute("hidden");
+    loginForm.removeAttribute("hidden");
+    sealImg.removeAttribute("hidden");
+});

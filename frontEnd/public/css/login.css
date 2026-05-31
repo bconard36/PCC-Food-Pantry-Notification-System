@@ -86,7 +86,7 @@ main {
     justify-content: center;
 }
 
-.login-form-container, .input-container {
+.input-container {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -99,13 +99,25 @@ main {
 }
 
 .login-form-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
     font-weight: 600;
     color: #0080AA;
     align-items: center;
-    transform: translateX(12px);
+    transform: translateX(-15px);
 }
 
-#username, #password {
+.login-form-group input, .login-form-group label {
+    width: 100%;
+    display: block;
+    text-align: left;
+    margin-top: 8px;
+}
+
+
+#username, #password{
     width: min(80%, 200px);
     min-width: 180px;
     padding: 12px;
@@ -114,11 +126,69 @@ main {
     background: rgba(255, 255, 255, 0.95);  /* Semi-transparent background */
     position: relative;
     z-index: 3;  /* Ensure inputs are on top */
-    margin: 0;
+    margin: 0 auto;
 }
 
-.login-form-group:first-of-type {
-    transform: translateX(37.5px);
+/* Style Rules for Password Reset Functionality */
+/* Reset Link Styling */
+.forgot-password {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.05em;;
+}
+
+/* Reset Modal Styling */
+#password-reset-modal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content:  center;
+    min-width: 180px;
+    width: 250px;
+    height: 250px;
+    padding: 10px;
+    border-radius: 8px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 8px rgba(0, 128, 170, 0.2);
+    margin: 0 auto;
+    z-index: 10;
+    transform: translateY(-37.5px);
+}
+
+#password-reset-modal[hidden] {
+    display: none;
+}
+
+.password-reset-form-group {
+    transform: translateX(0px);
+}
+
+#email-reset {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.95);  /* Semi-transparent background */
+    z-index: 3;  /* Ensure inputs are on top */
+    margin: 0 auto;
+}
+
+.close-button {
+    cursor: pointer;
+    position: relative;
+    color: #0080AA;
+    font-size: 24px;
+}
+
+/* Reset Password Button */
+#submit-reset {
+    width: 80%;
+    margin: 30px auto;
+    z-index: 9;
 }
 
 /* Style Rules for PCC Seal Graphic */
