@@ -1,5 +1,5 @@
 /**================================================================================
- * Author: Billy Conard
+ * Author: Billy Conard, Nelson Jeffers, Jackson Kelley
  * Date: 05/25/26
  * Overview: This file contains the main Express server configuration logic for the PCC 
  * Food Pantry Notification System. 
@@ -27,7 +27,7 @@ dotenv.config({ path: path.join(__dirname, "..", "..", ".env") });
 const Database = require("../database/Database.js");
 const User = require("./User.js");
 
-// // Controllers - Nelson and Jackson 
+// Controllers - Nelson and Jackson 
 const NotificationController = require("./NotificationController.js"); // Path from Jackson's file - modify as needed
 const NotificationManager = require("./NotificationManager.js"); // Path from Jackson's file - modify as needed
 const UserController = require("./UserController.js"); // Path from Jackson's file - modify as needed 
