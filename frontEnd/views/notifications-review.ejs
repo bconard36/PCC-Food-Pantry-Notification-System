@@ -1,9 +1,4 @@
-<% if (!locals.user || (locals.user.role !== 'Admin' && locals.user.role !== 'admin')) { %>
-    <script>
-        alert("Access Denied: Admins Only.");
-        window.location.replace("/dashboard");
-    </script>
-<% } else { %>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,13 +9,23 @@
     <link rel="stylesheet" href="/css/base.css">
     <link rel="stylesheet" href="/css/review.css">
     <link rel="stylesheet" href="/css/image-editor.css">
-    
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
+
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+    <script type="module" src="/scripts/tableLoader.js"></script>
+    <script type="module" src="/scripts/editModal.js"></script>
+    <script type="module" src="/scripts/toggle.js"></script>
+    <script type="module" src="/scripts/imageEditor.js"></script>
+    <script>
+        window.currentUser = <%- JSON.stringify(locals.user || null) %>;
+    </script>
 </head>
 <body>
     <div class="bg-fixed"></div>
     <header>
+        <!-- Container for top nav -->
         <div class="top-nav">
+            <!-- No links here - JS click handlers will be used to show navigation links-->
             <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false">
                 <svg id="nav-icon" width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M20 1C20 0.734784 19.8946 0.48043 19.7071 0.292893C19.5196 0.105357 19.2652 0 19 
@@ -36,9 +41,12 @@
                     18 19 18Z" fill="#FFF"/>
                 </svg>
             </button>
+
+            <!-- Middle PCC Logo -->
+            <!-- Link Here to PCC Website-->
             <div class="pcc-logo">
                 <a href="https://www.pcc.edu/" target="_blank" rel="noopener noreferrer">
-                    <svg id="pcc-logo" width="51" height="51" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg id="pcc-logo"width="51" height="51" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M0 25.5L25.5 51L51 25.5L25.5 0L0 25.5ZM44.7685 25.5L35.5852 34.6833L31.8955 30.9936C29.4357 
                         33.5354 26.4019 34.3553 23.9421 34.3553C11.1511 34.2733 10.8232 17.0547 22.0563 16.8087C25.582 16.7267 
                         28.7797 18.7765 28.6977 22.9582C28.5338 29.1077 20.4984 28.7797 20.4984 25.008C20.4984 24.1881 21.1543 
@@ -48,6 +56,9 @@
                     </svg>
                 </a>
             </div>
+
+            <!-- User Icon-->
+                <!-- No links here - JS click handlers will be used to show user options-->
             <div class="user-icon">
                 <svg id="user-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M12 10.5C14.4853 10.5 16.5 8.48528 16.5 6C16.5 3.51472 14.4853 1.5 12 1.5C9.51472 1.5 7.5 3.51472 
@@ -56,21 +67,40 @@
                 </svg>
             </div>
         </div>
+
+        <!-- Navigation and Menu Links (hidden by default) -->
+        <!-- Update links with each new page created from this template --> 
+            <% if (locals.user && (locals.user.role === "Admin" || locals.user.role === "admin")) { %>
         <nav class="nav-menu" id="admin-nav" hidden>
             <ul>
-                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/dashboard">My Notifications</a></li>
                 <li><a href="/send-notification">Create New Notification</a></li>
                 <li><a href="/notifications-review">Notification Log</a></li>
                 <li><a href="/create-templates">Author Templates</a></li>
                 <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
-                <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li>
+                <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> 
             </ul>
         </nav>
+
+        <% } else { %>
+
+        <!-- Student Navigation -->
+        <nav class="nav-menu" id="student-nav" hidden>
+            <ul>
+                <li><a href="/dashboard">My Notifications</a></li>
+                <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
+                <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> <!-- Double check this link -->
+            </ul>
+        </nav>
+
+        <% } %>
+
+        <!-- User Button Menu -->
         <div class="user-menu" id="user-menu" hidden>
             <ul>
-                <li><a href="">Account Settings</a></li>
-                <li><a href="">Preferences</a></li>
-                <li><a href="/">Sign Out</a></li>
+                <li><a a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">Account Settings</a></li> <!-- Plan to link to MyPCC account settings page-->
+                <li><a href="">Preferences</a></li> <!-- Keep or remove? Could be within account settings-->
+                <li id="sign-out"><a class="sign-out-link">Sign Out</a></li>
             </ul>
         </div>
     </header>
@@ -292,12 +322,5 @@
         </div>
     </div>
 
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
-    <script src="/scripts/tableLoader.js"></script>
-    <script src="/scripts/editModal.js"></script>
-    <script src="/scripts/toggle.js"></script>
-    <script src="/scripts/imageEditor.js"></script>
 </body>
 </html>
-<% } %>

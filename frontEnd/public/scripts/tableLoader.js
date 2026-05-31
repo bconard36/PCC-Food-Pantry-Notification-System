@@ -1,4 +1,21 @@
+    // import User from './authMiddleware'
+    
+    // // 1. Create a new instance of the User manager
+    // const authManager = new User();
+
+    // // 2. Run the security check immediately when the page loads
+    // authManager.getUserAndAuthorize();
+
+    // // 3. Attach the logout method to your logout button
+    // const logoutBtn = document.getElementById('logout-btn');
+    // if (logoutBtn) {
+    // logoutBtn.addEventListener('click', () => {
+    //     authManager.logOutUser();
+    // });
+    // }
+
 document.addEventListener("DOMContentLoaded", async () => {
+
     const tbody = document.getElementById("notifications-tbody");
     
     const State = {

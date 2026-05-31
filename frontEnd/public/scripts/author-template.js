@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", async () => {
-    
     // ==========================================
     // 1. Initialize Editor
     // ==========================================
