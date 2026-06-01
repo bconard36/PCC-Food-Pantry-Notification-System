@@ -207,27 +207,26 @@ if (resetBtn) {
 
             const userEmail = resetEmail.value.trim();
             if (userEmail) {
-                const response = await fetch("/password-reset", {
+                const response = await fetch("/reset-password", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
                     },
                     body: JSON.stringify({ email: userEmail })
                 });
-
+                
                 if (!response.ok) {
                     if (errorMsg) {
                         errorMsg.textContent = "Invalid Inputs. Please Try Again";
                         errorMsg.style.color = "#FF0000";
                         errorMsg.style.fontWeight = "400";
-                        resetEmail.reset();
-                    } else {
-                        console.log("Password reset email sent successfully");
-                        if (successMsg) {
-                            successMsg.textContent = "Password reset email sent - please check your inbox.";
-                            successMsg.style.color = "#0080AA";
-                            successMsg.style.fontWeight = "400";
-                        }
+                    }
+                } else {
+                    console.log("Password reset email sent successfully");
+                    if (successMsg) {
+                        successMsg.textContent = "Password reset email sent - please check your inbox.";
+                        successMsg.style.color = "#0080AA";
+                        successMsg.style.fontWeight = "400";
                     }
                 }
             }
