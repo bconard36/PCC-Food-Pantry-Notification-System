@@ -27,6 +27,7 @@ const NotificationController = require("./NotificationController.js");
 const NotificationManager = require("./NotificationManager.js");
 const UserController = require("./UserController.js");
 const { validatePassword } = require("../utilities/passwordValidation.js");
+const PasswordResetController = require("./resetPassword.js");
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
 const usernameRegex = /^[a-zA-Z0-9_-]+$/; 
@@ -46,6 +47,7 @@ db.connect()
 const notificationManager = new NotificationManager(db);
 const notificationController = new NotificationController(db);
 const userController = new UserController(db);
+const passwordResetController = new PasswordResetController(db);
 
 app.use(cors());
 app.use(express.json());
@@ -247,6 +249,15 @@ app.get("/api/dashboard/notifications", requireLogin, async (req, res) => {
     } catch (err) {
         res.status(500).json({ error: "Failed to fetch dashboard notifications" });
     }
+});
+
+/**
+ * Password Reset Route - Currently in progess (06/01/26 - BC);
+ */
+
+app.post("/reset-password", (req, res) => passwordResetController.sendResetEmail(req, res));
+app.get("/reset-password", (req, res) => {
+    console.log("Got here...");
 });
 
 app.listen(process.env.PORT || 3000, () => {
