@@ -223,14 +223,15 @@ if (resetBtn) {
                     }
                 } else {
                     console.log("Password reset email sent successfully");
-                    let successMessage = errorMsg;
+                    const successMessage = document.getElementById("reset-success-message");
                     if (successMessage) { 
-                        successMessage.textContent = "Password reset email has been sent. Please check your inbox. This link will expire in 15 minutes.";
+                        successMessage.textContent = "Email Sent! Please check your inbox - link will expire in 15 minutes.";
                         successMessage.style.color = "#0080AA";
                         successMessage.style.fontWeight = "400";
+                        successMessage.style.fontSize = "0.9rem";
                         setTimeout(() => {
-                            window.location.href = "/" // Redirect to password reset page 
-                        }, 3000);
+                            window.location.href = "/" // Redirect to password reset page, NOT index 
+                        }, 4000);
                     }
                 }
             }
