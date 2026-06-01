@@ -30,16 +30,18 @@
                return;
             }
 
-            const validEmail = JSON.stringify(await this.database.checkEmail(email)); // Check if email exists in database
+            const emailCheck = await this.database.checkEmail(email); // Check if email exists in database
+            const userEmail = emailCheck[0].Email; // Result will be an array - store just the email address
 
-            if (!validEmail) {
+            if (!emailCheck) {
                console.error("Email address not found."); // Replace with #error message 
+               return;
             }
 
             const token = await this.generateToken(32); // Generate a secure token
-            await this.database.saveResetToken(validEmail, token); 
+            await this.database.saveResetToken(userEmail, token); 
 
-            emailer.sendPasswordReset(validEmail, token);
+            emailer.sendPasswordReset(userEmail, token);
 
             console.log(`Email found: ${email}`);
             console.log(`Generated token: ${token}`);
