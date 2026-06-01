@@ -43,8 +43,10 @@
 
             console.log(`Email found: ${email}`);
             console.log(`Generated token: ${token}`);
+            return res.sendStatus(200);
          } catch (err) {
             console.error(err);
+            return res.sendStatus(500);
          }
          
       }
