@@ -63,4 +63,25 @@ module.exports = class SendEmail {
 
         return await this.transporter.sendMail(mailInfo);
     }
+
+    async sendPasswordReset(email, token) {
+        const resetLink = `http://localhost:3000/reset-password?token=${token}`;
+
+        const htmlTemplate = `
+        <div style="max-width:600px;margin:auto;padding:20px;">
+        <h2 style="color:#0080AA;">PCC Food Pantry - Password Reset</h2>
+        <p>Click the link below to reset your password. This link will expire in 15 minutes.</p>
+        <a href="${resetLink}">Reset Password</a>
+        </div>
+        `;
+
+        const resetMailInfo = {
+            from: process.env.EMAIL_USER,
+            to: email,
+            subject: "PCC Food Pantry - Password Reset",
+            html: htmlTemplate
+        };
+
+        return await this.transporter.sendMail(resetMailInfo);
+    }
 }
