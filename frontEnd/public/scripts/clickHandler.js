@@ -21,6 +21,8 @@ const createForm = document.querySelector(".account-form");
 const successMsg = document.getElementById("success-message");
 const sealImg = document.getElementById("pcc-seal");
 const closeBtn = document.querySelector(".close-button");
+const resetBtn = document.getElementById("submit-reset");
+const resetEmail = document.getElementById("email-reset");
 
 // Event listener for Sign Up Button on Log In Page
 if (signUpButton) {
@@ -191,3 +193,46 @@ closeBtn.addEventListener("click", () => {
     loginForm.removeAttribute("hidden");
     sealImg.removeAttribute("hidden");
 });
+
+/**
+ * Event Listener for Password Reset Form Submission 
+ * Uses fetch() to send the email input data to server 
+ * If the response is not OK, an error message is displayed
+ * Currently working on password reset route - no server or DB calls yet (06/01/26 - BC)
+ */
+if (resetBtn) {
+    resetBtn.addEventListener("click", async (event) => {
+        try {
+            event.preventDefault();
+
+            const userEmail = resetEmail.value.trim();
+            if (userEmail) {
+                const response = await fetch("/password-reset", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ email: userEmail })
+                });
+
+                if (!response.ok) {
+                    if (errorMsg) {
+                        errorMsg.textContent = "Invalid Inputs. Please Try Again";
+                        errorMsg.style.color = "#FF0000";
+                        errorMsg.style.fontWeight = "400";
+                        resetEmail.reset();
+                    } else {
+                        console.log("Password reset email sent successfully");
+                        if (successMsg) {
+                            successMsg.textContent = "Password reset email sent - please check your inbox.";
+                            successMsg.style.color = "#0080AA";
+                            successMsg.style.fontWeight = "400";
+                        }
+                    }
+                }
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    });
+}
