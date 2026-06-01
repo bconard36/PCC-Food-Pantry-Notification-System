@@ -214,7 +214,7 @@ if (resetBtn) {
                     },
                     body: JSON.stringify({ email: userEmail })
                 });
-                
+
                 if (!response.ok) {
                     if (errorMsg) {
                         errorMsg.textContent = "Invalid Inputs. Please Try Again";
@@ -223,10 +223,14 @@ if (resetBtn) {
                     }
                 } else {
                     console.log("Password reset email sent successfully");
-                    if (successMsg) {
-                        successMsg.textContent = "Password reset email sent - please check your inbox.";
-                        successMsg.style.color = "#0080AA";
-                        successMsg.style.fontWeight = "400";
+                    let successMessage = errorMsg;
+                    if (successMessage) { 
+                        successMessage.textContent = "Password reset email has been sent. Please check your inbox. This link will expire in 15 minutes.";
+                        successMessage.style.color = "#0080AA";
+                        successMessage.style.fontWeight = "400";
+                        setTimeout(() => {
+                            window.location.href = "/" // Redirect to password reset page 
+                        }, 3000);
                     }
                 }
             }
