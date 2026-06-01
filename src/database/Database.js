@@ -288,4 +288,45 @@ module.exports = class Database {
             throw err;
         }
     }
+
+    async saveResetToken(email, token) {
+        try {
+            console.log(`Saving reset token for ${email}: ${token}:`);
+            let pool = await this.pool;
+            return await pool.request()
+                .input("Email", this.sql.VarChar(255), email)
+                .input("Token", this.sql.VarChar(255), token)
+                .input("Expiry", this.sql.DateTime, new Date(Date.now() + 900000)) // 15 minute expiration on tokens
+                .query("UPDATE Users SET ResetToken = @Token, Expiry = @Expiry WHERE Email = @Email"); 
+        } catch (err) {
+            console.error("DB Save Password Reset Token Error: ", err);
+            throw err;
+        }
+    }
+
+    async validateResetToken(email, token) {
+        try {
+            let pool = await this.pool;
+            let result = await pool.request()
+                .input("Email", this.sql.NVarChar(255), email)
+                .input("Token", this.sql.VarChar(255), token)
+                .query("SELECT ResetToken, Expiry FROM Users WHERE Email = @Email AND ResetToken = @Token AND Expiry > GETDATE();")
+            return result.recordset; 
+        } catch (err) {
+            console.error("DB Validate Password Reset Token Error: ", err);
+            throw err;
+        }
+    }
+
+    async removeResetToken(email) {
+        try {
+            let pool = await this.pool;
+            return await pool.request()
+                .input("Email", this.sql.NVarChar(255), email)
+                .query("UPDATE Users SET ResetToken = NULL, Expiry = NULL WHERE Email = @Email");
+        } catch (err) {
+            console.error("DB Delete Password Reset Token Error: ", err);
+            throw err;
+        }
+    }
 }
