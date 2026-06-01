@@ -20,6 +20,7 @@ const loginForm = document.getElementById("login-form");
 const createForm = document.querySelector(".account-form");
 const successMsg = document.getElementById("success-message");
 const sealImg = document.getElementById("pcc-seal");
+const closeBtn = document.querySelector(".close-button");
 
 // Event listener for Sign Up Button on Log In Page
 if (signUpButton) {
@@ -185,8 +186,6 @@ if (passwordReset) {
 * Hides the password reset modal window
 * Replaces it with the login form 
 */
-const closeBtn = document.querySelector(".close-button");
-
 closeBtn.addEventListener("click", () => {
     resetModal.toggleAttribute("hidden");
     loginForm.removeAttribute("hidden");
