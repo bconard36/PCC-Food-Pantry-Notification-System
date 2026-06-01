@@ -1,5 +1,5 @@
 /**================================================================================
- * Author: Billy Conard
+ * Author: Billy Conard & Jackson Kelley
  * Date: 05/11/2026
  * Overview: This file contains logic to dynamically display user data upon successful login. 
  * Menu attributes are toggled and dashboard page content is hidden on sign out
@@ -16,6 +16,11 @@ if (user === null) {
     window.location.href = "/";
 }
 
+/**
+ * Displays user data on the dashboard after successful login 
+ * Checks if the current page is the dashboard and if the user object exists before displaying user data  
+ * @param {Object} user - user object containing user data from the server
+ */
 const displayUserData = (user) => {
     if (window.location.pathname.includes("dashboard")) {
         if (userWelcome && user) {
@@ -27,6 +32,9 @@ const displayUserData = (user) => {
     }
 }
 
+/*
+ * Checks users role and toggles the menu attributes accordingly
+ */
 if (user) {
     displayUserData(user);
 
@@ -40,6 +48,10 @@ if (user) {
     }
 }
 
+/**
+ * Logs the user out by hiding dashboard content and displaying a sign out message on all pages 
+ * After a short delay, the user is redirected to the login page 
+ */
 const logOut = () => {
     const dashboardTitle = document.querySelector(".dashboard-title");
     const notifWindow = document.querySelector(".notifications-container");
@@ -60,11 +72,21 @@ const logOut = () => {
     setTimeout(() => { window.location.href = "/"; }, 1000);
 }
 
+/*
+ * Attach event listener to the sign out button 
+ * When clicked, the logOut function is invoked to display a sign out message
+ * When applicable, i.e. dashboard.ejs, page content will be hidden as the user is signed out 
+ */
 const logOutBtn = document.querySelector(".sign-out-link");
 if (logOutBtn) {
     logOutBtn.addEventListener("click", () => { logOut(); });
 }
 
+/*
+ * Fetches and displays user notifications on the dashboard after successful login 
+ * On page load, a request is sent to the server to fetch the user's notifications 
+ * If found, notificaions are displayed in a preview list 
+ */
 document.addEventListener("DOMContentLoaded", async () => {
     const notifContainer = document.querySelector(".notifications-container");
     const noNotif = document.querySelector(".no-notifications");
