@@ -256,9 +256,9 @@ app.get("/api/dashboard/notifications", requireLogin, async (req, res) => {
  */
 
 app.post("/reset-password", (req, res) => passwordResetController.sendResetEmail(req, res));
-app.get("/reset-password", (req, res) => {
-    console.log("Got here...");
-});
+app.get("/reset-password", (req, res) => passwordResetController.getResetForm(req, res));
+app.post("/reset-confirm", (req, res) => passwordResetController.resetPassword(req, res));
+
 
 app.listen(process.env.PORT || 3000, () => {
   console.log(`Server is running on http://localhost:${process.env.PORT || 3000}`);
