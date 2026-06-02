@@ -304,26 +304,37 @@ module.exports = class Database {
         }
     }
 
-    async validateResetToken(email, token) {
+    async validateEmailToken(token) {
         try {
             let pool = await this.pool;
             let result = await pool.request()
-                .input("Email", this.sql.NVarChar(255), email)
-                .input("Token", this.sql.VarChar(255), token)
-                .query("SELECT ResetToken, Expiry FROM Users WHERE Email = @Email AND ResetToken = @Token AND Expiry > GETDATE();")
-            return result.recordset; 
+                .input("Token", this.sql.NVarChar(255), token)
+                .query("SELECT ResetToken, Expiry FROM Users WHERE ResetToken = @Token AND Expiry > GETDATE();")
+            return result.recordset;
         } catch (err) {
-            console.error("DB Validate Password Reset Token Error: ", err);
+            console.error("Email Validation Link Error: ", err);
             throw err;
         }
     }
 
-    async removeResetToken(email) {
+    async updatePasswordHash(hash, token) {
         try {
             let pool = await this.pool;
             return await pool.request()
-                .input("Email", this.sql.NVarChar(255), email)
-                .query("UPDATE Users SET ResetToken = NULL, Expiry = NULL WHERE Email = @Email");
+                .input("PasswordHash", this.sql.NVarChar(255), hash)
+                .input("Token", this.sql.NVarChar(255), token)
+                .query("UPDATE Users SET PasswordHash = @PasswordHash WHERE ResetToken = @Token")
+        } catch (err) {
+            console.error("DB Update Password Hash Error: ", err);
+        }
+    }
+
+    async removeResetToken(token) {
+        try {
+            let pool = await this.pool;
+            return await pool.request()
+                .input("Token", this.sql.NVarChar(255), token)
+                .query("UPDATE Users SET ResetToken = NULL, Expiry = NULL WHERE ResetToken = @token");
         } catch (err) {
             console.error("DB Delete Password Reset Token Error: ", err);
             throw err;
