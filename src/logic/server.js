@@ -11,6 +11,7 @@
  * page, with plans to transition to a dynamic dashboard in future development. 
   ===============================================================================*/
 
+// Require and Store Global Modules and Constants 
 const express = require("express");
 const bcrypt = require("bcrypt");
 const cors = require("cors");
@@ -21,6 +22,7 @@ const saltRounds = 10;
 
 dotenv.config({ path: path.join(__dirname, "..", "..", ".env") });
 
+// Import Necessary JS Files from src root folder 
 const Database = require("../database/Database.js");
 const User = require("./User.js");
 const NotificationController = require("./NotificationController.js");
@@ -29,6 +31,7 @@ const UserController = require("./UserController.js");
 const { validatePassword } = require("../utilities/passwordValidation.js");
 const PasswordResetController = require("./resetPassword.js");
 
+// Constants for input validation
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
 const usernameRegex = /^[a-zA-Z0-9_-]+$/; 
 const nameRegex = /^[a-zA-Z'-]+$/; 
@@ -37,7 +40,10 @@ const numberRegex = /\d/;
 const upperCaseRegex = /[A-Z]/; 
 const passwordLength = { min: 12, max: 20 };
 
+// Store Express
 const app = express();
+
+// Create one shared Database instance
 const db = new Database();
 
 db.connect()
@@ -59,8 +65,11 @@ app.use(session({
     cookie: { secure: false }
 }));
 
+// View Engine Setup for EJS Templating
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "..", "..", "frontEnd", "views"));
+
+// Static middleware to serve frontEnd public files 
 app.use(express.static(path.join(__dirname, "..", "..", "frontEnd", "public")));
 
 
@@ -74,9 +83,18 @@ const requireAdmin = (req, res, next) => {
     next();
 }
 
+// ==========================================
+// Routes
+// ==========================================
+
+// Home Route
 app.get("/", (req, res) => res.render("index"));
+
+// Create Account Page 
 app.get("/create-account", (req, res) => res.render("create-account"));
 
+// Dashboard Page 
+// Use req.session.user to ensure proper dashboard access 
 app.get("/dashboard", (req, res) => {
     if (!req.session.user) {
         res.redirect("/");
@@ -89,12 +107,32 @@ app.get("/send-notification", requireLogin, (req, res) => notificationManager.sh
 app.get("/notifications-review", requireAdmin, (req, res) => res.render("notifications-review", { user: req.session.user }));
 app.get("/create-templates", requireAdmin, (req, res) => res.render("create-templates", { user: req.session.user }));
 
-
+/**
+ * POST route for accountLogin form submission  
+ * @param {Object} req - The request object containing the form data in req.body 
+ * @param {Object} res - The response object used to send status codes and responses 
+ * This route performs the following steps: 
+ * 1. Creates two shared validation methods:
+ *      - one for confirming the presence of a returned user object
+ *      - another for comparing the password input with the stored hashed password 
+ * 2. Validates username input to determine email or username formatting 
+ * 3. Queries the database for a user record matching the username or email input 
+ * 4. If a user record is returned, the password input is compared to the stored hash using bcrypt.compare()
+ * If the password matches, a success response is sent with the user's first name for a personalized dashboard on the client-side
+ * If any validation step fails, an appropriate error message and status code are logged and sent, respectively  
+ */
 app.post("/accountLogin", async (req, res) => {
     try {
         const isEmail = emailRegex.test(req.body.username);
         const isUsername = usernameRegex.test(req.body.username);
 
+        /**
+         * Shared validation methods for Login
+         * confirmObj handles the existence of a returned record 
+         * If false, no record is returned, and error is handled
+         * passwordCheck is an asynchronous comparison of the password input and the hashed password
+         * If no match, error is handled
+         */
         const confirmObj = (check) => {
             if (!check) {
                 res.sendStatus(401);
@@ -115,10 +153,16 @@ app.post("/accountLogin", async (req, res) => {
             }
         }
         
+        /**
+         * Handles login input validation to allow for username or email input values 
+         * Store result of username and email queries 
+         * Result will be an array (recordset)
+         * Checking first array element (zero index) with properties passed as parameters in passwordCheck()
+         */ 
         if (isUsername) {
-            let userCheck = await db.checkUser(req.body.username); 
-            if (!confirmObj(userCheck[0])) return false;
-            await passwordCheck(req.body.password, userCheck[0].PasswordHash, userCheck[0].UserID, userCheck[0].FirstName, userCheck[0].Role);
+            let userCheck = await db.checkUser(req.body.username); // Await username check in DB
+            if (!confirmObj(userCheck[0])) return false; // Ensure a username object is returned (handles undefined from an empty query result)
+            await passwordCheck(req.body.password, userCheck[0].PasswordHash, userCheck[0].UserID, userCheck[0].FirstName, userCheck[0].Role); // Compare password hashes
         } else if (isEmail) {
             let emailCheck = await db.checkEmail(req.body.username);
             if (!confirmObj(emailCheck[0])) return;
@@ -131,12 +175,36 @@ app.post("/accountLogin", async (req, res) => {
     }
 });
 
+/**
+ * POST route for createAccount form submission 
+ * @param {Object} req - The request object containing form data in req.body
+ * @param {Object} res - The response object used to send status codes and responses
+ * This route performs the following steps: 
+ * 1. Validates first name, last name, username, and email inputs for proper formatting 
+ * 2. Validates password complexity and formatting requirements 
+ * 3. Hashes the password with 10 salt rounds using bcrypt 
+ * 4. Creates a new User object with the validated form data and password hash 
+ * 5. Adds a new User to the database using the addUser method from Database.js
+ * 6. Handles errors at each step with appropriate console messages and status codes 
+ */
+
+// Constants for Form Data
+// Bracket notation used when necessary (i.e. hyphenated form names)
 app.post("/create-account", async (req, res) => {
     const firstName = req.body["first-name"], lastName = req.body["last-name"];
     const username = req.body.username, email = req.body.email;
     const password = req.body.password, confirmPassword = req.body["confirm-password"];
     const role = "Subscriber"; 
     
+    /**
+     * Server-Side Validation for Create Account Form 
+     * Performs similar validation to client-side validation on all form inputs
+     * Prevents form submission with invalid values 
+     * Once all inputs are validated:
+     *  - The password is hashed
+     *  - A new User object is created, storing only the password hash
+     *  - The new User is added to the database 
+     */
     if (!nameRegex.test(firstName) || !nameRegex.test(lastName)) return res.sendStatus(401);
     if (!usernameRegex.test(username) || !emailRegex.test(email)) return res.sendStatus(401);
     if (!(upperCaseRegex.test(password) && numberRegex.test(password) && specialCharRegex.test(password))) return res.sendStatus(401); 
@@ -251,9 +319,9 @@ app.get("/api/dashboard/notifications", requireLogin, async (req, res) => {
     }
 });
 
-/**
- * Password Reset Route - Currently in progess (06/01/26 - BC);
- */
+// ==========================================
+// Password Reset Routes - In Progress (BC - 06/02/2026)
+// ==========================================
 
 app.post("/reset-password", (req, res) => passwordResetController.sendResetEmail(req, res));
 app.get("/reset-password", (req, res) => passwordResetController.getResetForm(req, res));
