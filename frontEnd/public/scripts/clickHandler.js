@@ -23,6 +23,7 @@ const sealImg = document.getElementById("pcc-seal");
 const closeBtn = document.querySelector(".close-button");
 const resetBtn = document.getElementById("submit-reset");
 const resetEmail = document.getElementById("email-reset");
+const resetPasswordForm = document.getElementById("reset-password-form");
 
 // Event listener for Sign Up Button on Log In Page
 if (signUpButton) {
@@ -178,7 +179,7 @@ if (passwordReset) {
             resetModal.toggleAttribute("hidden");
             resetModal.setAttribute("aria-expanded", !isHidden);
             loginForm.setAttribute("hidden", "true");
-            sealImg.setAttribute("hidden", "true);")
+            sealImg.setAttribute("hidden", "true");
         }
     });
 }
@@ -234,6 +235,53 @@ if (resetBtn) {
                         }, 4000);
                     }
                 }
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    });
+}
+
+/**
+ * Event Listener for Update Password Button
+ */
+if (resetPasswordForm) {
+    resetPasswordForm.addEventListener("submit", async (event) => {
+        try {
+            event.preventDefault();
+
+            const updatedPassword = document.getElementById("reset-password").value;
+            const updatedConfirmPassword = document.getElementById("confirm-reset-password").value;
+            const token = document.getElementById("reset-token").value;
+            const resetSuccessMsg = document.getElementById("reset-success-message");
+
+            const response = await fetch("/reset-confirm", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ 
+                    password: updatedPassword,
+                    passwordHash: updatedConfirmPassword,
+                    token: token
+                })
+            });
+
+            if (!response.ok) {
+                if (errorMsg) {
+                    errorMsg.textContent = "Invalid Inputs. Please Try Again";
+                    errorMsg.style.color = "#FF0000";
+                    errorMsg.style.fontWeight = "400";
+                }
+            } else {
+                resetSuccessMsg.textContent = "Password has been updated! Redirecting to login..."
+                resetSuccessMsg.style.color = "#0080AA";
+                resetSuccessMsg.style.fontWeight = "400";
+                resetSuccessMsg.style.fontSize = "1rem";
+                setTimeout(() => {
+                    window.location.href = "/";
+                }, 3000);
+                
             }
         } catch (err) {
             console.error(err);
