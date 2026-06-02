@@ -2,8 +2,14 @@
  * resetPassword.js
  * Author: Billy Conard 
  * Date: 06/01/2026
- * Overview: 
+ * Overview: This file contains the ResetPassword class, which handles all password 
+ * reset functionality for the PCC Food Pantry Notification System. This includes 
+ * generating secure tokens, sending reset emails, validating tokens, and updating
+ * passwords in the database. Routes are registered in server.js and delegate to 
+ * the methods in this class.
  ================================================================================*/
+
+ // Global Constants and Modules
  const crypto = require("crypto");
  const express = require("express");
  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Basic email format validation
@@ -13,17 +19,33 @@
  const saltRounds = 10;
  const { validatePassword } = require("../utilities/passwordValidation.js");
 
+
  module.exports = class ResetPassword {
       constructor(database) {
          this.database = database;
          this.sendEmail = new SendEmail();
       }
 
+      /**
+       * Generates a secure random token for password reset that is sent via email 
+       * Uses the built-in crypto module to create a secure byte string 
+       * Converts it to a hexadecimal string for storage and transmission.
+       * @param {Number} length - number of random bytes to generate
+       * @returns {String} - Hexadecimal token string 
+       */
       async generateToken(length) {
          const token = await crypto.randomBytes(length).toString("hex");
          return token;
       }
 
+      /**
+       * Validates the email format and checks if the email exists in the database.
+       * If valid, generates a secure token, saves it to the database with a 15-minute expiry,
+       * and sends a password reset email to the user via Mailer.js 
+       * @param {Object} req - Express request object
+       * @param {Object} res - Express response object
+       * @returns - Sends 200 on success, 500 on error
+       */
       async sendResetEmail(req, res) {
          try {
             // Validate email format first 
@@ -55,6 +77,15 @@
          }  
       }
 
+      /**
+       * Handles the GET request when a user clicks the password reset link in their email.
+       * Validates that the token in the query string exists in the database and has not expired.
+       * If valid, renders the reset-password EJS form with the token embedded.
+       * If invalid or expired, redirects the user to the login page.
+       * @param {Object} req - Express request object; expects req.query.token
+       * @param {Object} res - Express response object
+       * @returns  - Renders reset-password view or redirects to /
+       */
       async getResetForm(req, res) {
          // Is the token valid and unexpired?
          try {
@@ -74,6 +105,16 @@
          }
       }
 
+      /**
+       * Handles the POST request when a user submits their new password.
+       * Validates the token one final time, checks password complexity requirements,
+       * hashes the new password with bcrypt, updates the database, and clears the 
+       * reset token and expiry. Will redirect to login on success (in progress - BC 06/02/2026).
+       * @param {Object} req - Express request object; expects req.body.token, 
+       *                       req.body["reset-password"], req.body["confirm-reset-password"]
+       * @param {Object} res - Express response object
+       * @returns - Sends 200 on success, 401 on validation failure, 500 on error
+       */
       async resetPassword(req, res) {
          try {
             console.log("Req.body ", req.body);
