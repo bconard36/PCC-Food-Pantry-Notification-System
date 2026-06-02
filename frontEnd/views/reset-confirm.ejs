@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PCC Food Notification - Password Reset Confirmation</title> <!-- Change title with new page title-->
+        <link rel="stylesheet" href="css/base.css">
+        <script src="/scripts/clickHandler.js" defer></script>  
+    </head>
+
+    <body>
+        <div class="bg-fixed"></div>
+        <!-- <script></script> --> 
+        <header>
+            <!-- Container for top nav -->
+            <div class="top-nav">
+                <!-- No links here - JS click handlers will be used to show navigation links-->
+                <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false">
+                    <svg id="nav-icon" width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 1C20 0.734784 19.8946 0.48043 19.7071 0.292893C19.5196 0.105357 19.2652 0 19 
+                        0H1C0.734785 0 0.480431 0.105357 0.292894 0.292893C0.105358 0.48043 1.90735e-06 0.734784 1.90735e-06 
+                        1C1.90735e-06 1.26522 0.105358 1.51957 0.292894 1.70711C0.480431 1.89464 0.734785 2 1 2H19C19.2652 2 
+                        19.5196 1.89464 19.7071 1.70711C19.8946 1.51957 20 1.26522 20 1ZM19 10H1C0.734785 10 0.480431 9.89464 
+                        0.292894 9.70711C0.105358 9.51957 1.90735e-06 9.26522 1.90735e-06 9C1.90735e-06 8.73478 0.105358 8.48043 
+                        0.292894 8.29289C0.480431 8.10536 0.734785 8 1 8H19C19.2652 8 19.5196 8.10536 19.7071 8.29289C19.8946 8.48043 
+                        20 8.73478 20 9C20 9.26522 19.8946 9.51957 19.7071 9.70711C19.5196 9.89464 19.2652 10 19 10ZM19 18H1C0.734785 
+                        18 0.480431 17.8946 0.292894 17.7071C0.105358 17.5196 1.90735e-06 17.2652 1.90735e-06 17C1.90735e-06 16.7348 
+                        0.105358 16.4804 0.292894 16.2929C0.480431 16.1054 0.734785 16 1 16H19C19.2652 16 19.5196 16.1054 19.7071 
+                        16.2929C19.8946 16.4804 20 16.7348 20 17C20 17.2652 19.8946 17.5196 19.7071 17.7071C19.5196 17.8946 19.2652 
+                        18 19 18Z" fill="#FFF"/>
+                    </svg>
+                </button>
+
+                <!-- Middle PCC Logo -->
+                <!-- Link Here to PCC Website-->
+                <div class="pcc-logo">
+                    <a href="https://www.pcc.edu/" target="_blank" rel="noopener noreferrer">
+                        <svg id="pcc-logo"width="51" height="51" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 25.5L25.5 51L51 25.5L25.5 0L0 25.5ZM44.7685 25.5L35.5852 34.6833L31.8955 30.9936C29.4357 
+                            33.5354 26.4019 34.3553 23.9421 34.3553C11.1511 34.2733 10.8232 17.0547 22.0563 16.8087C25.582 16.7267 
+                            28.7797 18.7765 28.6977 22.9582C28.5338 29.1077 20.4984 28.7797 20.4984 25.008C20.4984 24.1881 21.1543 
+                            23.3682 22.0563 23.3682C23.2862 23.3682 23.2862 24.4341 24.3521 24.4341C25.172 24.4341 25.828 23.6961 
+                            25.91 22.9582C26.1559 18.7765 17.4646 18.0386 17.2186 25.008C16.8087 32.7154 31.2395 34.4373 32.0595 
+                            22.9582C32.5514 16.9727 25.008 10.9871 16.8087 14.8408L25.5 6.23151L44.7685 25.5Z" fill="#FFF"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- User Icon-->
+                 <!-- No links here - JS click handlers will be used to show user options-->
+                <div class="user-icon">
+                    <svg id="user-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 10.5C14.4853 10.5 16.5 8.48528 16.5 6C16.5 3.51472 14.4853 1.5 12 1.5C9.51472 1.5 7.5 3.51472 
+                        7.5 6C7.5 8.48528 9.51472 10.5 12 10.5Z" fill="#FFF"/>
+                        <path d="M21 18C21 15.5146 18.9853 13.5 16.5 13.5H7.5C5.01472 13.5 3 15.5146 3 18V22.5H21V18Z" fill="#FFF"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Navigation and Menu Links (hidden by default) -->
+            <!-- Update links with each new page created from this template --> 
+            <!-- Student Navigation -->
+            <nav class="nav-menu" id="student-nav" hidden>
+                <ul>
+                    <li><a href="">My Notifications</a></li>
+                    <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
+                    <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> <!-- Double check this link -->
+                </ul>
+            </nav>
+
+            <!-- User Button Menu -->
+            <div class="user-menu" id="user-menu" hidden>
+                <ul>
+                    <li><a href="">Account Settings</a></li> <!-- Plan to link to MyPCC account settings page-->
+                    <li><a href="">Preferences</a></li> <!-- Keep or remove? Could be within account settings-->
+                    <li><a href="">Sign Out</a></li>
+                </ul>
+            </div>
+        </header>
+
+        <main>
+            <h2> Success! Password has been reset! </h2>
+            <p><a class="reset-return" href="/index">Click Here to Sign In</a></p>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 PCC. All rights reserved.</p>
+        </footer>
+    </body>
+</html>
