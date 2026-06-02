@@ -42,7 +42,7 @@
        * Validates the email format and checks if the email exists in the database.
        * If valid, generates a secure token, saves it to the database with a 15-minute expiry,
        * and sends a password reset email to the user via Mailer.js 
-       * @param {Object} req - Express request object
+       * @param {Object} req - Express request object - expects req.body.email
        * @param {Object} res - Express response object
        * @returns - Sends 200 on success, 500 on error
        */
