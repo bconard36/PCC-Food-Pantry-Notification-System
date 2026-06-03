@@ -81,9 +81,9 @@
 
             await emailer.sendPasswordReset(userEmail, token);
 
-            console.log(`Email found: ${email}`);
-            console.log(`Generated token: ${token}`);
-            console.log(`Generated hash: ${tokenHash}`)
+            // console.log(`Email found: ${email}`);
+            // console.log(`Generated token: ${token}`);
+            // console.log(`Generated hash: ${tokenHash}`);
             return res.sendStatus(200);
          } catch (err) {
             console.error(err);
@@ -107,7 +107,7 @@
             const tokenHash = await this.generateHash(token);
             const tokenCheck = await this.database.validateEmailToken(tokenHash); // Handles query for token match and unexpired time
 
-            console.log(tokenCheck); // Result will be an array
+            // console.log(tokenCheck); // Result will be an array
             if (tokenCheck.length < 1) {
                res.redirect("/");
                return;
@@ -145,7 +145,7 @@
             const password = req.body["reset-password"];
             const passwordConfirm = req.body["confirm-reset-password"];
 
-            console.log(password, passwordConfirm);
+            // console.log(password, passwordConfirm);
             const passwordCheck = validatePassword(password, passwordConfirm);
 
             if (!passwordCheck.valid) {
