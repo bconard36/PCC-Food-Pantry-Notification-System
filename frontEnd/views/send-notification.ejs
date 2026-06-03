@@ -84,6 +84,7 @@
                     <li><a href="/send-notification">Create New Notification</a></li>
                     <li><a href="/notifications-review">Notification Log</a></li>
                     <li><a href="/create-templates">Edit Templates</a></li>
+                    <li><a href="/manage-lists">Manage Subscriber Lists</a></li>
                     <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
                     <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> 
                 </ul>
@@ -149,12 +150,19 @@
 
                 <!-- NEW: Category Dropdown properly centered and mapped -->
                 <div class="form-group" id="listBlock">
-                    <label for="notificationCategory">Target List: </label>
-                    <select id="notificationCategory" name="notificationCategory" required>
-                        <option value="main_campus">Main Campus</option>
-                        <option value="weekend_pantry">Weekend Pantry</option>
-                        <option value="fresh_produce">Fresh Produce</option>
+                    <label for="notificationList">Target List: </label>
+                    <select id="notificationList" name="notificationList" required>
+
+                        <option value="">Select a List</option>
+
+                        <% lists.forEach(list => { %>
+                            <option value="<%= list.ListName %>">
+                                <%= list.ListName %>
+                            </option>
+                        <% }) %>
+
                         <option value="all">Broadcast to All Users</option>
+
                     </select>
                 </div>
 
@@ -226,19 +234,26 @@
                             <button type="submit" class="btn-primary" style="width: 100%; margin-top: 5px;">Update Profile</button>
                         </form>
 
+                        <!--Subscribers can now choose from dynamic admin created lists-->
                         <h3 style="color: #0080AA; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 30px; margin-bottom: 15px;">My Subscriptions</h3>
                         <form id="preferences-lists-form">
                             <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;">
-                                <!-- NOTE: These values perfectly match the dropdown above and the JSON stored in SQL -->
-                                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
-                                    <input type="checkbox" name="subs" value="main_campus" checked> Main Campus Updates
-                                </label>
-                                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
-                                    <input type="checkbox" name="subs" value="weekend_pantry" checked> Weekend Pantry Alerts
-                                </label>
-                                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
-                                    <input type="checkbox" name="subs" value="fresh_produce" checked> Fresh Produce Drops
-                                </label>
+                                <% lists.forEach(list => { %>
+
+                                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+
+                                        <input
+                                            type="checkbox"
+                                            name="subs"
+                                            value="<%= list.ListName %>"
+                                            <%= userPreferences?.includes(list.ListName) ? "checked" : "" %>
+                                        >
+
+                                        <%= list.ListName.replace(/_/g, " ") %>
+
+                                    </label>
+
+                                <% }) %>
                             </div>
                             <div id="subs-success-message" style="color: green; font-size: 0.9rem; margin-bottom: 10px;"></div>
                             <button type="submit" class="btn-secondary" style="width: 100%;">Save Subscriptions</button>
