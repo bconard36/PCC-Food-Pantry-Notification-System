@@ -17,6 +17,7 @@
  const emailer = new SendEmail();
  const bcrypt = require("bcrypt");
  const saltRounds = 10;
+ const byteLength = 32;
  const { validatePassword } = require("../utilities/passwordValidation.js");
 
 
@@ -34,8 +35,18 @@
        * @returns {String} - Hexadecimal token string 
        */
       async generateToken(length) {
-         const token = await crypto.randomBytes(length).toString("hex");
+         const token = crypto.randomBytes(length).toString("hex");
          return token;
+      }
+
+      /**
+       * Hashes a secure token for increased data security 
+       * @param {String} token - a secure random token to be hashed
+       * @returns {String} tokenHash - a hashed token string 
+       */
+      async generateHash(token) {
+         const tokenHash = await crypto.createHash("sha256").update(token).digest("hex");
+         return tokenHash;
       }
 
       /**
@@ -56,20 +67,23 @@
             }
 
             const emailCheck = await this.database.checkEmail(email); // Check if email exists in database
-            const userEmail = emailCheck[0].Email; // Result will be an array - store just the email address
 
-            if (!emailCheck) {
+            if (!emailCheck || emailCheck.length < 1) {
                console.error("Email address not found."); // Replace with #error message 
                return;
             }
 
-            const token = await this.generateToken(32); // Generate a secure token
-            await this.database.saveResetToken(userEmail, token); 
+            const userEmail = emailCheck[0].Email; // Result will be an array - store just the email address
 
-            emailer.sendPasswordReset(userEmail, token);
+            const token = await this.generateToken(byteLength); // Generate a secure token
+            const tokenHash = await this.generateHash(token); // Hash secure token 
+            await this.database.saveResetToken(userEmail, tokenHash); // Store hash token value 
+
+            await emailer.sendPasswordReset(userEmail, token);
 
             console.log(`Email found: ${email}`);
             console.log(`Generated token: ${token}`);
+            console.log(`Generated hash: ${tokenHash}`)
             return res.sendStatus(200);
          } catch (err) {
             console.error(err);
@@ -90,7 +104,8 @@
          // Is the token valid and unexpired?
          try {
             const token = req.query.token;
-            const tokenCheck = await this.database.validateEmailToken(token); // Handles query for token match and unexpired time
+            const tokenHash = await this.generateHash(token);
+            const tokenCheck = await this.database.validateEmailToken(tokenHash); // Handles query for token match and unexpired time
 
             console.log(tokenCheck); // Result will be an array
             if (tokenCheck.length < 1) {
@@ -117,14 +132,13 @@
        */
       async resetPassword(req, res) {
          try {
-            console.log("Req.body ", req.body);
             // Validate token one more time 
             const token = req.body.token;
-            const tokenCheck = await this.database.validateEmailToken(token);
+            const tokenHash = await this.generateHash(token);
+            const tokenCheck = await this.database.validateEmailToken(tokenHash);
             
             if (tokenCheck.length < 1) {
                res.redirect("/");
-               res.sendStatus(500);
                return;
             }
 
@@ -141,14 +155,14 @@
             }
 
             const newHash = await bcrypt.hash(password, saltRounds);
-            const hashUpdateConfirm = await this.database.updatePasswordHash(newHash, token);
+            const hashUpdateConfirm = await this.database.updatePasswordHash(newHash, tokenHash);
 
             if (!hashUpdateConfirm) {
                console.log("Error updating password");
                return;
             } 
 
-            const removeToken = await this.database.removeResetToken(token);
+            const removeToken = await this.database.removeResetToken(tokenHash);
 
             if (!removeToken) {
                console.log("Error removing token from DB.");
