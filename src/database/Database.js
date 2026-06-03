@@ -322,7 +322,7 @@ module.exports = class Database {
 
     async saveResetToken(email, tokenHash) {
         try {
-            console.log(`Saving reset token hash for ${email}: ${tokenHash}:`);
+            // console.log(`Saving reset token hash for ${email}: ${tokenHash}:`);
             let pool = await this.pool;
             return await pool.request()
                 .input("Email", this.sql.VarChar(255), email)
