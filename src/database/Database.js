@@ -289,27 +289,27 @@ module.exports = class Database {
         }
     }
 
-    async saveResetToken(email, token) {
+    async saveResetToken(email, tokenHash) {
         try {
-            console.log(`Saving reset token for ${email}: ${token}:`);
+            console.log(`Saving reset token hash for ${email}: ${tokenHash}:`);
             let pool = await this.pool;
             return await pool.request()
                 .input("Email", this.sql.VarChar(255), email)
-                .input("Token", this.sql.VarChar(255), token)
+                .input("TokenHash", this.sql.VarChar(255), tokenHash)
                 .input("Expiry", this.sql.DateTime, new Date(Date.now() + 900000)) // 15 minute expiration on tokens
-                .query("UPDATE Users SET ResetToken = @Token, Expiry = @Expiry WHERE Email = @Email"); 
+                .query("UPDATE Users SET ResetToken = @TokenHash, Expiry = @Expiry WHERE Email = @Email"); 
         } catch (err) {
             console.error("DB Save Password Reset Token Error: ", err);
             throw err;
         }
     }
 
-    async validateEmailToken(token) {
+    async validateEmailToken(tokenHash) {
         try {
             let pool = await this.pool;
             let result = await pool.request()
-                .input("Token", this.sql.NVarChar(255), token)
-                .query("SELECT ResetToken, Expiry FROM Users WHERE ResetToken = @Token AND Expiry > GETDATE();")
+                .input("TokenHash", this.sql.NVarChar(255), tokenHash)
+                .query("SELECT ResetToken, Expiry FROM Users WHERE ResetToken = @TokenHash AND Expiry > GETDATE();")
             return result.recordset;
         } catch (err) {
             console.error("Email Validation Link Error: ", err);
@@ -317,13 +317,13 @@ module.exports = class Database {
         }
     }
 
-    async updatePasswordHash(hash, token) {
+    async updatePasswordHash(hash, tokenHash) {
         try {
             let pool = await this.pool;
             return await pool.request()
                 .input("PasswordHash", this.sql.NVarChar(255), hash)
-                .input("Token", this.sql.NVarChar(255), token)
-                .query("UPDATE Users SET PasswordHash = @PasswordHash WHERE ResetToken = @Token")
+                .input("TokenHash", this.sql.NVarChar(255), tokenHash)
+                .query("UPDATE Users SET PasswordHash = @PasswordHash WHERE ResetToken = @TokenHash")
         } catch (err) {
             console.error("DB Update Password Hash Error: ", err);
         }
