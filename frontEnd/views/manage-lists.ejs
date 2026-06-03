@@ -1,0 +1,273 @@
+<!-- ---------------------------------------------------------------------------------------------------------------------
+    Send Notification Page 
+    Author: Nelson Jeffers
+    Date: 06/2/26
+    Description: This EJS file is the page used to create new subscriber list categories.
+------------------------------------------------------------------------------------------------------------------------->
+
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PCC Send Notification</title>
+        <link rel="stylesheet" href="css/base.css"> 
+        <link rel="stylesheet" href="css/notification.css">
+        <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
+        <style>
+            /* Modal Styles */
+            .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: center; z-index: 2000; }
+            .modal-content { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.25); display: flex; flex-direction: column; }
+            .modal-header { background: #0080AA; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 1.2rem; font-weight: bold; }
+            .modal-close { cursor: pointer; font-size: 1.6rem; line-height: 1; color: #fff; }
+            .form-control { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-family: inherit; }
+        </style>
+        <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+        <script src="/scripts/quill.js"></script>
+        <script src="/scripts/toggle.js" defer></script>
+        <script>
+            window.currentUser = <%- JSON.stringify(user || null) %>;
+        </script>
+        <script src="/scripts/dashboard.js" defer></script>
+        <script src="/scripts/preferences.js" defer></script>
+    </head>
+
+    <body>
+        <div class="bg-fixed"></div>
+        <header>
+            <div class="top-nav">
+                <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false">
+                    <svg id="nav-icon" width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 1C20 0.734784 19.8946 0.48043 19.7071 0.292893C19.5196 0.105357 19.2652 0 19 
+                        0H1C0.734785 0 0.480431 0.105357 0.292894 0.292893C0.105358 0.48043 1.90735e-06 0.734784 1.90735e-06 
+                        1C1.90735e-06 1.26522 0.105358 1.51957 0.292894 1.70711C0.480431 1.89464 0.734785 2 1 2H19C19.2652 2 
+                        19.5196 1.89464 19.7071 1.70711C19.8946 1.51957 20 1.26522 20 1ZM19 10H1C0.734785 10 0.480431 9.89464 
+                        0.292894 9.70711C0.105358 9.51957 1.90735e-06 9.26522 1.90735e-06 9C1.90735e-06 8.73478 0.105358 8.48043 
+                        0.292894 8.29289C0.480431 8.10536 0.734785 8 1 8H19C19.2652 8 19.5196 8.10536 19.7071 8.29289C19.8946 8.48043 
+                        20 8.73478 20 9C20 9.26522 19.8946 9.51957 19.7071 9.70711C19.5196 9.89464 19.2652 10 19 10ZM19 18H1C0.734785 
+                        18 0.480431 17.8946 0.292894 17.7071C0.105358 17.5196 1.90735e-06 17.2652 1.90735e-06 17C1.90735e-06 16.7348 
+                        0.105358 16.4804 0.292894 16.2929C0.480431 16.1054 0.734785 16 1 16H19C19.2652 16 19.5196 16.1054 19.7071 
+                        16.2929C19.8946 16.4804 20 16.7348 20 17C20 17.2652 19.8946 17.5196 19.7071 17.7071C19.5196 17.8946 19.2652 
+                        18 19 18Z" fill="#FFF"/>
+                    </svg>
+                </button>
+
+                <div class="pcc-logo">
+                    <a href="https://www.pcc.edu/" target="_blank" rel="noopener noreferrer">
+                        <svg id="pcc-logo"width="51" height="51" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 25.5L25.5 51L51 25.5L25.5 0L0 25.5ZM44.7685 25.5L35.5852 34.6833L31.8955 30.9936C29.4357 
+                            33.5354 26.4019 34.3553 23.9421 34.3553C11.1511 34.2733 10.8232 17.0547 22.0563 16.8087C25.582 16.7267 
+                            28.7797 18.7765 28.6977 22.9582C28.5338 29.1077 20.4984 28.7797 20.4984 25.008C20.4984 24.1881 21.1543 
+                            23.3682 22.0563 23.3682C23.2862 23.3682 23.2862 24.4341 24.3521 24.4341C25.172 24.4341 25.828 23.6961 
+                            25.91 22.9582C26.1559 18.7765 17.4646 18.0386 17.2186 25.008C16.8087 32.7154 31.2395 34.4373 32.0595 
+                            22.9582C32.5514 16.9727 25.008 10.9871 16.8087 14.8408L25.5 6.23151L44.7685 25.5Z" fill="#FFF"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="user-icon">
+                    <svg id="user-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 10.5C14.4853 10.5 16.5 8.48528 16.5 6C16.5 3.51472 14.4853 1.5 12 1.5C9.51472 1.5 7.5 3.51472 
+                        7.5 6C7.5 8.48528 9.51472 10.5 12 10.5Z" fill="#FFF"/>
+                        <path d="M21 18C21 15.5146 18.9853 13.5 16.5 13.5H7.5C5.01472 13.5 3 15.5146 3 18V22.5H21V18Z" fill="#FFF"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Admin Navigation -->
+            <% if (user && user.role === "Admin") { %>
+            <nav class="nav-menu" id="admin-nav" hidden>
+                <ul>
+                    <li><a href="/dashboard">My Notifications</a></li>
+                    <li><a href="/send-notification">Create New Notification</a></li>
+                    <li><a href="/notifications-review">Notification Log</a></li>
+                    <li><a href="/create-templates">Edit Templates</a></li>
+                    <li><a href="/manage-lists">Manage Subscriber Lists</a></li>
+                    <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
+                    <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li> 
+                </ul>
+            </nav>
+            <% } else { %>
+            <!-- Student Navigation -->
+            <nav class="nav-menu" id="student-nav" hidden>
+                <ul>
+                    <li><a href="/dashboard">My Notifications</a></li>
+                    <li><a href="https://www.pcc.edu/news/" target="_blank" rel="noopener noreferrer">PCC News</a></li>
+                    <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">My PCC</a></li>
+                </ul>
+            </nav>
+            <% } %>
+
+            <!-- User Button Menu -->
+            <div class="user-menu" id="user-menu" hidden>
+                <ul>
+                    <li><a href="https://my.pcc.edu/" target="_blank" rel="noopener noreferrer">Account Settings</a></li>
+                    <li><a href="#" class="open-preferences-btn">Preferences</a></li>
+                    <li id="sign-out"><a class="sign-out-link">Sign Out</a></li>
+                </ul>
+            </div>
+        </header>
+
+        <main>
+            <div class="welcome-message-container"> 
+                <div id="user-welcome" hidden></div>
+            </div>
+
+            <div class="subscriberlist">
+                <h1>Subscriber Lists</h1>
+
+                <form action="/manage-lists/create" method="POST">
+                    <label for="listName">New Subscriber List</label>
+                    <input
+                        type="text"
+                        id="listName"
+                        name="listName"
+                        required
+                    >
+                    <button type="submit">Create List</button>
+                </form>
+                <br>
+                
+                <h2>Existing Lists:</h2>
+                <br>
+                <ul>
+                    <% lists.forEach(list => { %>
+                        <li><%= list.ListName %></li>
+                    <% }) %>
+                </ul>
+            </div>
+
+            <!-- GLOBAL PREFERENCES MODAL BLOCK -->
+            <div id="preferencesModalOverlay" class="modal-overlay">
+                <div class="modal-content" style="width: 550px; max-width: 95%;">
+                    <div class="modal-header">
+                        <span>Account Preferences</span>
+                        <span class="modal-close" id="close-preferences-modal">&times;</span>
+                    </div>
+                    <div class="modal-body" style="padding: 25px 30px; height: auto; max-height: 85vh; overflow-y: auto;">
+                        
+                        <h3 style="color: #0080AA; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-bottom: 15px;">Profile Settings</h3>
+                        <form id="preferences-profile-form">
+                            <div class="form-group" style="margin-bottom: 10px;">
+                                <label>Username</label>
+                                <input type="text" id="pref-username" name="username" class="form-control" required>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 10px;">
+                                <label>Email Address</label>
+                                <input type="email" id="pref-email" name="email" class="form-control" required>
+                            </div>
+                            
+                            <!-- Phone & SMS Additions -->
+                            <div class="form-group" style="margin-bottom: 10px;">
+                                <label>Phone Number (SMS)</label>
+                                <input type="tel" id="pref-phone" name="phone" class="form-control" placeholder="(555) 555-5555">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                    <input type="checkbox" id="pref-sms-optin" name="smsOptIn"> Opt-in to receive SMS alerts
+                                </label>
+                            </div>
+
+                            <div class="password-wrapper" style="margin-bottom: 10px;">
+                                <div class="form-group">
+                                    <label>New Password (Leave blank to keep current)</label>
+                                    <div style="position: relative;">
+                                        <input type="password" id="pref-password" name="password" class="form-control" style="padding-right: 45px;">
+                                        <svg class="password-toggle" width="33" height="17" viewBox="0 0 33 17" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; width: 20px; height: 20px;">
+                                            <path d="M30.7182 6.34564C22.7392 -1.78188 9.76078 -1.78188 1.78183 6.34564L0.502499 7.63788C0.165834 7.97794 0.165834 8.52204 0.502499 8.86211L1.78183 10.1544C9.76078 18.2819 22.7392 18.2819 30.7182 10.1544L31.9975 8.86211C32.3342 8.52204 32.3342 7.97794 31.9975 7.63788L30.7182 6.34564Z" stroke="#0F0F0F" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M16.25 12.25C18.4592 12.25 20.25 10.4592 20.25 8.25C20.25 6.04094 18.4592 4.25 16.25 4.25C14.0409 4.25 12.25 6.04094 12.25 8.25C12.25 10.4592 14.0409 12.25 16.25 12.25Z" stroke="#0F0F0F" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="password-wrapper" style="margin-bottom: 10px;">
+                                <div class="form-group">
+                                    <label>Confirm New Password</label>
+                                    <div style="position: relative;">
+                                        <input type="password" id="pref-confirm-password" name="confirm-password" class="form-control" style="padding-right: 45px;">
+                                        <svg class="password-toggle" width="33" height="17" viewBox="0 0 33 17" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; width: 20px; height: 20px;">
+                                            <path d="M30.7182 6.34564C22.7392 -1.78188 9.76078 -1.78188 1.78183 6.34564L0.502499 7.63788C0.165834 7.97794 0.165834 8.52204 0.502499 8.86211L1.78183 10.1544C9.76078 18.2819 22.7392 18.2819 30.7182 10.1544L31.9975 8.86211C32.3342 8.52204 32.3342 7.97794 31.9975 7.63788L30.7182 6.34564Z" stroke="#0F0F0F" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M16.25 12.25C18.4592 12.25 20.25 10.4592 20.25 8.25C20.25 6.04094 18.4592 4.25 16.25 4.25C14.0409 4.25 12.25 6.04094 12.25 8.25C12.25 10.4592 14.0409 12.25 16.25 12.25Z" stroke="#0F0F0F" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="pref-error-message" style="color: red; font-size: 0.9rem; margin-bottom: 10px;"></div>
+                            <div id="pref-success-message" style="color: green; font-size: 0.9rem; margin-bottom: 10px;"></div>
+                            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 5px;">Update Profile</button>
+                        </form>
+
+                        <!--Subscribers can now choose from dynamic admin created lists-->
+                        <h3 style="color: #0080AA; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 30px; margin-bottom: 15px;">My Subscriptions</h3>
+                        <form id="preferences-lists-form">
+                            <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;">
+                                <% lists.forEach(list => { %>
+
+                                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+
+                                        <input
+                                            type="checkbox"
+                                            name="subs"
+                                            value="<%= list.ListName %>"
+                                            <%= userPreferences?.includes(list.ListName) ? "checked" : "" %>
+                                        >
+
+                                        <%= list.ListName.replace(/_/g, " ") %>
+
+                                    </label>
+
+                                <% }) %>
+                            </div>
+                            <div id="subs-success-message" style="color: green; font-size: 0.9rem; margin-bottom: 10px;"></div>
+                            <button type="submit" class="btn-secondary" style="width: 100%;">Save Subscriptions</button>
+                        </form>
+
+                        <h3 style="color: #DC2626; border-bottom: 1px solid #FCA5A5; padding-bottom: 5px; margin-top: 30px; margin-bottom: 15px;">Danger Zone</h3>
+                        <p style="font-size: 0.85rem; color: #4B5563; margin-bottom: 15px;">Once you delete your account, there is no going back. Please be certain.</p>
+                        <button type="button" id="delete-account-btn" style="background-color: #DC2626; color: white; border: none; padding: 10px; border-radius: 4px; width: 100%; font-weight: bold; cursor: pointer;">Delete My Account</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Delete Confirmation Modal -->
+            <div id="deleteAccountModalOverlay" class="modal-overlay">
+                <div class="modal-content" style="width: 450px; max-width: 95%;">
+                    <div class="modal-header" style="background: #DC2626;">
+                        <span>Confirm Account Deletion</span>
+                        <span class="modal-close" id="close-delete-modal">&times;</span>
+                    </div>
+                    <div class="modal-body" style="padding: 25px 30px;">
+                        <p style="margin-bottom: 15px; font-size: 0.95rem; color: #4B5563;">To permanently delete your account, please verify your identity by entering your current password.</p>
+                        
+                        <div class="password-wrapper" style="margin-bottom: 20px;">
+                            <div class="form-group">
+                                <label style="font-weight: bold;">Current Password</label>
+                                <div style="position: relative;">
+                                    <input type="password" id="delete-confirm-password" class="form-control" style="padding-right: 45px;" required>
+                                    <svg class="password-toggle" width="33" height="17" viewBox="0 0 33 17" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; width: 20px; height: 20px;">
+                                        <path d="M30.7182 6.34564C22.7392 -1.78188 9.76078 -1.78188 1.78183 6.34564L0.502499 7.63788C0.165834 7.97794 0.165834 8.52204 0.502499 8.86211L1.78183 10.1544C9.76078 18.2819 22.7392 18.2819 30.7182 10.1544L31.9975 8.86211C32.3342 8.52204 32.3342 7.97794 31.9975 7.63788L30.7182 6.34564Z" stroke="#0F0F0F" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M16.25 12.25C18.4592 12.25 20.25 10.4592 20.25 8.25C20.25 6.04094 18.4592 4.25 16.25 4.25C14.0409 4.25 12.25 6.04094 12.25 8.25C12.25 10.4592 14.0409 12.25 16.25 12.25Z" stroke="#0F0F0F" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="delete-error-message" style="color: red; font-size: 0.9rem; margin-bottom: 15px;"></div>
+                        
+                        <div style="display: flex; gap: 15px; justify-content: flex-end;">
+                            <button type="button" id="cancel-delete-btn" class="btn-secondary" style="background: #fff; color: #4B5563; border: 1px solid #D1D5DB; width: 100px;">Cancel</button>
+                            <button type="button" id="confirm-delete-account-btn" class="btn-primary" style="background: #DC2626; margin: 0; width: auto; padding: 10px 20px;">Delete Account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END GLOBAL PREFERENCES MODAL BLOCK -->
+        </main>
+
+        <footer>
+            <p>&copy; 2026 PCC. All rights reserved.</p>
+        </footer>
+    </body>
+</html>

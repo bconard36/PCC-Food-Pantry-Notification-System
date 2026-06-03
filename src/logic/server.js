@@ -95,15 +95,17 @@ app.get("/create-account", (req, res) => res.render("create-account"));
 
 // Dashboard Page 
 // Use req.session.user to ensure proper dashboard access 
-app.get("/dashboard", (req, res) => {
+app.get("/dashboard", async (req, res) => {
     if (!req.session.user) {
         res.redirect("/");
     } else {
-        res.render("dashboard", { user: req.session.user });
+        const lists = await db.fetchSubscriberLists();
+        let userPreferences = [];
+        res.render("dashboard", { user: req.session.user, lists, userPreferences });
     }
 });
 
-app.get("/send-notification", requireLogin, (req, res) => notificationManager.showForm(req, res));
+app.get("/send-notification",  requireAdmin, (req, res) => notificationManager.showForm(req, res));
 app.get("/notifications-review", requireAdmin, (req, res) => res.render("notifications-review", { user: req.session.user }));
 app.get("/create-templates", requireAdmin, (req, res) => res.render("create-templates", { user: req.session.user }));
 
@@ -230,6 +232,61 @@ app.post("/api/notifications", (req, res) => notificationController.resendNotifi
 app.get("/api/templates", (req, res) => notificationController.getTemplates(req, res));
 app.post('/api/templates', (req, res) => notificationController.saveTemplate(req, res));
 app.delete('/api/templates/:id', (req, res) => notificationController.deleteTemplate(req, res));
+
+/**
+ * Connects Subscriber list editor to the server
+ */
+app.get("/manage-lists", requireLogin, async (req,res) => {
+    const lists = await db.fetchSubscriberLists();
+
+    let userPreferences = [];
+
+    try {
+        userPreferences = JSON.parse(req.session.user.preferences || "[]");
+    } catch (err) {
+        userPreferences = [];
+    }
+
+    res.render("manage-lists", {
+        user: req.session.user,
+        lists,
+        userPreferences
+    });
+});
+
+app.post("/manage-lists/create", requireLogin, async (req, res) => {
+    const listName = req.body.listName?.trim();
+    if (!listName) {
+        return res.status(400).send("List name required");
+    }
+    await db.createSubscriberList(listName);
+
+    res.redirect("/manage-lists");
+});
+
+app.post("/api/users/:id/preferences", async (req, res) => {
+
+    const userId = req.params.id;
+    const listName = req.body.listName;
+
+    const user = await db.getUserById(userId);
+
+    let prefs = [];
+
+    try {
+        prefs = JSON.parse(user.Preferences || "[]");
+    } catch {
+        prefs = [];
+    }
+
+    if (!prefs.includes(listName)) {
+        prefs.push(listName);
+    }
+
+    await db.updateUserPreferences(userId, prefs);
+
+    res.json({ success: true, preferences: prefs });
+});
 
 
 // ==========================================

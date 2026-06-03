@@ -134,7 +134,8 @@ label {
     color: #0080AA;
 }
 
-#notificationTemplate {
+#notificationTemplate,
+#notificationList {
     background-color: #0080AA;
     color: #fff;
     padding: 1%;
@@ -177,6 +178,13 @@ input {
     overflow: hidden;
     border: 1px solid #000;
     background: #fff;
+}
+
+.ql-editor p,
+.ql-editor h1,
+.ql-editor h2,
+.ql-editor h3 {
+    color: initial;
 }
 
 .ql-toolbar {
