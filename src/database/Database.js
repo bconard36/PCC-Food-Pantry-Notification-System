@@ -113,15 +113,15 @@ module.exports = class Database {
             `);
     }
 
-    async getRecipientsByCategory(category) {
+    async getRecipientsByList(listName) {
         try {
             let pool = await this.pool;
             let request = pool.request();
             let query = `SELECT Email, Phone, SMS_OptIn FROM Users WHERE Email IS NOT NULL`;
 
-            if (category && category !== 'all') {
-                request.input('CategoryFilter', this.sql.NVarChar, `%${category}%`);
-                query += ` AND Preferences LIKE @CategoryFilter`;
+            if (listName && listName !== 'all') {
+                request.input('ListName', this.sql.NVarChar, `%${listName}%`);
+                query += ` AND Preferences LIKE @ListName`;
             }
 
             let result = await request.query(query);
@@ -190,6 +190,37 @@ module.exports = class Database {
             throw err;
         }
     }
+
+    async fetchSubscriberLists() {
+        const result = await this.pool.request().query(`
+            SELECT ListID, ListName
+            FROM SubscriberLists
+            ORDER BY ListName
+        `);
+
+        return result.recordset;
+    }
+
+    async createSubscriberList(listName) {
+        return await this.pool.request()
+            .input("ListName", sql.NVarChar(100), listName)
+            .query(`
+                INSERT INTO SubscriberLists (ListName)
+                VALUES (@ListName)
+            `);
+    }
+
+    async updateUserPreferences(userId, prefs) {
+
+    await this.pool.request()
+        .input("UserID", userId)
+        .input("Preferences", JSON.stringify(prefs))
+        .query(`
+            UPDATE Users
+            SET Preferences = @Preferences
+            WHERE UserID = @UserID
+        `);
+}
 
     async fetchTemplates() {
         try {

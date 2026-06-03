@@ -18,10 +18,14 @@ module.exports = class NotificationManager {
     }
 
     async showForm(req, res) {
+        const lists = await this.database.fetchSubscriberLists();
         const templates = await this.database.fetchTemplates();
+        let userPreferences = [];
         res.render('send-notification', {
             user: req.session.user,
-            templates
+            templates,
+            lists,
+            userPreferences
         });
     }
 
@@ -31,18 +35,38 @@ module.exports = class NotificationManager {
                 return res.status(401).send("No logged in user");
             }
 
+            const recipientList = req.body.recipientList;
+
             const sendUserId = req.session.user.userId;
             const subject = req.body.subject;
             const message = req.body.message;
-            const category = req.body.notificationCategory || 'main_campus';
+            const targetList = req.body.notificationList || 'main_campus';
 
             const validation = validateNotification(subject, message);
             if (!validation.valid) {
                 return res.status(400).send(validation.error);
             }
 
-            const records = await this.database.getRecipientsByCategory(category);
-            const recipients = records.map(r => r.Email);
+            const records = await this.database.getRecipientsByList(targetList);
+            const recipients = records
+                .filter(user => {
+
+                    if (
+                        !recipientList ||
+                        recipientList === "all"
+                    ) {
+                        return true;
+                    }
+
+                    try {
+                        const preferences = 
+                            JSON.parse(user.Preferences || "[]");
+                        return preferences.includes(recipientList);
+                    } catch {
+                        return false;
+                    }
+                })
+                .map(user => user.Email);
 
             if (!recipients.length) {
                 console.warn("No subscribers found for this category.");
@@ -57,7 +81,7 @@ module.exports = class NotificationManager {
                 subject,
                 message,
                 subscriberCount,
-                category
+                targetList
             );
 
             res.render('confirmation', { subject, message, user: req.session.user });
