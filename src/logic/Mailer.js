@@ -65,7 +65,15 @@ module.exports = class SendEmail {
     }
 
     async sendPasswordReset(email, token) {
-        const resetLink = `http://localhost:3000/reset-password?token=${token}`;
+        // Use built-in URL class to prevent malformed URLs
+        const url = new URL('http://localhost:3000/reset-password');
+        
+        // Append the token to the url search parameters
+        url.searchParams.append("token", token);
+
+        // Stringify URL
+        const resetLink = url.toString();
+        // const resetLink = `http://localhost:3000/reset-password?token=${token}`;
 
         const htmlTemplate = `
         <div style="max-width:600px;margin:auto;padding:20px;">
