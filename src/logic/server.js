@@ -288,6 +288,24 @@ app.post("/api/users/:id/preferences", async (req, res) => {
     res.json({ success: true, preferences: prefs });
 });
 
+app.delete('/api/lists/:id', requireAdmin, async (req, res) => {
+    try {
+
+        await db.deleteSubscriberList(req.params.id);
+
+        res.json({ success: true });
+
+    } catch (err) {
+
+        console.error(err);
+
+        res.status(500).json({
+            success: false,
+            error: "Unable to delete list"
+        });
+    }
+});
+
 
 // ==========================================
 // PREFERENCES & ACCOUNT ROUTES

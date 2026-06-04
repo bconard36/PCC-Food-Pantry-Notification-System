@@ -40,33 +40,42 @@ module.exports = class NotificationManager {
             const sendUserId = req.session.user.userId;
             const subject = req.body.subject;
             const message = req.body.message;
-            const targetList = req.body.notificationList || 'main_campus';
+            const targetLists = Array.isArray(req.body.notificationLists)
+                ? req.body.notificationLists
+                : [req.body.notificationLists].filter(Boolean);
 
             const validation = validateNotification(subject, message);
             if (!validation.valid) {
                 return res.status(400).send(validation.error);
             }
 
-            const records = await this.database.getRecipientsByList(targetList);
-            const recipients = records
-                .filter(user => {
+            const recipientSet = new Set();
 
-                    if (
-                        !recipientList ||
-                        recipientList === "all"
-                    ) {
-                        return true;
-                    }
-
-                    try {
-                        const preferences = 
-                            JSON.parse(user.Preferences || "[]");
-                        return preferences.includes(recipientList);
-                    } catch {
-                        return false;
-                    }
-                })
-                .map(user => user.Email);
+            for (const listName of targetLists) {
+                const records = await this.database.getRecipientsByList(listName);
+                records
+                    .filter(user => {
+                        if (
+                            !recipientList ||
+                            recipientList === "all"
+                        ) {
+                            return true;
+                        }
+                        try {
+                            const preferences =
+                                JSON.parse(user.Preferences || "[]");
+                            return preferences.includes(recipientList);
+                        } catch {
+                            return false;
+                        }
+                    })
+                    .forEach(user => {
+                        if (user.Email) {
+                            recipientSet.add(user.Email);
+                        }
+                    });
+            }
+            const recipients = [...recipientSet];
 
             if (!recipients.length) {
                 console.warn("No subscribers found for this category.");
@@ -81,7 +90,7 @@ module.exports = class NotificationManager {
                 subject,
                 message,
                 subscriberCount,
-                targetList
+                JSON.stringify(targetLists)
             );
 
             res.render('confirmation', { subject, message, user: req.session.user });

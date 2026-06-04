@@ -150,20 +150,27 @@
 
                 <!-- NEW: Category Dropdown properly centered and mapped -->
                 <div class="form-group" id="listBlock">
-                    <label for="notificationList">Target List: </label>
-                    <select id="notificationList" name="notificationList" required>
+                    <label>Target Lists:</label>
 
-                        <option value="">Select a List</option>
+                    <div class="list-selector">
+
+                        <label>
+                            <input type="checkbox"
+                                name="notificationLists"
+                                value="all">
+                            Broadcast to All Users
+                        </label>
 
                         <% lists.forEach(list => { %>
-                            <option value="<%= list.ListName %>">
+                            <label>
+                                <input type="checkbox"
+                                    name="notificationLists"
+                                    value="<%= list.ListName %>">
                                 <%= list.ListName %>
-                            </option>
+                            </label>
                         <% }) %>
 
-                        <option value="all">Broadcast to All Users</option>
-
-                    </select>
+                    </div>
                 </div>
 
                 <div class="buttons">

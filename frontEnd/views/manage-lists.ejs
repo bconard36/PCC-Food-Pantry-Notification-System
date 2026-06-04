@@ -13,7 +13,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>PCC Send Notification</title>
         <link rel="stylesheet" href="css/base.css"> 
-        <link rel="stylesheet" href="css/notification.css">
+        <link rel="stylesheet" href="css/manage-lists.css">
         <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
         <style>
             /* Modal Styles */
@@ -29,6 +29,7 @@
         <script>
             window.currentUser = <%- JSON.stringify(user || null) %>;
         </script>
+        <script src="/scripts/manage-lists.js"></script>
         <script src="/scripts/dashboard.js" defer></script>
         <script src="/scripts/preferences.js" defer></script>
     </head>
@@ -118,24 +119,44 @@
                 <h1>Subscriber Lists</h1>
 
                 <form action="/manage-lists/create" method="POST">
-                    <label for="listName">New Subscriber List</label>
+                    <label for="listName">New Subscriber List: </label>
                     <input
                         type="text"
                         id="listName"
                         name="listName"
                         required
                     >
-                    <button type="submit">Create List</button>
+                    <button class="primary-btn" type="submit">Create List</button>
                 </form>
                 <br>
                 
                 <h2>Existing Lists:</h2>
                 <br>
-                <ul>
-                    <% lists.forEach(list => { %>
-                        <li><%= list.ListName %></li>
-                    <% }) %>
-                </ul>
+                <table class="lists-table">
+                    <thead>
+                        <tr>
+                            <th>List Name</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% lists.forEach(list => { %>
+                            <tr>
+                                <td><%= list.ListName %></td>
+
+                                <td>
+                                    <button
+                                        class="delete-list-btn"
+                                        data-id="<%= list.ListID %>"
+                                        data-name="<%= list.ListName %>">
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
             </div>
 
             <!-- GLOBAL PREFERENCES MODAL BLOCK -->
