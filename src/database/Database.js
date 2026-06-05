@@ -210,6 +210,133 @@ module.exports = class Database {
             `);
     }
 
+async deleteSubscriberList(listId) {
+
+    try {
+
+        const pool = await this.pool;
+
+        // Get the list name before deleting
+        const listResult = await pool.request()
+            .input(
+                'ListID',
+                this.sql.Int,
+                listId
+            )
+            .query(`
+                SELECT ListName
+                FROM SubscriberLists
+                WHERE ListID = @ListID
+            `);
+
+        if (listResult.recordset.length === 0) {
+            throw new Error("List not found");
+        }
+
+        const listName =
+            listResult.recordset[0].ListName;
+
+        // Get all users
+        const usersResult = await pool.request()
+            .query(`
+                SELECT UserID, Preferences
+                FROM Users
+            `);
+
+        // Remove the list from each user's preferences
+        for (const user of usersResult.recordset) {
+
+            let preferences = [];
+
+            try {
+                preferences =
+                    JSON.parse(user.Preferences || "[]");
+            } catch {
+                continue;
+            }
+
+            const updatedPreferences =
+                preferences.filter(
+                    pref => pref !== listName
+                );
+
+            await pool.request()
+                .input(
+                    'UserID',
+                    this.sql.Int,
+                    user.UserID
+                )
+                .input(
+                    'Preferences',
+                    this.sql.NVarChar,
+                    JSON.stringify(updatedPreferences)
+                )
+                .query(`
+                    UPDATE Users
+                    SET Preferences = @Preferences
+                    WHERE UserID = @UserID
+                `);
+        }
+
+        // Finally delete the list
+        await pool.request()
+            .input(
+                'ListID',
+                this.sql.Int,
+                listId
+            )
+            .query(`
+                DELETE FROM SubscriberLists
+                WHERE ListID = @ListID
+            `);
+
+    } catch (err) {
+
+        console.error(
+            "Delete Subscriber List Error:",
+            err
+        );
+
+        throw err;
+    }
+}
+
+async removeListFromUserPreferences(listName) {
+    const pool = await this.pool;
+
+    const users = await pool.request().query(`
+        SELECT UserID, Preferences
+        FROM Users
+    `);
+
+    for (const user of users.recordset) {
+
+        let prefs = [];
+
+        try {
+            prefs = JSON.parse(user.Preferences || "[]");
+        } catch {
+            continue;
+        }
+
+        const updatedPrefs =
+            prefs.filter(pref => pref !== listName);
+
+        await pool.request()
+            .input('UserID', this.sql.Int, user.UserID)
+            .input(
+                'Preferences',
+                this.sql.NVarChar,
+                JSON.stringify(updatedPrefs)
+            )
+            .query(`
+                UPDATE Users
+                SET Preferences = @Preferences
+                WHERE UserID = @UserID
+            `);
+    }
+}
+
     async updateUserPreferences(userId, prefs) {
 
     await this.pool.request()

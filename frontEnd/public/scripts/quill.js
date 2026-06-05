@@ -32,12 +32,12 @@ class NotificationEditor {
       //Rich Text Editor Toolbar Settings
       this.toolbarOptions = [
         [{ font: [] }],
+        [{ size: ["small", false, "large", "huge"] }],
         [{ header: [1, 2, 3, false] }],
         ["bold", "italic", "underline"],
         [{ color: [] }],
         [{ list: "ordered" }, { list: "bullet" }],
         [{ align: [] }],
-        ["link", "image"]
       ];
 
       //Initates the Quill Rich Text Editor
