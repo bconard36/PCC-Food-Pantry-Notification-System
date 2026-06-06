@@ -62,15 +62,13 @@
             // Validate email format first 
             const email = req.body.email;
             if (email === "" || !emailRegex.test(email)) {
-               console.error("Invalid email address."); // Replace with #error-message 
-               return;
+               return res.status(400).json({ error: "Invalid email address." });
             }
 
             const emailCheck = await this.database.checkEmail(email); // Check if email exists in database
 
             if (!emailCheck || emailCheck.length < 1) {
-               console.error("Email address not found."); // Replace with #error message 
-               return;
+               return res.status(400).json({ error: "Email not found." });
             }
 
             const userEmail = emailCheck[0].Email; // Result will be an array - store just the email address
@@ -86,8 +84,7 @@
             // console.log(`Generated hash: ${tokenHash}`);
             return res.sendStatus(200);
          } catch (err) {
-            console.error(err);
-            return res.sendStatus(500);
+            return res.status(400).json({ error: "Server error. Email not sent." });
          }  
       }
 
@@ -109,8 +106,7 @@
 
             // console.log(tokenCheck); // Result will be an array
             if (tokenCheck.length < 1) {
-               res.redirect("/");
-               return;
+               return res.status(400).json({ error: "Validation error. Please try again." });
             }
 
             return res.render("reset-password", { token: token });
@@ -138,8 +134,7 @@
             const tokenCheck = await this.database.validateEmailToken(tokenHash);
             
             if (tokenCheck.length < 1) {
-               res.redirect("/");
-               return;
+               return res.status(400).json({ error: "Invalid token." });
             }
 
             const password = req.body["reset-password"];
