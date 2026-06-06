@@ -401,6 +401,9 @@ app.get("/api/dashboard/notifications", requireLogin, async (req, res) => {
 app.post("/reset-password", (req, res) => passwordResetController.sendResetEmail(req, res));
 app.get("/reset-password", (req, res) => passwordResetController.getResetForm(req, res));
 app.post("/reset-confirm", (req, res) => passwordResetController.resetPassword(req, res));
+app.get("/reset-confirm", (req, res) => {
+    res.render("reset-confirm");
+});
 
 
 app.listen(process.env.PORT || 3000, () => {
