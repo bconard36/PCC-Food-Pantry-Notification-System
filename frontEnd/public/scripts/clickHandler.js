@@ -189,11 +189,14 @@ if (passwordReset) {
 * Hides the password reset modal window
 * Replaces it with the login form 
 */
-closeBtn.addEventListener("click", () => {
-    resetModal.toggleAttribute("hidden");
-    loginForm.removeAttribute("hidden");
-    sealImg.removeAttribute("hidden");
-});
+if(closeBtn) {
+    closeBtn.addEventListener("click", () => {
+        resetModal.toggleAttribute("hidden");
+        loginForm.removeAttribute("hidden");
+        sealImg.removeAttribute("hidden");
+    });
+}
+
 
 /**
  * Event Listener for Password Reset Form Submission 
@@ -279,13 +282,13 @@ if (resetPasswordForm) {
                 }
             } else {
                 resetSuccessMsg.removeAttribute("hidden");
-                resetSuccessMsg.textContent = "Password has been updated! Redirecting to login..."
+                resetSuccessMsg.textContent = "Updating password...";
                 resetSuccessMsg.style.color = "#0080AA";
                 resetSuccessMsg.style.fontWeight = "400";
                 resetSuccessMsg.style.fontSize = "1rem";
                 setTimeout(() => {
                     window.location.href = "/reset-confirm";
-                }, 3000);
+                }, 2000);
                 
             }
         } catch (err) {
