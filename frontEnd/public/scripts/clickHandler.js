@@ -227,11 +227,12 @@ if (resetBtn) {
                     const successMessage = document.getElementById("reset-success-message");
                     if (successMessage) { 
                         successMessage.textContent = "Email Sent! Please check your inbox - link will expire in 15 minutes.";
+                        successMessage.style.textAlign = "center";
                         successMessage.style.color = "#0080AA";
                         successMessage.style.fontWeight = "400";
                         successMessage.style.fontSize = "0.9rem";
                         setTimeout(() => {
-                            window.location.href = "/" // Redirect to password reset page, NOT index 
+                            window.location.href = "/"  
                         }, 4000);
                     }
                 }
@@ -254,6 +255,8 @@ if (resetPasswordForm) {
             const updatedConfirmPassword = document.getElementById("confirm-reset-password").value;
             const token = document.getElementById("reset-token").value;
             const resetSuccessMsg = document.getElementById("reset-success-message");
+            const errorMsg = document.getElementById("error-message");
+
 
             const response = await fetch("/reset-confirm", {
                 method: "POST",
@@ -261,25 +264,27 @@ if (resetPasswordForm) {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({ 
-                    password: updatedPassword,
-                    passwordHash: updatedConfirmPassword,
+                    "reset-password": updatedPassword,
+                    "confirm-reset-password": updatedConfirmPassword,
                     token: token
                 })
             });
 
             if (!response.ok) {
                 if (errorMsg) {
+                    errorMsg.removeAttribute("hidden");
                     errorMsg.textContent = "Invalid Inputs. Please Try Again";
                     errorMsg.style.color = "#FF0000";
                     errorMsg.style.fontWeight = "400";
                 }
             } else {
+                resetSuccessMsg.removeAttribute("hidden");
                 resetSuccessMsg.textContent = "Password has been updated! Redirecting to login..."
                 resetSuccessMsg.style.color = "#0080AA";
                 resetSuccessMsg.style.fontWeight = "400";
                 resetSuccessMsg.style.fontSize = "1rem";
                 setTimeout(() => {
-                    window.location.href = "/";
+                    window.location.href = "/reset-confirm";
                 }, 3000);
                 
             }
