@@ -164,7 +164,6 @@
                res.sendStatus(401);
                return;
             }
-
             res.sendStatus(200);
 
          } catch (err) {
