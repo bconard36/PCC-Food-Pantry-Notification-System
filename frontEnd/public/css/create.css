@@ -116,6 +116,12 @@ main {
     box-sizing: border-box;
 }
 
+/* Style Rules for Error and Success Messages */
+#error-message, #success-message {
+    text-align: center;
+    font-size: 0.9rem;
+}
+
 /* Style Rules for Form Buttons */
 .create-btn-container {
     width: 100%;
@@ -262,11 +268,12 @@ main {
         grid-column: 2;
     }
 
-    #error-message {
+    #error-message, #success-message {
         grid-column: 1 / -1;
         grid-row: 4;
         text-align: center;
         width: 100%;
+        font-size: 1.2rem;
     }
 
     .form-input {
