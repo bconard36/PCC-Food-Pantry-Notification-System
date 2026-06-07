@@ -168,7 +168,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                 passwordError.style.color = "#FF0000";
             } 
         });
-
     }
 
     /**
