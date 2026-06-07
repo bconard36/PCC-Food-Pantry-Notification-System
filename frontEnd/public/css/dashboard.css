@@ -85,6 +85,10 @@ main {
     display: none;
 }
 
+.no-notifications {
+    text-align: center;
+}
+
 .section-header-container {
     display: flex;
     flex-direction: column;
