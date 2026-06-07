@@ -101,7 +101,7 @@
             const tokenHash = await this.generateHash(token);
             const tokenCheck = await this.database.validateEmailToken(tokenHash); // Handles query for token match and unexpired time
 
-            // console.log(tokenCheck); // Result will be an array
+            // Result will be an array
             if (tokenCheck.length < 1) {
                return res.status(400).json({ error: "Validation error. Please try again." });
             }
@@ -137,7 +137,6 @@
             const password = req.body["reset-password"];
             const passwordConfirm = req.body["confirm-reset-password"];
 
-            // console.log(password, passwordConfirm);
             const passwordCheck = validatePassword(password, passwordConfirm);
 
             if (!passwordCheck.valid) {

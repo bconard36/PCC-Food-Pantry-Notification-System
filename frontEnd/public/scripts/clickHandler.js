@@ -226,7 +226,6 @@ if (resetBtn) {
                         errorMsg.style.fontWeight = "400";
                     }
                 } else {
-                    console.log("Password reset email sent successfully");
                     const successMessage = document.getElementById("reset-success-message");
                     if (successMessage) { 
                         successMessage.textContent = "Email Sent! Please check your inbox - link will expire in 15 minutes.";
