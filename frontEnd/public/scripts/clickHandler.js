@@ -20,6 +20,7 @@ const loginForm = document.getElementById("login-form");
 const createForm = document.querySelector(".account-form");
 const successMsg = document.getElementById("success-message");
 const sealImg = document.getElementById("pcc-seal");
+const resetLink = document.querySelector(".reset-password-link");
 const closeBtn = document.querySelector(".close-button");
 const resetBtn = document.getElementById("submit-reset");
 const resetEmail = document.getElementById("email-reset");
@@ -170,7 +171,7 @@ if (createForm) {
 
 /**
  * Event Listener for Forgot Password Link 
- * Replaces the loginForm  with the password reset modal
+ * Replaces the loginForm with the password reset modal
  */
 if (passwordReset) {
     passwordReset.addEventListener("click", () => {
@@ -181,6 +182,7 @@ if (passwordReset) {
             resetModal.setAttribute("aria-expanded", !isHidden);
             loginForm.setAttribute("hidden", "true");
             sealImg.setAttribute("hidden", "true");
+            resetLink.setAttribute("hidden", "true");
         }
     });
 }
@@ -195,6 +197,7 @@ if(closeBtn) {
         resetModal.toggleAttribute("hidden");
         loginForm.removeAttribute("hidden");
         sealImg.removeAttribute("hidden");
+        resetLink.removeAttribute("hidden");
     });
 }
 
