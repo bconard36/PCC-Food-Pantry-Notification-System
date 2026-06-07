@@ -19,13 +19,15 @@ const errorMsg = document.getElementById("error-message");
 const loginForm = document.getElementById("login-form");
 const createForm = document.querySelector(".account-form");
 const successMsg = document.getElementById("success-message");
+const indexMsg = document.getElementById("index-msg");
+const clearBtn = document.querySelector(".clear-btn");
 const sealImg = document.getElementById("pcc-seal");
 const resetLink = document.querySelector(".reset-password-link");
 const closeBtn = document.querySelector(".close-button");
 const resetBtn = document.getElementById("submit-reset");
 const resetEmail = document.getElementById("email-reset");
 const resetPasswordForm = document.getElementById("reset-password-form");
-const resetMsg = document.getElementById("reset-message")
+const resetMsg = document.getElementById("reset-message");
 
 // Event listener for Sign Up Button on Log In Page
 if (signUpButton) {
@@ -169,6 +171,18 @@ if (createForm) {
     });
 }
 
+/* 
+ * Event Listener for Clear Button on Create Account Form
+ * Clears the error message along with form inputs 
+*/
+if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+        if (errorMsg) {
+            errorMsg.textContent = "";
+        }
+    });
+}
+
 /**
  * Event Listener for Forgot Password Link 
  * Replaces the loginForm with the password reset modal
@@ -183,6 +197,7 @@ if (passwordReset) {
             loginForm.setAttribute("hidden", "true");
             sealImg.setAttribute("hidden", "true");
             resetLink.setAttribute("hidden", "true");
+            indexMsg.textContent = "Password Reset Form";
         }
     });
 }
@@ -198,6 +213,7 @@ if(closeBtn) {
         loginForm.removeAttribute("hidden");
         sealImg.removeAttribute("hidden");
         resetLink.removeAttribute("hidden");
+        indexMsg.textContent = "Welcome!";
     });
 }
 
