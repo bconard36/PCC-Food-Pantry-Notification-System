@@ -140,7 +140,6 @@
             const passwordCheck = validatePassword(password, passwordConfirm);
 
             if (!passwordCheck.valid) {
-               console.log("Invalid passwords. Please try again.");
                res.sendStatus(401);
                return;
             }
