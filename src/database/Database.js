@@ -467,7 +467,7 @@ async removeListFromUserPreferences(listName) {
             let pool = await this.pool;
             let result = await pool.request()
                 .input("TokenHash", this.sql.NVarChar(255), tokenHash)
-                .query("SELECT ResetToken, Expiry FROM Users WHERE ResetToken = @TokenHash AND Expiry > GETDATE();")
+                .query("SELECT Email, ResetToken, Expiry FROM Users WHERE ResetToken = @TokenHash AND Expiry > GETDATE();")
             return result.recordset;
         } catch (err) {
             console.error("Email Validation Link Error: ", err);
