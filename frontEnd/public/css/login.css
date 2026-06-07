@@ -133,12 +133,14 @@ main {
 /* Reset Link Styling */
 .forgot-password {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     padding-top: 10px;
     font-weight: 600;
+    font-size: 1.1rem;
     cursor: pointer;
-    letter-spacing: 0.05em;;
+    margin: 20px auto;
 }
 
 /* Reset Modal Styling */
