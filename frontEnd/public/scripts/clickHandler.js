@@ -24,6 +24,7 @@ const closeBtn = document.querySelector(".close-button");
 const resetBtn = document.getElementById("submit-reset");
 const resetEmail = document.getElementById("email-reset");
 const resetPasswordForm = document.getElementById("reset-password-form");
+const resetMsg = document.getElementById("reset-message")
 
 // Event listener for Sign Up Button on Log In Page
 if (signUpButton) {
@@ -220,19 +221,21 @@ if (resetBtn) {
                 });
 
                 if (!response.ok) {
-                    if (errorMsg) {
-                        errorMsg.textContent = "Invalid Inputs. Please Try Again";
-                        errorMsg.style.color = "#FF0000";
-                        errorMsg.style.fontWeight = "400";
+                    if (resetMsg) {
+                        resetMsg.textContent = "Invalid Input. Please Try Again";
+                        resetMsg.style.textAlign = "center";
+                        resetMsg.style.color = "#FF0000";
+                        resetMsg.style.fontWeight = "400";
+                        resetEmail.value = "";
                     }
                 } else {
-                    const successMessage = document.getElementById("reset-success-message");
-                    if (successMessage) { 
-                        successMessage.textContent = "Email Sent! Please check your inbox - link will expire in 15 minutes.";
-                        successMessage.style.textAlign = "center";
-                        successMessage.style.color = "#0080AA";
-                        successMessage.style.fontWeight = "400";
-                        successMessage.style.fontSize = "0.9rem";
+                    if (resetMsg) { 
+                        resetEmail.value = "";
+                        resetMsg.textContent = "Email Sent! Please check your inbox - link will expire in 15 minutes.";
+                        resetMsg.style.textAlign = "center";
+                        resetMsg.style.color = "#0080AA";
+                        resetMsg.style.fontWeight = "400";
+                        resetMsg.style.fontSize = "0.9rem";
                         setTimeout(() => {
                             window.location.href = "/"  
                         }, 4000);
