@@ -79,9 +79,6 @@
 
             await emailer.sendPasswordReset(userEmail, token);
 
-            // console.log(`Email found: ${email}`);
-            // console.log(`Generated token: ${token}`);
-            // console.log(`Generated hash: ${tokenHash}`);
             return res.sendStatus(200);
          } catch (err) {
             return res.status(400).json({ error: "Server error. Email not sent." });
@@ -157,6 +154,13 @@
                return;
             } 
 
+            // Once password is updated, send reset confirmation email
+            const userEmail = tokenCheck[0].Email;
+            if (userEmail) {
+               await emailer.sendResetConfirmation(userEmail);
+            }
+
+            // Remove token from the database
             const removeToken = await this.database.removeResetToken(tokenHash);
 
             if (!removeToken) {
