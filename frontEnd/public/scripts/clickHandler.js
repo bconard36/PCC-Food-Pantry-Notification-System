@@ -215,6 +215,7 @@ if(closeBtn) {
         loginForm.removeAttribute("hidden");
         sealImg.removeAttribute("hidden");
         resetLink.removeAttribute("hidden");
+        resetHeader.textContent = "Account Sign In";
         indexMsg.textContent = "Welcome!";
     });
 }
