@@ -19,6 +19,7 @@ const errorMsg = document.getElementById("error-message");
 const loginForm = document.getElementById("login-form");
 const createForm = document.querySelector(".account-form");
 const successMsg = document.getElementById("success-message");
+const resetHeader = document.getElementById("login-page-header")
 const indexMsg = document.getElementById("index-msg");
 const clearBtn = document.querySelector(".clear-btn");
 const sealImg = document.getElementById("pcc-seal");
@@ -198,6 +199,7 @@ if (passwordReset) {
             sealImg.setAttribute("hidden", "true");
             resetLink.setAttribute("hidden", "true");
             indexMsg.textContent = "Password Reset Form";
+            resetHeader.textContent = "";
         }
     });
 }
