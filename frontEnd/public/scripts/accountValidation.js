@@ -49,6 +49,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     */
     const passwordInput = document.getElementById("password");
     const confirmPasswordInput = document.getElementById("confirm-password");
+    const resetPassword = document.getElementById("reset-password");
+    const confirmResetPassword = document.getElementById("confirm-reset-password");
     const passwordError = document.getElementById("error-message");
     const specialCharRegex = /[!@#$%^&*(),.?":{}|<>]/; // Regular expression to check for special characters
     const numberRegex = /\d/; // Regular expression to check for numbers
@@ -114,6 +116,59 @@ document.addEventListener("DOMContentLoaded", async () => {
                 passwordError.style.color = "#FF0000";
             } 
         });
+    }
+
+    // Real Time Password Validation for Password Confirmation
+    if (resetPassword && confirmResetPassword) {
+        resetPassword.addEventListener('input', () => {
+            if (resetPassword.value == "") {
+                passwordError.textContent = "";
+            } else if (resetPassword.value.length < passwordMin) { // Special Formatting Check - Start with length then characters
+                passwordError.textContent = `Passwords must be between 12 and 20 characters, containing at least 
+                                            one Uppercase letter, one number (0-9), and one special character (!@#$%^&*(),.?\":{}|<>)`;
+                passwordError.style.color = "#0080AA";
+            } else if (resetPassword.value.length > passwordMax) {
+                passwordError.textContent = "Password cannot exceed 20 characters";
+                passwordError.style.color = "#0080AA";
+            } else if (!upperCaseRegex.test(resetPassword.value)) {
+                passwordError.textContent = "Password must contain at least one Uppercase letter";
+                passwordError.style.color = "#0080AA";
+            } else if (!numberRegex.test(resetPassword.value)) {
+                passwordError.textContent = "Password must contain at least one number (0-9)";
+                passwordError.style.color = "#0080AA";
+            } else if (!specialCharRegex.test(resetPassword.value)) {
+                passwordError.textContent = "Password must contain at least one special character (!@#$%^&*(),.?\":{}|<>)";
+                passwordError.style.color = "#0080AA";
+            } else if (specialCharRegex.test(resetPassword.value) 
+                && (numberRegex.test(resetPassword.value)) 
+                && (upperCaseRegex.test(resetPassword.value))) {
+                passwordError.textContent = "";
+            }
+        });
+
+        // Apply input listener for confirmPassword with multiple conditions 
+        confirmResetPassword.addEventListener('input', () => {
+            // If the values do match, ensure password requirements are met 
+            if (!upperCaseRegex.test(confirmResetPassword.value)) {
+                passwordError.textContent = "Password must contain at least one Uppercase letter"
+                passwordError.style.color = "#FF0000";
+            } else if (!numberRegex.test(confirmResetPassword.value)) {
+                passwordError.textContent = "Password must contain at least one number (0-9)";
+                passwordError.style.color = "#FF0000";
+            } else if  (!specialCharRegex.test(confirmResetPassword.value)) {
+                passwordError.textContent = "Password must contain at least one special character (!@#$%^&*(),.?\":{}|<>)";
+                passwordError.style.color = "#FF0000";
+            } else {
+                passwordError.textContent = "";
+            }
+
+            // If the values do not match
+            if (resetPassword.value !== confirmResetPassword.value) {
+                passwordError.textContent = "Passwords do not match";
+                passwordError.style.color = "#FF0000";
+            } 
+        });
+
     }
 
     /**
@@ -498,4 +553,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             } 
         })}
     }
+
+
 })
