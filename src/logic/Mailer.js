@@ -77,10 +77,10 @@ module.exports = class SendEmail {
 
         const htmlTemplate = `
         <div style="max-width:600px;margin:auto;padding:20px;">
-        <h2 style="color:#0080AA;">PCC Food Pantry - Password Reset</h2>
-        <p>Click the link below to reset your password. This link will expire in 15 minutes.</p>
-        <a href="${resetLink}">Reset Password</a>
-        <p class="no-request">If you did not request a password reset, please contact the <a href="https://www.pcc.edu/technology/about/office-of-the-avp/">Office of the AVP</a></p>
+            <h2 style="color:#0080AA;">PCC Food Pantry - Password Reset</h2>
+            <p>Click the link below to reset your password. This link will expire in 15 minutes.</p>
+            <a href="${resetLink}">Reset Password</a>
+            <p class="no-request">If you did not request a password reset, please contact the <a href="https://www.pcc.edu/technology/about/office-of-the-avp/">Office of the AVP</a></p>
         </div>
         `;
 
@@ -92,5 +92,24 @@ module.exports = class SendEmail {
         };
 
         return await this.transporter.sendMail(resetMailInfo);
+    }
+
+    async sendResetConfirmation(email) {
+        const htmlTemplate = `
+        <div style="max-width:600px;margin:auto;padding:20px;">
+            <h2 style="color:#0080AA;">PCC Food Pantry - Confirmation of Password Reset</h2>
+            <p>Your PCC Food Pantry Account password has been reset. If you did not authorize or request a password reset,
+                please contact the <a href="https://www.pcc.edu/technology/about/office-of-the-avp/">Office of the AVP</a> immediately.</p>
+        </div>
+        `;
+
+        const confirmationEmailInfo = {
+            from: process.env.EMAIL_USER,
+            to: email,
+            subject: "PCC Food Pantry - Password Reset Confirmation",
+            html: htmlTemplate
+        };
+
+        return await this.transporter.sendMail(confirmationEmailInfo);
     }
 }
