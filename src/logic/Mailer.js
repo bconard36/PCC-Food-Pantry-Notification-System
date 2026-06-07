@@ -80,6 +80,7 @@ module.exports = class SendEmail {
         <h2 style="color:#0080AA;">PCC Food Pantry - Password Reset</h2>
         <p>Click the link below to reset your password. This link will expire in 15 minutes.</p>
         <a href="${resetLink}">Reset Password</a>
+        <p class="no-request">If you did not request a password reset, please contact the <a href="https://www.pcc.edu/technology/about/office-of-the-avp/">Office of the AVP</a></p>
         </div>
         `;
 
