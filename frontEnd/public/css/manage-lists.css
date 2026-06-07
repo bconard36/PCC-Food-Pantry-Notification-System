@@ -1,6 +1,14 @@
 
 /* For Manage Lists Page */
 
+#user-welcome {
+    font-size: 1.5rem;
+    text-align: center;
+    margin: 20px auto;
+    font-style: italic;
+}
+
+
 .subscriberlist {
     background: #ffffff;
     border: 1px solid #ddd;
