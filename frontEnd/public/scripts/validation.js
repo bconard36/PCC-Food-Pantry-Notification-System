@@ -7,6 +7,9 @@
  * login forms on the PCC Food Pantry website. It ensures that user inputs meet specified 
  * criteria before allowing form submission, providing real-time password validation and 
  * graceful error handling to enhance user experience. 
+ * 
+ * NOTE - accountValidation.js is a direct copy of this. Some teammates files still use 
+ * validation.js, but file was renamed due to a src/utilities file with the same name. 
  ==================================================================================*/
  /*
   * Login form validation - checks for empty fields and prevents submission if either field is empty
