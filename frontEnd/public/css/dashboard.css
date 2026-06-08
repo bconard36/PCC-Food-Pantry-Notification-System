@@ -56,6 +56,11 @@ main {
     font-style: italic;
 }
 
+/* Keep user menu in front of Nav container */
+#user-menu {
+    z-index: 15;
+}
+
 /* Style Rules for Notifications Section */
 .notifications-container {
     width: 80%;
@@ -71,7 +76,6 @@ main {
     flex: 1; /* Takes up the remaining vertical space in the dashboard container */
     min-height: 0; /* Required to allow a flex child to shrink and scroll */
     overflow-y: auto;
-    z-index: -1; /* ADDED - Keeps container behind User Menu when scrolling */
 }
 
 .notifications-container[hidden] {
