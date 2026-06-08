@@ -4,11 +4,11 @@
  * Overview: This file contains the main Express server configuration logic for the PCC 
  * Food Pantry Notification System. 
  * 
- * Database credentials are managed through a .env file, with a corresponding
- * .env.example file provided as a setup reference.
+ * Central page for back-end logic and routing for the PCC Food Pantry Notification System.
+ * All server-side routes, imported modules, and required packages are housed here.
  * 
- * The current implementation routes successful submissions to a static HTML
- * page, with plans to transition to a dynamic dashboard in future development. 
+ * Database and server credentials are managed through a .env file, with 
+ * a corresponding .env.example file provided as a setup reference.
   ===============================================================================*/
 
 // Require and Store Global Modules and Constants 
@@ -46,10 +46,12 @@ const app = express();
 // Create one shared Database instance
 const db = new Database();
 
+// Connect to the database
 db.connect()
     .then(() => console.log("Database connected successfully."))
     .catch((err) => console.error("Database connection failed:", err));
 
+// Create new Module Objects 
 const notificationManager = new NotificationManager(db);
 const notificationController = new NotificationController(db);
 const userController = new UserController(db);
@@ -128,8 +130,8 @@ app.post("/accountLogin", async (req, res) => {
         const isEmail = emailRegex.test(req.body.username);
         const isUsername = usernameRegex.test(req.body.username);
 
-        /**
-         * Shared validation methods for Login
+        /*
+         * Shared validation methods for Login - confirmObj and passwordCheck
          * confirmObj handles the existence of a returned record 
          * If false, no record is returned, and error is handled
          * passwordCheck is an asynchronous comparison of the password input and the hashed password
@@ -155,7 +157,7 @@ app.post("/accountLogin", async (req, res) => {
             }
         }
         
-        /**
+        /*
          * Handles login input validation to allow for username or email input values 
          * Store result of username and email queries 
          * Result will be an array (recordset)
@@ -189,16 +191,15 @@ app.post("/accountLogin", async (req, res) => {
  * 5. Adds a new User to the database using the addUser method from Database.js
  * 6. Handles errors at each step with appropriate console messages and status codes 
  */
-
-// Constants for Form Data
-// Bracket notation used when necessary (i.e. hyphenated form names)
 app.post("/create-account", async (req, res) => {
+    // Constants for Form Data
+    // Bracket notation used when necessary (i.e. hyphenated form names)
     const firstName = req.body["first-name"], lastName = req.body["last-name"];
     const username = req.body.username, email = req.body.email;
     const password = req.body.password, confirmPassword = req.body["confirm-password"];
     const role = "Subscriber"; 
     
-    /**
+    /*
      * Server-Side Validation for Create Account Form 
      * Performs similar validation to client-side validation on all form inputs
      * Prevents form submission with invalid values 
@@ -395,7 +396,7 @@ app.get("/api/dashboard/notifications", requireLogin, async (req, res) => {
 });
 
 // ==========================================
-// Password Reset Routes - In Progress (BC - 06/02/2026)
+// Password Reset Routes
 // ==========================================
 
 app.post("/reset-password", (req, res) => passwordResetController.sendResetEmail(req, res));
