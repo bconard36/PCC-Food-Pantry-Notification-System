@@ -1,7 +1,7 @@
 /**================================================================================
  * passwordValidation.test.js
  * Author: Billy Conard 
- * Date: 05/26/26
+ * Date: 06/08/26
  * Overview: This file contains Jest unit tests for the validatePassword function. 
  * Tests cover password length, complexity, and confirmation matching between requirements 
  ================================================================================*/
