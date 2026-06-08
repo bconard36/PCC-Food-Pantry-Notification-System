@@ -27,7 +27,7 @@ The background image is fixed across different operating systems to ensure a con
     min-height: 100dvh;
     background-image: url("../images/main-bg.jpg");
     background-size: cover;
-    background-attachment: fixed;  /* Keeps background in place, doesn't scroll */
+    background-attachment: fixed;  
     background-position: center;
     background-repeat: no-repeat;
     opacity: 0.5;
@@ -116,8 +116,8 @@ h1, h2, h3, h4, p {
   justify-content: space-between;
   flex-direction: column;
   z-index: 9;
-  box-shadow: 2px 4px 12px rgba(0,0,0,0.15); /* Clean drop shadow */
-  overflow: hidden; /* Clips the hover background color on link elements */
+  box-shadow: 2px 4px 12px rgba(0,0,0,0.15);
+  overflow: hidden; 
 }
 
 .user-menu {
@@ -134,7 +134,7 @@ h1, h2, h3, h4, p {
     flex-direction: column;
     z-index: 9;
     box-shadow: -2px 4px 12px rgba(0,0,0,0.15);
-    overflow: hidden; /* Clips the hover background color on link elements */
+    overflow: hidden; 
 }
 
 .nav-menu[hidden],
