@@ -27,7 +27,7 @@ describe("validateEmail", () => {
     });
 
     /*
-     * Inalid Input Tests 
+     * Invalid Input Tests 
      * Two invalid formats
      * Two invalid lengths: 
      *      - One at exactly one character over the length limit
