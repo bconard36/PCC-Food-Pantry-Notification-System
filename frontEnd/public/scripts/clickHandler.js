@@ -1,13 +1,16 @@
 /**================================================================================
  * Author: Billy Conard
  * Date: 04/26/2026
- * Overview: This file contains click-handler logic for the client side of the 
- * PCC food notification system, specifically the account creation and login interfaces. 
+ * Overview: This file contains click-handler logic and fetch routes for the client side 
+ * of the PCC food notification system, specifically the account creation and login interfaces. 
  * 
- * To streamline the login experience, login and account creation form submissions 
- * are handled here using the fetch() method. Rather than triggering a full page reload, 
- * fetch() sends the form data to the specified route and returns a promise - allowing 
- * the app to respond dynamically based on whether authentication succeeds or fails.
+ * Click handlers are attached to the 'Sign Up' home screen button, and the 
+ * 'Return to Sign In' button on the create account page. 
+ * 
+ * To streamline the user experience - login, account creation, and password reset form 
+ * submissions are handled here using the fetch() method. Rather than triggering a full 
+ * page reload, fetch() sends the form data to the specified route and returns a promise, 
+ * allowing the app to respond dynamically based on whether authentication succeeds or fails.
  =================================================================================*/
 
 // Global Constants
@@ -44,10 +47,9 @@ if (backToLogin) {
     });
 };
 
-/**
- * Event listeners for loginForm and createAccount form submissions 
+/*
+ * Event listener for loginForm form submission
  * Uses the fetch() method to respond dynamically to user input data 
- * Constants for forms and error message declared above 
  */
 
 // Login Form Event Listener
@@ -64,7 +66,7 @@ if (loginForm) {
             /*
              * Fetches a promise from the /accountLogin route, sending form data as JSON
              * If the response is not OK, an error message is displayed
-             * If the response is OK, sessionStorage stores the user's first name and redirects to the dashboard
+             * If the response is OK, browser redirects to the dashboard
              */
             let response = await fetch("/accountLogin", {
                 method: "POST",
@@ -92,7 +94,7 @@ if (loginForm) {
     });
 }
 
-/**
+/*
  * Event Listener for Create Account Form Submission 
  * Similar to login form, but with extra logic to account for mobile vs desktop buttons 
  * Success message styling is handled by a shared method 
@@ -164,15 +166,16 @@ if (createForm) {
         }
     });
     
+    // Clear error message text content
+    // Done on ALL inputs EXCEPT password and confirm password - need real time validation err messages
     createForm.addEventListener("input", (event) => {
-        // All inputs EXCEPT password and confirm password - need real time validation err messages
         if (event.target.id !== "password" && event.target.id !== "confirm-password") { 
             errorMsg.textContent = "";
         }
     });
 }
 
-/* 
+/*
  * Event Listener for Clear Button on Create Account Form
  * Clears the error message along with form inputs 
 */
@@ -184,9 +187,10 @@ if (clearBtn) {
     });
 }
 
-/**
+/*
  * Event Listener for Forgot Password Link 
- * Replaces the loginForm with the password reset modal
+ * Hides all login form and header content 
+ * Replaces with a modal window requesting email verification for password reset
  */
 if (passwordReset) {
     passwordReset.addEventListener("click", () => {
@@ -221,19 +225,26 @@ if(closeBtn) {
 }
 
 
-/**
+/*
  * Event Listener for Password Reset Form Submission 
  * Uses fetch() to send the email input data to server 
  * If the response is not OK, an error message is displayed
- * Currently working on password reset route - no server or DB calls yet (06/01/26 - BC)
+ * If the response is OK, a success message is displayed
+ * Redirects to login page after short delay once email is sent 
  */
 if (resetBtn) {
     resetBtn.addEventListener("click", async (event) => {
         try {
             event.preventDefault();
 
+            // Capture user email for verification
             const userEmail = resetEmail.value.trim();
+
             if (userEmail) {
+                /*
+                * Fetches promise from the /reset-password route
+                * Sends userEmail as JSON data
+                */
                 const response = await fetch("/reset-password", {
                     method: "POST",
                     headers: {
@@ -270,14 +281,16 @@ if (resetBtn) {
     });
 }
 
-/**
- * Event Listener for Update Password Button
- */
+/*
+* Event listener for password reset form 
+* Once successful, redirect to /reset-confirm with a success message
+*/
 if (resetPasswordForm) {
     resetPasswordForm.addEventListener("submit", async (event) => {
         try {
             event.preventDefault();
 
+            // Password-Reset Specific Constants
             const updatedPassword = document.getElementById("reset-password").value;
             const updatedConfirmPassword = document.getElementById("confirm-reset-password").value;
             const token = document.getElementById("reset-token").value;
@@ -285,6 +298,8 @@ if (resetPasswordForm) {
             const errorMsg = document.getElementById("error-message");
 
 
+            // Fetches promise from the reset-confirm route
+            // Sends updated password and token as JSON data
             const response = await fetch("/reset-confirm", {
                 method: "POST",
                 headers: {
