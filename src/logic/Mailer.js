@@ -65,13 +65,13 @@ module.exports = class SendEmail {
     }
 
     /**
-     * Sends a reset token via email to a user 
+     * Sends a reset token via email to a user in the form of an HTML string 
+     * Uses the built-in URL class to prevent malformed URLs
      * @param {String} email - user email address 
      * @param {String} token - secure password reset token 
      * @returns {Promise} - A promise that resolves to a reset link being emailed to the validated user. 
      */
     async sendPasswordReset(email, token) {
-        // Use built-in URL class to prevent malformed URLs
         const url = new URL('http://localhost:3000/reset-password');
         
         // Append the token to the url search parameters
