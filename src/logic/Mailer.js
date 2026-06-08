@@ -64,6 +64,12 @@ module.exports = class SendEmail {
         return await this.transporter.sendMail(mailInfo);
     }
 
+    /**
+     * Sends a reset token via email to a user 
+     * @param {String} email - user email address 
+     * @param {String} token - secure password reset token 
+     * @returns {Promise} - A promise that resolves to a reset link being emailed to the validated user. 
+     */
     async sendPasswordReset(email, token) {
         // Use built-in URL class to prevent malformed URLs
         const url = new URL('http://localhost:3000/reset-password');
@@ -94,6 +100,12 @@ module.exports = class SendEmail {
         return await this.transporter.sendMail(resetMailInfo);
     }
 
+    /**
+     * Sends a password reset confirmation email to the user after successful password reset
+     * @param {String} email - user's email address 
+     * @returns {Promise} - A promise that resolves to a confirmation email being sent to the user 
+     * after successfully updating their password.
+     */
     async sendResetConfirmation(email) {
         const htmlTemplate = `
         <div style="max-width:600px;margin:auto;padding:20px;">
