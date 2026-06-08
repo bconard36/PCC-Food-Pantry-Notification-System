@@ -79,8 +79,7 @@ module.exports = class SendEmail {
 
         // Stringify URL
         const resetLink = url.toString();
-        // const resetLink = `http://localhost:3000/reset-password?token=${token}`;
-
+        
         const htmlTemplate = `
         <div style="max-width:600px;margin:auto;padding:20px;">
             <h2 style="color:#0080AA;">PCC Food Pantry - Password Reset</h2>
