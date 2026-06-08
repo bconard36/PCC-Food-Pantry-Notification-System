@@ -7,27 +7,6 @@ allowing users to enter their email to receive a password reset link. The encryp
 provided was valid and verified. 
 
 # Folder List 
-- src: parent folder for all back-end code, such as Database and User classes as well as server configuration
-    - database: parent folder for database logic 
-        - Database.js: holds logic for the Database class and data specific methods, like adding a newUser to the database
-    - logic: parent folder for server configuration and other back end logic
-        - Mailer.js: builds the functionality to send the notifications over email 
-        - Notification.js: holds the Notification class constructor
-        - NotificationController.js: handles the business logic for notification and template routes
-        - NotificationManager.js: builds the relationship between the database and notification page
-        - resetPassword.js: holds the ResetPassword class and methods for validating and resetting passwords
-        - server.js: contains server configuration, route logic and validations  
-        - Template.js: defines the Template class, representing an email message template
-        - User.js: holds the User class constructor
-        - UserController.js: handles business logic for user registration and login
-    - tests: parent folder for unit tests
-        - passwordValidation.test.js: contains Jest unit tests for the validatePassword function
-        - tableLoader.test.js: unit tests for the tableLoader utility functions
-        - validation.test.js: unit tests for notification sending functions 
-    - utilities: parent folder for server-side validations 
-        - passwordValidation.js: contains logic for server-side password validation
-        - validation.js: contains notification input validations
-
 - frontEnd: parent folder for all front-end code, such as images, stylesheets, client-side scripts and HTML structure
     - public: houses all files to be served via express 
         - images: houses all relevant background and icon images for all HTML pages, as well as secondary image files
@@ -38,18 +17,20 @@ provided was valid and verified.
             - dashboard.css: stylesheet specifically for dashboard.ejs
             - image-editor.css: Quill image overlay style rules 
             - login.css: stylesheet specifically for index.ejs
+            - manage-lists.css: stylesheet specifically for manage-lists.ejs
             - notification.css: stylesheet specifically for send-notification.ejs
+            - reset-password.css: stylesheet specifically for reset-password.ejs and reset-confirm.ejs
             - review.css: stylesheet specifically for notifications-review.ejs
         - scripts: parent folder for all client-side scripts: clickHandler.js, validation.js, and toggle.js
             - data: parent folder for mock data JSON files (holds 3 JSON files)
             - accountValidation.js: holds all client-side input validations for form data, including both login and create account pages.
-            - authMiddleware.js: _DEAD FILE_ 
             - author-template.js: holds template authoring logic 
             - clickHandler.js: holds click handler logic for specific elements (i.e. "Create Account" button)
             - dashboard.js: holds logic to dynamically render the dashboard, and sign out functionality 
             - editModal.js: holds logic for notification/template modal editing 
             - imageEditor.js: image editing logic for Quill.js
             - loginNav.js: holds logic for login page navigation and menu toggles
+            - manage-lists.js: holds logic for thte subscriber lists page 
             - preferences.js: logic for updating account preferences 
             - quill.js: creates a rich text editor 
             - tableLoader.js: hoisted pure functions for data parsing and formatting
@@ -68,6 +49,30 @@ provided was valid and verified.
         - reset-confirm.ejs: Password reset confirmation
         - reset-password.ejs: Password reset input and confirmation      
         - send-notification.ejs: Built-in rich text editor for sending notifications
+
+- src: parent folder for all back-end code, such as Database and User classes as well as server configuration
+    - database: parent folder for database logic 
+        - Database.js: holds logic for the Database class and data specific methods, like adding a newUser to the database
+    - logic: parent folder for server configuration and other back end logic
+        - Mailer.js: builds the functionality to send the notifications over email 
+        - Notification.js: holds the Notification class constructor
+        - NotificationController.js: handles the business logic for notification and template routes
+        - NotificationManager.js: builds the relationship between the database and notification page
+        - resetPassword.js: holds the ResetPassword class and methods for validating and resetting passwords
+        - server.js: contains server configuration, route logic and validations  
+        - Template.js: defines the Template class, representing an email message template
+        - User.js: holds the User class constructor
+        - UserController.js: handles business logic for user registration and login
+    - tests: parent folder for unit tests
+        - emailValidation.test.js: Jest unit tests for the validateEmail function
+        - passwordValidation.test.js: contains Jest unit tests for the validatePassword function
+        - validation.test.js: unit tests for notification sending functions 
+    - utilities: parent folder for server-side validations 
+        - emailValidation.js: contains logic for server-side email validation
+        - passwordValidation.js: contains logic for server-side password validation
+        - validation.js: contains notification input validations
+
+- .env: project-specific environment variables
 - .env.example: template file for managing database and server environment variables through a .env file. Variable names are: 
     - DB_SERVER
     - DB_NAME
@@ -83,9 +88,7 @@ provided was valid and verified.
 
 # How To Run 
 - Open the root folder in VS Code (or preferred code editor) 
-    - Root folders are: 
-        - Master (Team Branch)
-        - billy-c-sprint-2-password-reset (Billy's personal branch)
+    - billy-c-sprint-2-password-reset (Billy's personal branch)
 - Open your terminal and ensure Node.js is installed 
     - run this command: node --version
     - If result shows a version number, then Node.js is installed
@@ -93,7 +96,7 @@ provided was valid and verified.
 - Once verified/installed, ensure the ending folder path is correct in your terminal: 
     - billy-c-sprint-2-password-reset
 - Ensure your .env file contains the required credentials and is stored in the root folder
-- Install the necessary dependencies by running the following command in your terminal: 
+- Install the necessary dependencies in the root folder by running the following command in your terminal: 
     - npm install 
 - Navigate to the logic folder with this command:
     - cd src/logic
