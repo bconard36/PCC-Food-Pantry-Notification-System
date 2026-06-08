@@ -248,11 +248,6 @@ main {
         background: #006087;
     }
 
-    /* Style Rules for Heading Text Content */
-      /* .header-container{
-        margin-top: 60px;
-    } */
-
     .main-header{
         font-size: 3rem;
     } 
@@ -264,7 +259,4 @@ main {
     h3 {
         font-size: 1.75rem;
     }
-
-    /* Style Rules for Login Form */
-    
 }
