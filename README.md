@@ -134,5 +134,3 @@ This branch extends the Account Creation and Login story completed in Sprint 1 b
 - nodemailer (for email functionality)
 - CORS (for cross origin requests)
 - Jest (for unit testing)
-
-_This repository is actively maintained and continuously updated as project updates are implemented._
