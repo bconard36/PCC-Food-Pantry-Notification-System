@@ -1,4 +1,4 @@
-/**
+/**================================================================================
  * Author: Nelson Jeffers, Billy Conard, Jackson Kelley
  * Date: 5/25/2026
  * Overview: This file defines the Database class, which establishes a connection
@@ -9,18 +9,27 @@
  * maintain data integrity. Passwords are securely stored as hashes, and 
  * plain text passwords are never stored. 
  * It also allows the notifications to be sent to the database.
-*/
+================================================================================*/
 
+// Store DB credentials in a .env file and require module
 const sql = require('mssql');
 const path = require("path");
 require('dotenv').config({ path: path.join(__dirname, "..", "..", ".env")});
 
+/*
+ * Database class constructor to manage database connections 
+ * Creates a database class using shared pool and sql connections 
+ * Houses all database logic - adding/removing users, validating 
+ * user data, updating passwords, etc.  
+*/
 module.exports = class Database {
     constructor() {
         this.pool = null;
         this.sql = sql;
     }
     
+    // Database connect method 
+    // Uses stored credentials from .env file 
     async connect() {
         try {
             this.pool = await sql.connect({
@@ -41,6 +50,12 @@ module.exports = class Database {
         }
     }
 
+    /**
+     * Adds a new user to the database 
+     * @param {Object} newUser - The user object containing user details
+     * @returns {Promise} - A promise that resolves when the user is added successfully 
+     * This method uses parameterized queries to prevent SQL injection and ensure data integrity  
+    */
     async addUser(newUser) {
         try {
             let pool = this.pool;
@@ -61,6 +76,12 @@ module.exports = class Database {
         }
     }
 
+    /**
+     * Fetches a user from the database by username or email
+     * @param {string} key - The username or email to search for
+     * @returns {Promise} - A promise that resolves to the user record if found, or null if not found
+     * This method uses parameterized queries to prevent SQL injection and ensure data integrity  
+    */
     async fetchUser(key) {
         try {
             let pool = await this.pool;
@@ -74,6 +95,12 @@ module.exports = class Database {
         }
     }
 
+    /**
+     * Checks if a user exists in the database by username
+     * @param {string} username - The username to search for 
+     * @returns {Promise} - A promise that resolves to the user record if found, or null if not found
+     * This method uses parameterized queries to prevent SQL injection and ensure data integrity 
+    */
     async checkUser(username) {
         try {
             let pool = await this.pool;
@@ -87,6 +114,12 @@ module.exports = class Database {
         }
     }
 
+    /**
+     * Checks if a user exists in the database by email
+     * @param {string} email - The email to search for 
+     * @returns {Promise} - A promise that resolves to the user record if found, or null if not found
+     * This method uses parameterized queries to prevent SQL injection and ensure data integrity 
+    */
     async checkEmail(email) {
         try {
             let pool = await this.pool;
@@ -447,9 +480,16 @@ async removeListFromUserPreferences(listName) {
         }
     }
 
+    /**
+     * Saves a password reset token and an expiry value in the database
+     * Expiry value given a 15 minute verification window 
+     * @param {String} email - user's email address
+     * @param {String} tokenHash - hash value for password reset token 
+     * @returns {Promise} - A promise that resolves to an updated user record with added values 
+     * in the ResetToken and Expiry columns, replacing the NULL values. 
+     */
     async saveResetToken(email, tokenHash) {
         try {
-            // console.log(`Saving reset token hash for ${email}: ${tokenHash}:`);
             let pool = await this.pool;
             return await pool.request()
                 .input("Email", this.sql.VarChar(255), email)
@@ -462,6 +502,12 @@ async removeListFromUserPreferences(listName) {
         }
     }
 
+    /**
+     * Validates a stored token value against a user-provided token value 
+     * @param {String} tokenHash - hash value for password reset token 
+     * @returns {Promise} - A promise that resolves to a user record if found, or an empty
+     * array if no results are returned. 
+     */
     async validateEmailToken(tokenHash) {
         try {
             let pool = await this.pool;
@@ -475,6 +521,13 @@ async removeListFromUserPreferences(listName) {
         }
     }
 
+    /**
+     * Updates the user's stored password hash after a successful password reset 
+     * @param {String} hash - new hashed password to store in the database
+     * @param {String} tokenHash - hashed token string 
+     * @returns {Promise} - A promise that resolves to an updated PasswordHash value being stored
+     * in the database as a user's newly reset password.
+     */
     async updatePasswordHash(hash, tokenHash) {
         try {
             let pool = await this.pool;
@@ -487,6 +540,12 @@ async removeListFromUserPreferences(listName) {
         }
     }
 
+    /**
+     * Reset's the ResetToken and Expiry values to NULL after a successful password reset
+     * @param {String} token - token string for email verification
+     * @returns {Promise} - A promise that resolves to resetting a user's ResetToken and Expiry
+     * column values to NULL.
+     */
     async removeResetToken(token) {
         try {
             let pool = await this.pool;
