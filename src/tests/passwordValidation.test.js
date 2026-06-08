@@ -10,6 +10,10 @@ const { validatePassword } = require("../utilities/passwordValidation");
 
 describe("validatePassword", () => {
 
+    /* 
+     * Valid Password Inputs 
+     * Shows tests for exact minimum and maximum length values 
+    */
     test.each([
         ["ValidPassword1!", "ValidPassword1!"],
         ["MinPassOk12!", "MinPassOk12!"],
@@ -20,6 +24,10 @@ describe("validatePassword", () => {
         expect(result.error).toBeNull();
     });
 
+    /* 
+     * Invalid Password Inputs 
+     * Tests for invalid lengths, missing required characters, empty and matching values 
+    */
     test.each([
         ["Short1!", "Short1!", "Password must be at least 12 characters."],
         ["PasswordIsTooLong1234@!", "PasswordIsTooLong1234@!", "Password cannot exceed 20 characters."],
