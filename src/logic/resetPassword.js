@@ -4,9 +4,10 @@
  * Date: 06/01/2026
  * Overview: This file contains the ResetPassword class, which handles all password 
  * reset functionality for the PCC Food Pantry Notification System. This includes 
- * generating secure tokens, sending reset emails, validating tokens, and updating
- * passwords in the database. Routes are registered in server.js and delegate to 
- * the methods in this class.
+ * generating secure tokens, sending reset and confirmation emails, validating tokens, 
+ * and updating passwords in the database. 
+ * 
+ * Routes are registered in server.js and delegate to the methods in this class.
  ================================================================================*/
 
  // Global Constants and Modules
@@ -41,6 +42,7 @@
 
       /**
        * Hashes a secure token for increased data security 
+       * Uses crypto module, NOT bcrypt (bcrypt randomizes every time)
        * @param {String} token - a secure random token to be hashed
        * @returns {String} tokenHash - a hashed token string 
        */
@@ -77,7 +79,7 @@
             const tokenHash = await this.generateHash(token); // Hash secure token 
             await this.database.saveResetToken(userEmail, tokenHash); // Store hash token value 
 
-            await emailer.sendPasswordReset(userEmail, token);
+            await emailer.sendPasswordReset(userEmail, token); 
 
             return res.sendStatus(200);
          } catch (err) {
@@ -90,7 +92,7 @@
        * Validates that the token in the query string exists in the database and has not expired.
        * If valid, renders the reset-password EJS form with the token embedded.
        * If invalid or expired, redirects the user to the login page.
-       * @param {Object} req - Express request object; expects req.query.token
+       * @param {Object} req - Express request object; expects token
        * @param {Object} res - Express response object
        * @returns  - Renders reset-password view or redirects to /
        */
@@ -118,8 +120,8 @@
        * Validates the token one final time, checks password complexity requirements,
        * hashes the new password with bcrypt, updates the database, and clears the 
        * reset token and expiry. Will redirect to login on success (in progress - BC 06/02/2026).
-       * @param {Object} req - Express request object; expects req.body.token, 
-       *                       req.body["reset-password"], req.body["confirm-reset-password"]
+       * @param {Object} req - Express request object; expects token, 
+       *                       reset-password, confirm-reset-password
        * @param {Object} res - Express response object
        * @returns - Sends 200 on success, 401 on validation failure, 500 on error
        */
