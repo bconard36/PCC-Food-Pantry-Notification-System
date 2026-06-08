@@ -1,10 +1,8 @@
 # Project Overview
-Currently part of team building a Food Pantry Notification System for Portland Community College, which serves as our major's capstone project. The 3 stories associated with our project (Account Creation & Login, Sending of Notifications, and Review of Notification Logs) have been merged into one cohesive application and can be accessed here.
+This project is a Food Pantry Notification System built for Portland Community College, developed as the capstone project for our program. Three user stories - Account Creation & Login, Sending Notifications, and Notification Log Review - have been developed across our team and merged into a single cohesive application. 
 
 # Account Creation and Login Stories - Password Reset Functionality for Sprint 2
-This is a collection of folders and files for Sprint 2 of our Food Pantry Notification System project, which adds password reset functionality,
-allowing users to enter their email to receive a password reset link. The encrypted token is stored and saved within the link sent, given the email address 
-provided was valid and verified. 
+This branch extends the Account Creation and Login story completed in Sprint 1 by adding password reset functionality. The feature provides users with a natural next step following account creation, allowing them to securely recover access to their account when needed. 
 
 # Folder List 
 - frontEnd: parent folder for all front-end code, such as images, stylesheets, client-side scripts and HTML structure
